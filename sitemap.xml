@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+
+<!-- Página Principal -->
+<url>
+  <loc>https://www.ardefa.com.br/</loc>
+  <lastmod>2026-02-02</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>1.0</priority>
+</url>
+
+<!-- Página Inicial / Home -->
+<url>
+  <loc>https://www.ardefa.com.br/index.html</loc>
+  <lastmod>2026-02-02</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>1.0</priority>
+</url>
+
+<!-- História da ARDEFA -->
+<url>
+  <loc>https://www.ardefa.com.br/historia.html</loc>
+  <lastmod>2026-02-02</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.9</priority>
+</url>
+
+<!-- Calendário de Recebimento -->
+<url>
+  <loc>https://www.ardefa.com.br/calendario_ardefa.html</loc>
+  <lastmod>2026-02-02</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+
+<!-- Seções da Página Principal -->
+<url>
+  <loc>https://www.ardefa.com.br/#inicio</loc>
+  <lastmod>2026-02-02</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.9</priority>
+</url>
+
+<url>
+  <loc>https://www.ardefa.com.br/#inpev</loc>
+  <lastmod>2026-02-02</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+
+<url>
+  <loc>https://www.ardefa.com.br/#campo-limpo</loc>
+  <lastmod>2026-02-02</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+
+<url>
+  <loc>https://www.ardefa.com.br/#associacao</loc>
+  <lastmod>2026-02-02</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+
+<url>
+  <loc>https://www.ardefa.com.br/#processo</loc>
+  <lastmod>2026-02-02</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.7</priority>
+</url>
+
+<url>
+  <loc>https://www.ardefa.com.br/#associados</loc>
+  <lastmod>2026-02-02</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.7</priority>
+</url>
+
+<url>
+  <loc>https://www.ardefa.com.br/#calendario</loc>
+  <lastmod>2026-02-02</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+
+<url>
+  <loc>https://www.ardefa.com.br/#mapa</loc>
+  <lastmod>2026-02-02</lastmod>
+  <changefreq>yearly</changefreq>
+  <priority>0.6</priority>
+</url>
+
+<url>
+  <loc>https://www.ardefa.com.br/#contato</loc>
+  <lastmod>2026-02-02</lastmod>
+  <changefreq>yearly</changefreq>
+  <priority>0.7</priority>
+</url>
+
+</urlset>

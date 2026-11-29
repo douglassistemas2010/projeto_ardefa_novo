@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- 
+    ====================================
+    Desenvolvedor: Douglas Araujo Gomes
+    Contato: (44) 99918-6911
+    ====================================
+    -->
+<meta content="Douglas Araujo Gomes" name="developer"/>
+<meta content="44999186911" name="developer-contact"/>
+<title>História ARDEFA - Nossa Trajetória</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+<!-- Google Fonts - Tipografia Padrão -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet"/>
+
+<style>
+        :root {
+            --primary: #2E7D32;
+            --secondary: #0288D1;
+            --dark: #1a1a1a;
+            --light: #f4f7f6;
+            --white: #ffffff;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-display: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-display);
+            letter-spacing: -0.02em;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        
+
+        
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.02);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: var(--transition);
+        }
+
+        nav a:hover::after { 
+            width: 100%; 
+        }
+
+        .btn-contact {
+            background: linear-gradient(135deg, var(--primary), #1B5E20);
+            color: var(--white);
+            padding: 0.6rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+        }
+
+        /* HERO INTERNO */
+        .hero-interno {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+            position: relative;
+            margin-top: 70px;
+        }
+
+        .hero-interno h1 {
+            font-size: 2.4rem;
+            margin-bottom: 1rem;
+            animation: slideUp 1s ease;
+        }
+
+
+@media (min-width: 769px) {
+    .hero-interno h1 {
+        font-size: 4rem;
+    }
+}
+
+        .hero-interno p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            animation: slideUp 1.2s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SEÇÃO HISTÓRIA */
+        .historia-section {
+            background: var(--white);
+            padding: 5rem 10%;
+        }
+
+
+@media (max-width: 768px) {
+    .historia-section {
+        padding: 3rem 5%;
+    }
+}
+
+        .historia-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .brasao-container {
+            position: sticky;
+            top: 100px;
+            background: linear-gradient(135deg, #E8F5E9, var(--white));
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(46, 125, 50, 0.15);
+            text-align: center;
+        }
+
+        .brasao-container img {
+            width: 100%;
+            max-width: 280px;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.2));
+        }
+
+        .brasao-info {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--primary);
+        }
+
+        .brasao-info h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .brasao-info p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .conteudo-historia {
+            background: var(--white);
+        }
+
+        .conteudo-historia h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        .texto-historia {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #444;
+            text-align: justify;
+        }
+
+
+@media (max-width: 768px) {
+    .texto-historia {
+        text-align: left;
+        font-size: 0.95rem;
+    }
+}
+
+        .texto-historia p {
+            margin-bottom: 1.5rem;
+        }
+
+        .texto-historia strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* ESTATÍSTICAS */
+        
+
+        /* EMPRESAS ASSOCIADAS */
+        .empresas-box {
+            background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+                }
+
+        .empresas-box h3 {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .empresas-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.8rem;
+        }
+
+        .empresas-list li {
+            list-style: none;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .empresas-list li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* IMAGEM OPERAÇÃO */
+        .operacao-img {
+            margin: 2rem 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .operacao-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .operacao-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .operacao-caption {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        /* LEI BOX */
+        .lei-box {
+            background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            border-left: 5px solid #FF9800;
+        }
+
+        .lei-box h3 {
+            color: #E65100;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .lei-box p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* BOTÕES FLUTUANTES */
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        .home-btn {
+            background: linear-gradient(135deg, var(--primary), #1B5E20);
+        }
+
+        .home-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(135deg, #212121 0%, var(--dark) 100%);
+            color: #aaa;
+            padding: 4rem 10% 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h3 { 
+            color: var(--white); 
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-col ul { 
+            list-style: none; 
+        }
+
+        .footer-col li { 
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col i { 
+            margin-right: 10px; 
+            color: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 992px) {
+            .historia-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .brasao-container {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            
+            .hero-interno h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-interno p {
+                font-size: 1.1rem;
+            }
+            
+            .conteudo-historia h2 {
+                font-size: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .empresas-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    
+
+/* === AJUSTE LOGOS CABEÇALHO (IGUAL AO INDEX) === */
+
+.logo-img {
+    height: 50px;
+    width: auto;
+}
+
+.inpev-logo {
+    height: 52px;
+}
+
+.camposlimpo-header-logo {
+    height: 48px;
+}
+
+header.scrolled .inpev-logo {
+    height: 44px;
+}
+
+header.scrolled .camposlimpo-header-logo {
+    height: 40px;
+}
+
+
+/* === LOGO CONTAINER IGUAL AO INDEX (COPIADO 1:1) === */
+.logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+/* === HEADER IGUAL AO INDEX (COPIADO 1:1) === */
+header {
+            background: linear-gradient(180deg, #f0f0f0 0%, #eaeaea 100%);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.7rem 5%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+/* === FLOAT BUTTONS IGUAIS AO INDEX === */
+.float-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+
+@media (max-width: 768px) {
+    .float-buttons {
+        bottom: 15px;
+        right: 15px;
+    }
+    
+    .float-btn {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .float-btn i {
+        font-size: 1.2rem;
+    }
+}
+.float-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transition: var(--transition);
+            position: relative;
+        }
+.float-btn-tooltip {
+            position: absolute;
+            right: 75px;
+            background: var(--dark);
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 5px;
+            white-space: nowrap;
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+.float-btn-tooltip::after {
+            content: '';
+            position: absolute;
+            right: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 8px solid transparent;
+            border-left-color: var(--dark);
+        }
+.float-btn:hover .float-btn-tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+
+
+
+.hero-interno > *{
+    position: relative;
+    z-index: 2;
+}
+
+
+
+
+
+/* === ÊNFASE FRASE HERO HISTÓRIA – TEXTO BRANCO SIMPLES === */
+.hero-emphasis{
+    display: inline-block;
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #ffffff;
+    text-shadow:
+        0 4px 20px rgba(0,0,0,0.75),
+        0 0 35px rgba(0,0,0,0.55);
+}
+
+
+@media (max-width: 768px) {
+    .hero-emphasis {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+}
+
+
+/* === FUNDO HERO HISTÓRIA COM LAZY LOAD === */
+.hero-interno{
+    position: relative;
+    background-color: #1a1a1a; /* fallback */
+}
+
+.hero-interno.loaded{
+    background: url('imagens/historia_fundo.jpeg') center center / cover no-repeat;
+}
+
+.hero-interno::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0,0,0,0.25) 0%,
+        rgba(0,0,0,0.15) 40%,
+        rgba(0,0,0,0.35) 100%
+    );
+    z-index: 1;
+}
+
+.hero-interno > *{
+    position: relative;
+    z-index: 2;
+}
+
+
+
+/* === NÚMEROS QUE TRANSFORMAM – CARDS SEPARADOS === */
+.stats-box{
+    margin: 2rem 0;
+}
+
+.stats-box h3{
+    color: var(--primary);
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.stats-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+.stat-item{
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.5);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-item::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.stat-item:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+}
+
+.stat-item:hover::before{
+    transform: scaleX(1);
+}
+
+.stat-icon{
+    font-size: 2.5rem;
+    color: var(--secondary);
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover .stat-icon{
+    transform: scale(1.15);
+    color: var(--primary);
+}
+
+.stat-number{
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #2E7D32, #0288D1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+
+.stat-label{
+    font-weight: 600;
+    color: #333;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+
+/* === IMAGEM EQUIPE ARDEFA NO CARD === */
+.card-equipe-img{
+    width: 100%;
+    max-width: 100%;
+    border-radius: 16px;
+    margin-bottom: 1.2rem;
+    object-fit: cover;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+}
+
+
+/* === TÍTULO EQUIPE ARDEFA – FONTE MAIOR === */
+
+
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    .stat-item {
+        padding: 1.5rem 1rem;
+    }
+    
+    .stat-number {
+        font-size: 2.2rem;
+    }
+    
+    .stat-label {
+        font-size: 0.85rem;
+    }
+    
+    .stat-icon {
+        font-size: 2rem;
+    }
+}/* === AJUSTE TÍTULO EQUIPE ARDEFA === */
+.equipe-titulo{
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.45;
+    margin-top: 0.5rem;
+}
+
+
+/* === ALINHAMENTO HORIZONTAL PERFEITO DOS NÚMEROS === */
+.stat-number{
+    min-height: 3.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* === GALERIA ARDEFA === */
+.card-galeria-ardefa{
+    margin-top: 2.5rem;
+}
+
+.galeria-ardefa{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+}
+
+
+@media (max-width: 768px) {
+    .galeria-ardefa {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+    
+    .galeria-img {
+        height: 150px;
+    }
+}
+
+.galeria-img{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.galeria-img:hover{
+    transform: scale(1.04);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.28);
+}
+
+
+/* === LIGHTBOX GALERIA === */
+.lightbox{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    z-index: 9999;
+}
+
+.lightbox.active{
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-img{
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+}
+
+.lightbox-close{
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 2.5rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+.lightbox-prev,
+.lightbox-next{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3rem;
+    color: #fff;
+    cursor: pointer;
+    padding: 0 15px;
+    user-select: none;
+}
+
+
+@media (max-width: 768px) {
+    .lightbox-img{
+        max-width: 95%;
+        max-height: 80%;
+    }
+    
+    .lightbox-prev, .lightbox-next {
+        font-size: 2.5rem;
+        padding: 10px 15px;
+        background: rgba(0,0,0,0.5);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .lightbox-prev {
+        left: 10px;
+    }
+    
+    .lightbox-next {
+        right: 10px;
+    }
+    
+    .lightbox-close {
+        font-size: 2.5rem;
+        top: 10px;
+        right: 10px;
+        background: rgba(0,0,0,0.5);
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+    }
+    
+    .lightbox-caption {
+        bottom: 20px;
+        font-size: 0.85rem;
+        padding: 10px 20px;
+        max-width: 85%;
+    }
+}
+
+.lightbox-prev{ left: 20px; }
+.lightbox-next{ right: 20px; }
+
+/* Hover nas imagens */
+.galeria-img{
+    cursor: pointer;
+}
+
+.galeria-img:hover{
+    transform: scale(1.06);
+}
+
+
+
+/* === ANIMAÇÃO SUAVE: ÍCONE VOLTAR AO INÍCIO === */
+.header-back-home a i {
+    animation: pulseArrow 2s infinite;
+}
+
+@keyframes pulseArrow {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translateX(-4px);
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+
+/* === AJUSTE DE TAMANHO: ÍCONE E TEXTO VOLTAR AO INÍCIO === */
+.header-back-home a {
+    font-size: 1.25rem;
+}
+
+.header-back-home a i {
+    font-size: 1.35rem;
+}
+
+
+/* === LEGENDA GALERIA ARDEFA === */
+.galeria-item{
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.galeria-item figcaption{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  background: linear-gradient(
+    180deg, 
+    rgba(0,0,0,0) 0%, 
+    rgba(0,0,0,.60) 100%
+  );
+  padding: 10px 14px;
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 600;
+  border-radius: 0 0 14px 14px;
+  opacity: 1;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0,0,0,.5);
+}
+
+.lightbox-caption{
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,.85);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 22px;
+  font-size: .95rem;
+  font-weight: 600;
+  max-width: 90%;
+  text-align: center;
+  z-index: 10000;
+  box-shadow: 0 8px 20px rgba(0,0,0,.4);
+}
+
+
+@media (max-width: 768px) {
+    /* Header */
+    header {
+        padding: 0.8rem 3%;
+    }
+    
+    .logo-img {
+        height: 40px;
+    }
+    
+    .inpev-logo {
+        height: 42px;
+    }
+    
+    .camposlimpo-header-logo {
+        height: 38px;
+    }
+    
+    .header-back-home a {
+        font-size: 1rem;
+        gap: 0.3rem;
+    }
+    
+    .header-back-home a span {
+        font-size: 0.9rem;
+    }
+    
+    /* Hero */
+    .hero-interno {
+        height: 40vh;
+        margin-top: 60px;
+    }
+    
+    /* Brasão */
+    .brasao-container {
+        padding: 1.5rem;
+    }
+    
+    .brasao-container img {
+        max-width: 200px;
+    }
+    
+    /* Título Principal */
+    .conteudo-historia h2 {
+        font-size: 1.5rem;
+        line-height: 1.3;
+    }
+    
+    /* Empresas */
+    .empresas-box h3 {
+        font-size: 1.2rem;
+    }
+    
+    .empresas-list li {
+        font-size: 0.9rem;
+        padding: 0.4rem 0.8rem;
+    }
+    
+    /* Lei */
+    .lei-box h3 {
+        font-size: 1.2rem;
+    }
+    
+    .lei-box p {
+        font-size: 0.9rem;
+    }
+}
+
+
+
+/* === BREAKPOINT INTERMEDIÁRIO 480px === */
+@media (max-width: 480px) {
+    .hero-emphasis {
+        font-size: 1.1rem;
+    }
+
+    .galeria-ardefa{
+        grid-template-columns: 1fr;
+    }
+
+    .galeria-img {
+        height: 180px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+    }
+
+    .historia-section {
+        padding: 2rem 4%;
+    }
+}
+
+/* === MOBILE: OCULTAR LINK INÍCIO (APENAS DESKTOP) === */
+@media (max-width: 768px) {
+    .header-back-home {
+        display: none !important;
+    }
+}
+
+.header-back-home{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+}
+
+/* === AJUSTE LEGENDA GALERIA NO MOBILE === */
+@media (max-width: 768px) {
+    .galeria-item figcaption {
+        font-size: 0.8rem;
+        padding: 8px 10px;
+    }
+}
+
+/* === AJUSTE BOTÕES FLUTUANTES MOBILE PEQUENO === */
+@media (max-width: 480px) {
+    .float-buttons {
+        bottom: 10px;
+        right: 10px;
+    }
+
+    .float-btn {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+
+/* === OPÇÃO 1: TIPOGRAFIA ELEGANTE HERO === */
+.hero-interno h1{
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #ffffff;
+    text-shadow:
+        0 3px 12px rgba(0,0,0,0.45),
+        0 1px 2px rgba(0,0,0,0.35);
+}
+
+.hero-emphasis{
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    color: #ffffff;
+    text-shadow:
+        0 4px 18px rgba(0,0,0,0.55),
+        0 2px 4px rgba(0,0,0,0.35);
+}
+
+@media (max-width: 768px){
+    .hero-interno h1{
+        font-size: 2.4rem;
+        letter-spacing: 0.03em;
+    }
+
+    .hero-emphasis{
+        font-size: 1.05rem;
+        line-height: 1.5;
+    }
+}
+
+
+/* === EFEITO HOVER SUTIL NAS LEGENDAS (OPCIONAL) === */
+.galeria-item:hover figcaption{
+    background: linear-gradient(
+        180deg, 
+        rgba(0,0,0,0.1) 0%, 
+        rgba(0,0,0,.75) 100%
+    );
+}
+
+/* === TRANSIÇÃO SUAVE DA LEGENDA === */
+.galeria-item figcaption{
+    transition: background 0.3s ease;
+}
+
+
+/* === AJUSTE BOTÃO FLUTUANTE PARA iOS / MOBILE === */
+@media (max-width: 768px) {
+    .float-buttons {
+        bottom: 22px;
+        right: 18px;
+        gap: 12px;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .float-btn {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+    }
+
+    .float-btn i {
+        font-size: 1.3rem;
+    }
+
+    /* Remove tooltip no mobile (não funciona bem no touch/iOS) */
+    .float-btn-tooltip {
+        display: none;
+    }
+}
+
+
+/* === CARDS DE LOGOS – PARCEIROS ASSOCIADOS (GLASS EFFECT) === */
+.empresas-list{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.2rem;
+}
+
+.empresas-list li{
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 16px;
+    padding: 20px;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.empresas-list li:hover{
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 14px 38px rgba(0,0,0,0.18);
+}
+
+.empresas-list img{
+    max-height: 60px;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* MOBILE */
+@media (max-width: 768px){
+    .empresas-list{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .empresas-list li{
+        min-height: 85px;
+        padding: 14px;
+    }
+
+    .empresas-list img{
+        max-height: 48px;
+    }
+}
+
+
+/* === REMOVER ÍCONE/✓ ANTES DAS LOGOS === */
+.empresas-list li::before{
+    content: none !important;
+}
+
+
+/* === FUNDO COM IMAGEM + BLUR NO CARD GERAL DE EMPRESAS ASSOCIADAS === */
+.empresas-box{
+    position: relative;
+    overflow: hidden;
+}
+
+.empresas-box::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url('imagens/fundosite.jpg') center center / cover no-repeat;
+    filter: blur(8px);
+    transform: scale(1.1);
+    z-index: 0;
+}
+
+.empresas-box::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.35);
+    z-index: 1;
+}
+
+/* garante que o conteúdo fique acima do fundo */
+.empresas-box > *{
+    position: relative;
+    z-index: 2;
+}
+
+
+/* === TÍTULO EMPRESAS ASSOCIADAS – BRANCO COM SOMBRA SUAVE === */
+.empresas-titulo{
+    color: #ffffff;
+    text-shadow:
+        0 2px 6px rgba(0,0,0,0.55),
+        0 0 14px rgba(0,0,0,0.35);
+}
+.empresas-titulo i{
+    color: #ffffff;
+}
+
+
+/* === AJUSTE FINAL TÍTULO EMPRESAS ASSOCIADAS === */
+.empresas-titulo{
+    color: #ffffff !important;
+    text-shadow:
+        0 3px 8px rgba(0,0,0,0.75),
+        0 0 20px rgba(0,0,0,0.55);
+}
+
+.empresas-titulo i{
+    color: #ffffff !important;
+    text-shadow:
+        0 3px 8px rgba(0,0,0,0.75),
+        0 0 20px rgba(0,0,0,0.55);
+}
+
+
+/* === CARD RESPONSÁVEIS – MODERNO / VERDE CLARO === */
+.responsaveis-card{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin: 2.5rem 0;
+}
+
+.responsavel-item{
+    background: linear-gradient(135deg, #E8F5E9, #F1F8E9);
+    border-radius: 18px;
+    padding: 1.8rem;
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    box-shadow: 0 10px 32px rgba(46,125,50,0.18);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.responsavel-item:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 16px 42px rgba(46,125,50,0.28);
+}
+
+.responsavel-icon{
+    font-size: 2.6rem;
+    color: #2E7D32;
+    animation: pulseIcon 2.5s infinite;
+}
+
+@keyframes pulseIcon{
+    0%{ transform: scale(1); }
+    50%{ transform: scale(1.08); }
+    100%{ transform: scale(1); }
+}
+
+.responsavel-info{
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.responsavel-info strong{
+    font-size: 1.05rem;
+    color: #1B5E20;
+}
+
+.responsavel-info span{
+    font-size: 0.95rem;
+    color: #2E7D32;
+}
+
+.whats-link{
+    margin-top: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1B5E20;
+    text-decoration: none;
+    background: rgba(37,211,102,0.15);
+    padding: 6px 12px;
+    border-radius: 20px;
+    width: fit-content;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.whats-link i{
+    color: #25D366;
+    font-size: 1.1rem;
+}
+
+.whats-link:hover{
+    background: rgba(37,211,102,0.25);
+    transform: translateX(4px);
+}
+
+/* MOBILE */
+@media (max-width: 768px){
+    .responsavel-item{
+        padding: 1.4rem;
+    }
+
+    .responsavel-icon{
+        font-size: 2.2rem;
+    }
+}
+
+
+/* === BADGES PRESIDENTES – HISTÓRICO === */
+.pres-badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:28px;
+    height:28px;
+    border-radius:50%;
+    background:#e0e0e0;
+    color:#333;
+    font-size:0.75rem;
+    font-weight:700;
+    margin-right:10px;
+}
+
+.pres-badge.atual{
+    background:linear-gradient(135deg, var(--primary), var(--secondary));
+    color:#fff;
+    padding:0 10px;
+    border-radius:20px;
+    min-width:auto;
+    height:28px;
+}
+
+
+@media (max-width: 768px) {
+    .empresas-list li,
+    .stat-item {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(255,255,255,0.95) !important;
+    }
+}
+
+</style>
+</head>
+<body>
+<!-- 
+    ==============================================
+    ARDEFA - Associação Regional Oeste Paranaense
+    Desenvolvido por: Douglas Araujo Gomes
+    WhatsApp: (44) 99918-6911
+    ==============================================
+    -->
+<header>
+<a class="logo" href="index.html">
+<img alt="ARDEFA" class="logo-img" src="imagens/logo-ardefa.png"/><img alt="inpEV" class="inpev-logo" src="imagens/inpev-logo.png"/><img alt="Sistema Campo Limpo" class="camposlimpo-header-logo" src="imagens/campolimpo.png"/>
+</a>
+
+<nav class="header-back-home">
+  <a href="index.html" title="Voltar para a página inicial" 
+     style="display:inline-flex;align-items:center;gap:0.5rem;color:#0288D1;font-size:1.1rem;text-decoration:none;">
+    <i class="fas fa-arrow-left"></i>
+    <span style="font-weight:600;">Início</span>
+  </a>
+</nav>
+
+</header>
+<section class="hero-interno loaded">
+<div>
+<h1>Nossa História</h1>
+<p><span class="hero-emphasis">Há mais de duas décadas, a ARDEFA atua na preservação ambiental e na sustentabilidade do campo, em parceria com a inpEV, integrando o Sistema Campo Limpo.</span></p>
+</div>
+</section>
+<section class="historia-section">
+<div class="historia-grid">
+<!-- BRASÃO LATERAL -->
+<div class="brasao-container">
+<img alt="Brasão ARDEFA" src="imagens/ardefabrasao.png"/>
+<div class="brasao-info">
+<h3>Fundação</h3>
+<p><strong>10 de Outubro de 2001</strong></p>
+<p>Palotina - Paraná</p>
+</div>
+</div>
+<!-- CONTEÚDO PRINCIPAL -->
+<div class="conteudo-historia">
+<h2 style="color:#333333;">Associação Regional Oeste Paranaense de Distribuidores de Defensivos Agrícolas</h2>
+<div class="texto-historia">
+<p>A <strong>Associação Regional Oeste Paranaense de Distribuidores de Defensivos Agrícolas – ARDEFA</strong>, foi fundada em <strong>10 de outubro de 2001</strong> é uma entidade sem fins lucrativos que representa as empresas Associadas em suas obrigações e responsabilidades na destinação final às embalagens de agrotóxicos devolvidas pelos seus clientes.</p>
+<p>O processo congrega no <strong>Sistema Campo Limpo</strong> que reúne todas as partes do segmento agrícola, canais de distribuição, indústria produtora de defensivos, agricultores e o setor público, coordenados pelo <strong>Instituto Nacional de Processamento de Embalagens Vazias (InpEV)</strong>.</p>
+<p>Juntos buscam destinar as embalagens de defensivos agrícolas, visando a preservação do meio ambiente e a saúde humana. Cada elo tem suas responsabilidades definidas pela <strong>Lei 9.974/00</strong>. De 2002 até o período atual, a ARDEFA recebeu e destinou mais de <strong>75 Milhões</strong> de embalagens vazias de defensivos agrícolas.</p>
+<div class="stats-box">
+                    <h3>
+                        <i class="fas fa-chart-line"></i> Números que Transformam
+                    </h3>
+                    <div class="stats-grid">
+<div class="stat-item">
+<i class="fas fa-map-marked-alt stat-icon"></i><span class="stat-number">27</span>
+<span class="stat-label">Municípios Atendidos</span>
+</div>
+<div class="stat-item">
+<i class="fas fa-handshake stat-icon"></i><span class="stat-number">16</span>
+<span class="stat-label">Empresas Associadas</span>
+</div>
+<div class="stat-item">
+<i class="fas fa-building stat-icon"></i><span class="stat-number">97</span>
+<span class="stat-label">Unidades (Filiais)</span>
+</div>
+<div class="stat-item">
+<i class="fas fa-recycle stat-icon"></i><span class="stat-number">+75Mi</span>
+<span class="stat-label">Embalagens Processadas</span>
+</div>
+<div class="stat-item">
+<i class="fas fa-users stat-icon"></i><span class="stat-number">17</span>
+<span class="stat-label">Funcionários</span>
+</div>
+
+<div class="stat-item">
+<i class="fas fa-calendar-alt stat-icon"></i><span class="stat-number">+25</span>
+<span class="stat-label">Anos de Fundação</span>
+</div>
+
+</div>
+</div>
+<p>A <strong>ARDEFA atua em 27 municípios</strong> e está entre as principais associações do Paraná. A Associação tem como associadas <strong>16 empresas</strong>, que juntas possuem <strong>97 Unidades (filiais)</strong>, com sede própria localizada na <strong>PR 364 Km 07 na Linha Alvorada – Palotina – Paraná</strong>. A ARDEFA disponibiliza em seus municípios de região locais de devolução das embalagens utilizadas pelos locadores.</p>
+<p>A ARDEFA oferece também como opção de devolução de embalagens, Pontos Itinerantes, onde os produtores são atendidos por Equipes com suporte de <strong>02 Caminhões</strong>, permitindo o recebimento e a destinação ambientalmente corretas destes materiais, evitando danos a toda sociedade.</p>
+
+<p style="font-size:1.6rem; margin-top:2rem;"><strong>Histórico de nossos presidentes:</strong></p>
+<p>
+<span class="pres-badge">1º</span><strong>Ronaldo João Vendrame</strong> – 1º presidente<br/>
+<span class="pres-badge">2º</span><strong>Armando Lang</strong> – 2º presidente<br/>
+<span class="pres-badge">3º</span><strong>Olivio Meneghel</strong> – 3º presidente<br/>
+<span class="pres-badge">4º</span><strong>Luiz Carlos Paludo</strong> – 4º presidente<br/>
+<span class="pres-badge">5º</span><strong>Ronaldo João Vendrame</strong> – 5º presidente<br/>
+<span class="pres-badge">6º</span><strong>Carlos Alberto Konig</strong> – 6º presidente<br/>
+<span class="pres-badge">7º</span><strong>Vinicius Livi</strong> – 7º presidente<br/>
+<span class="pres-badge atual">8º · Atual</span><strong style="color:var(--secondary); font-weight:800;">Carlos Alberto Konig</strong>
+</p>
+
+
+<div class="responsaveis-card">
+  <div class="responsavel-item">
+    <i class="fas fa-user-tie responsavel-icon"></i>
+    <div class="responsavel-info">
+      <strong>Gerente Responsável</strong>
+      <span>Eliseu Lopes Dos Santos</span>
+      <a class="whats-link" href="https://wa.me/5544984191123" target="_blank">
+        <i class="fab fa-whatsapp"></i> Fale comigo
+      </a>
+    </div>
+  </div>
+
+  <div class="responsavel-item">
+    <i class="fas fa-user-check responsavel-icon"></i>
+    <div class="responsavel-info">
+      <strong>Responsável Técnico</strong>
+      <span>Olivio Meneghel</span>
+      <a class="whats-link" href="https://wa.me/5544998903098" target="_blank">
+        <i class="fab fa-whatsapp"></i> Fale comigo
+      </a>
+    </div>
+  </div>
+
+  <div class="responsavel-item">
+    <i class="fas fa-building responsavel-icon"></i>
+    <div class="responsavel-info">
+      <strong>Contato Escritório</strong>
+      <span>Osmar Ferreira da Silva</span>
+      <a class="whats-link" href="https://wa.me/5544984191141" target="_blank">
+        <i class="fab fa-whatsapp"></i> Fale comigo
+      </a>
+    </div>
+  </div>
+
+  <div class="responsavel-item">
+    <i class="fas fa-headset responsavel-icon"></i>
+    <div class="responsavel-info">
+      <strong>Contato Central</strong>
+      <span>Heriton da Silva</span>
+      <a class="whats-link" href="https://wa.me/5544984191152" target="_blank">
+        <i class="fab fa-whatsapp"></i> Fale comigo
+      </a>
+    </div>
+  </div>
+</div>
+
+
+<!-- OPERAÇÃO ARDEFA -->
+<div class="operacao-img">
+    <img alt="Operação ARDEFA"
+         src="imagens/operacao-ardefa.jpg"
+         onerror="this.remove()"/>
+    
+</div>
+
+<!-- EQUIPE ARDEFA -->
+<div class="operacao-img">
+    <img alt="Equipe ARDEFA"
+         class="card-equipe-img"
+         src="imagens/equipe.jpg"/>
+    <p class="operacao-caption equipe-titulo">
+        Equipe ARDEFA em ação
+    </p>
+</div>
+<div class="card card-galeria-ardefa"><div class="galeria-ardefa"><figure class="galeria-item"><img alt="ARDEFA 1" class="galeria-img" loading="lazy" src="imagens/ardefa1.jpg"/><figcaption>Nossa Frota</figcaption></figure>
+<figure class="galeria-item"><img alt="ARDEFA 2" class="galeria-img" loading="lazy" src="imagens/ardefa2.jpg"/><figcaption>Estrutura Industrial</figcaption></figure>
+<figure class="galeria-item"><img alt="ARDEFA 3" class="galeria-img" loading="lazy" src="imagens/ardefa3.jpg"/><figcaption>Estrutura Industrial</figcaption></figure>
+<figure class="galeria-item"><img alt="ARDEFA 4" class="galeria-img" loading="lazy" src="imagens/ardefa4.jpg"/><figcaption>Nossa Frota</figcaption></figure>
+<figure class="galeria-item"><img alt="ARDEFA 5" class="galeria-img" loading="lazy" src="imagens/ardefa5.jpg"/><figcaption>Estrutura Refeitório</figcaption></figure>
+<figure class="galeria-item"><img alt="ARDEFA 6" class="galeria-img" loading="lazy" src="imagens/ardefa6.jpg"/><figcaption>Escritório</figcaption></figure>
+<figure class="galeria-item"><img alt="ARDEFA 0" class="galeria-img" loading="lazy" src="imagens/ardefa0.jpg"/><figcaption>Escritório</figcaption></figure>
+<figure class="galeria-item"><img alt="ARDEFA 7" class="galeria-img" loading="lazy" src="imagens/ardefa7.jpg"/><figcaption>Dia Campo Limpo</figcaption></figure>
+<figure class="galeria-item"><img alt="ARDEFA 8" class="galeria-img" loading="lazy" src="imagens/ardefa8.jpg"/><figcaption>Equipe prêmio ACIPA</figcaption></figure>
+<figure class="galeria-item"><img alt="ARDEFA 9" class="galeria-img" loading="lazy" src="imagens/ardefa9.jpg"/><figcaption>Dia de Campo C.Vale</figcaption></figure>
+<figure class="galeria-item"><img alt="ARDEFA 10" class="galeria-img" loading="lazy" src="imagens/ardefa10.jpg"/><figcaption>Dia de Campo C.Vale</figcaption></figure>
+<figure class="galeria-item"><img alt="ARDEFA 11" class="galeria-img" loading="lazy" src="imagens/ardefa11.jpg"/><figcaption>Dia de Campo C.Vale</figcaption></figure></div></div>
+
+
+
+  
+</div>
+
+<h3 style="color: var(--secondary); font-size: 1.8rem; margin: 2rem 0 1rem;">Parcerias Institucionais</h3>
+<div class="texto-historia">
+<p>Para tanto, contamos com convênios e apoio de órgãos públicos e privados, tais como: <strong>inpEV, órgãos públicos de meio ambiente, Patrulha Rural, veículos de imprensa, universidades, escolas e prefeituras municipais</strong>.</p>
+</div>
+<div class="empresas-box">
+<h3 class="empresas-titulo"><i class="fas fa-handshake"></i> Empresas Associadas</h3>
+<ul class="empresas-list">
+<li><img src="imagens/associados/cvale.png" alt="C.Vale"></li>
+<li><img src="imagens/associados/aduplan.png" alt="Aduplan"></li>
+<li><img src="imagens/associados/agrobickel.png" alt="Agro Bickel"></li>
+<li><img src="imagens/associados/agromr.png" alt="Agro MR"></li>
+<li><img src="imagens/associados/andreis.png" alt="Agrícola Andreis"></li>
+<li><img src="imagens/associados/contiagro.png" alt="Contiagro"></li>
+<li><img src="imagens/associados/copacol.png" alt="Copacol"></li>
+<li><img src="imagens/associados/copagril.png" alt="Copagril"></li>
+
+<li><img src="imagens/associados/fortuna.png" alt="Agro Fortuna"></li>
+<li><img src="imagens/associados/horizonte.png" alt="Horizonte"></li>
+<li><img src="imagens/associados/integrada.png" alt="Integrada Cooperativa Agroindustrial"></li>
+<li><img src="imagens/associados/iriedi.png" alt="I. Riedi"></li>
+<li><img src="imagens/associados/siloti.png" alt="Siloti"></li>
+<li><img src="imagens/associados/souzacruz.png" alt="Souza Cruz"></li>
+<li><img src="imagens/associados/tertulia.png" alt="Tertúlia"></li>
+<li><img src="imagens/associados/d3.png" alt="Integrada D&3"></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="float-buttons"><a class="float-btn home-btn" href="index.html"><i class="fas fa-home"></i><span class="float-btn-tooltip">Voltar página inicial</span></a></div>
+<footer>
+<div class="footer-grid">
+<div class="footer-col">
+<h3>ARDEFA</h3>
+<p>Associação Regional Oeste Paranaense de Distribuidores de Defensivos Agrícolas.</p>
+<br/>
+<p>Transformando responsabilidade em preservação desde 2001.</p>
+</div>
+<div class="footer-col">
+<h3>Contato</h3>
+<ul>
+<li><i class="fas fa-map-marker-alt"></i> Rodovia PR 364, Linha Alvorada - Palotina/PR</li>
+<li><i class="fas fa-phone"></i> (44) 3649-1417</li>
+<li><i class="fas fa-envelope"></i> <a href="/cdn-cgi/l/email-protection#c1b1a0adaeb5a8afa081a4aca3a0ada0a6a4afb2b7a0bba8a0b2efaeb3a6efa3b3" style="color:#aaa;text-decoration:none;"><span class="__cf_email__" data-cfemail="9eeefff2f1eaf7f0ffdefbf3fcfff2fff9fbf0ede8ffe4f7ffedb0f1ecf9b0fcec">[email&#160;protected]</span></a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h3>Links Rápidos</h3>
+<ul>
+<li><a href="index.html" style="color:#aaa; text-decoration:none;">Página Inicial</a></li>
+<li><a href="historia.html" style="color:#aaa; text-decoration:none;">Nossa História</a></li>
+<li><a href="index.html#calendario" style="color:#aaa; text-decoration:none;">Calendário</a></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+</ul>
+</div>
+</div>
+<div class="copyright">
+            © 2026 ARDEFA. Todos os direitos reservados.
+        </div>
+
+<div class="footer-developer" style="margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.1);font-size:0.85rem;color:#888;text-align:center;display:flex;justify-content:center;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+  <span>Desenvolvido por Douglas</span>
+  <a href="https://wa.me/5544999186911" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.25rem;color:#25D366;text-decoration:none;transition:all 0.3s ease;" title="Entre em contato via WhatsApp">
+    <i class="fab fa-whatsapp" style="font-size:1.1rem;"></i>
+    <span style="font-size:0.85rem;">(44) 99918-6911</span>
+  </a>
+</div>
+
+</footer>
+<div class="lightbox" id="lightbox">
+<span class="lightbox-close">×</span>
+<span class="lightbox-prev">❮</span>
+<span class="lightbox-next">❯</span>
+<img alt="" class="lightbox-img" src=""/>
+<div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+document.addEventListener('DOMContentLoaded', function () {
+  const galleryImages = document.querySelectorAll('.galeria-img');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.querySelector('.lightbox-img');
+  const closeBtn = document.querySelector('.lightbox-close');
+  const nextBtn = document.querySelector('.lightbox-next');
+  const prevBtn = document.querySelector('.lightbox-prev');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+
+  let currentIndex = 0;
+
+  galleryImages.forEach((img, index) => {
+    img.addEventListener('click', () => {
+      currentIndex = index;
+      lightboxImg.src = img.src;
+      const caption = img.closest('.galeria-item').querySelector('figcaption').textContent;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.add('active');
+    });
+  });
+
+  function closeLightbox(){
+    lightbox.classList.remove('active');
+    lightboxCaption.textContent = '';
+  }
+
+  function showNext(){
+    currentIndex = (currentIndex + 1) % galleryImages.length;
+    lightboxImg.src = galleryImages[currentIndex].src;
+    const caption = galleryImages[currentIndex].closest('.galeria-item').querySelector('figcaption').textContent;
+    lightboxCaption.textContent = caption;
+  }
+
+  function showPrev(){
+    currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+    lightboxImg.src = galleryImages[currentIndex].src;
+    const caption = galleryImages[currentIndex].closest('.galeria-item').querySelector('figcaption').textContent;
+    lightboxCaption.textContent = caption;
+  }
+
+  closeBtn.addEventListener('click', closeLightbox);
+  nextBtn.addEventListener('click', showNext);
+  prevBtn.addEventListener('click', showPrev);
+
+  lightbox.addEventListener('click', (e) => {
+    if(e.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  // Navegação por teclado
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('active')) return;
+    
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') showNext();
+    if (e.key === 'ArrowLeft') showPrev();
+  });
+
+  // Suporte a gestos touch para mobile
+  let touchStartX = 0;
+  let touchEndX = 0;
+  
+  lightbox.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, false);
+  
+  lightbox.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+  }, false);
+  
+  function handleSwipe() {
+    const swipeThreshold = 50;
+    if (touchEndX < touchStartX - swipeThreshold) {
+      showNext(); // Swipe left = próxima
+    }
+    if (touchEndX > touchStartX + swipeThreshold) {
+      showPrev(); // Swipe right = anterior
+    }
+  }
+});
+</script>
+</body>
+</html> 

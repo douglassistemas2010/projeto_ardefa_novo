@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Calendário ARDEFA - 1º Semestre 2026</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Poppins:wght@600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        :root {
+            --primary: #2E7D32;
+            --secondary: #0288D1;
+            --dark: #1a1a1a;
+            --light: #f4f7f6;
+            --white: #ffffff;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-display: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            /* Ajuste para não cortar conteúdo sob o header fixo */
+            padding-top: 90px; 
+            
+            overflow-x: hidden; /* Previne rolagem horizontal na página inteira */
+        }
+
+        /* ================= HEADER (PADRÃO HISTORIA.HTML) ================= */
+        header {
+            background: linear-gradient(180deg, #f0f0f0 0%, #eaeaea 100%);
+            padding: 0.7rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px; /* Espaço entre logos */
+            text-decoration: none;
+        }
+
+        .logo-img { height: 50px; width: auto; }
+        .inpev-logo { height: 52px; width: auto; }
+        .camposlimpo-header-logo { height: 48px; width: auto; }
+
+        .header-back-home a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .header-back-home a:hover {
+            background: rgba(2, 136, 209, 0.1);
+        }
+
+        .header-back-home a i {
+            animation: pulseArrow 2s infinite;
+        }
+
+        @keyframes pulseArrow {
+            0% { transform: translateX(0); opacity: 1; }
+            50% { transform: translateX(-4px); opacity: 0.7; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        /* ================= LAYOUT PRINCIPAL ================= */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .page-title h1 {
+            font-size: 3rem;
+            font-family: var(--font-display);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { opacity: 0.9; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+
+        .page-title p {
+            color: var(--secondary);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title p::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* ================= TABELA RESPONSIVA (CARD VIEW) ================= */
+        .table-wrapper {
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            /* Importante: overflow hidden para não rolar, vamos ajustar via CSS */
+            overflow: hidden; 
+            border: 1px solid rgba(0,0,0,0.05);
+            margin-top: 2rem;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            /* Removido min-width fixo para permitir responsividade */
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--primary), #1B5E20);
+            color: var(--white);
+        }
+
+        th {
+            padding: 1.5rem;
+            font-family: var(--font-display);
+            text-align: left;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 1.2rem 1.5rem;
+            font-family: var(--font-body);
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.95rem;
+            vertical-align: middle;
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        tbody tr:hover {
+            background-color: #E8F5E9 !important;
+            transition: var(--transition);
+        }
+
+        /* Badges */
+        .badge {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .badge-equipe1 { background: #E8F5E9; color: #2E7D32; border: 1px solid #2E7D32; }
+        .badge-equipe2 { background: #E3F2FD; color: #0288D1; border: 1px solid #0288D1; }
+
+        /* Highlight Row */
+        .row-highlight {
+            background-color: rgba(46, 125, 50, 0.1) !important;
+            border-left: 5px solid var(--primary);
+            animation: pulseHighlight 2s infinite;
+        }
+
+        @keyframes pulseHighlight {
+            0% { background-color: rgba(46, 125, 50, 0.1); }
+            50% { background-color: rgba(46, 125, 50, 0.25); }
+            100% { background-color: rgba(46, 125, 50, 0.1); }
+        }
+
+        /* ================= BOTÕES FLUTUANTES ================= */
+        .floating-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 2000;
+        }
+
+        .float-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .btn-back { background: linear-gradient(135deg, var(--primary), #1B5E20); }
+        .btn-share { background: linear-gradient(135deg, var(--secondary), #0277BD); }
+
+        .float-btn:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Tooltip */
+        .float-btn::before {
+            content: attr(data-tooltip);
+            position: absolute;
+            right: 75px;
+            background: var(--dark);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            pointer-events: none;
+        }
+
+        .float-btn::after {
+            content: '';
+            position: absolute;
+            right: 65px;
+            border: 8px solid transparent;
+            border-left-color: var(--dark);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        .float-btn:hover::before,
+        .float-btn:hover::after {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-5px);
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: linear-gradient(135deg, #212121 0%, var(--dark) 100%);
+            color: #aaa;
+            padding: 4rem 10% 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h3 { 
+            color: var(--white); 
+            margin-bottom: 1.5rem;
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 0.8rem; font-family: var(--font-body); }
+        .footer-col i { margin-right: 10px; color: var(--secondary); }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* ================= RESPONSIVIDADE (MOBILE MAGIC) ================= */
+        @media (max-width: 900px) {
+            /* Ajustes Gerais */
+            .container { padding: 0 10px; }
+            .page-title h1 { font-size: 2rem; }
+            .page-title p { font-size: 1rem; }
+            
+            /* Ocultar link "Início" apenas no mobile */
+            .header-back-home {
+                display: none !important;
+            }
+            
+            /* Ajustes Header Mobile */
+            header { padding: 0.8rem 3%; flex-wrap: wrap; gap: 10px; justify-content: center; }
+            .logo { justify-content: center; width: 100%; margin-bottom: 5px; }
+            /* REMOVIDO - link início oculto no mobile */
+            
+            /* Tamanhos logos mobile */
+            .logo-img { height: 40px; }
+            .inpev-logo { height: 42px; }
+            .camposlimpo-header-logo { height: 38px; }
+
+            /* --- MÁGICA DA TABELA SEM ROLAGEM HORIZONTAL --- */
+            /* Transforma linhas em cards */
+            thead { display: none; } /* Esconde o cabeçalho da tabela */
+            
+            table, tbody, tr, td { display: block; width: 100%; }
+            
+            tr {
+                margin-bottom: 1.5rem;
+                background: #fff;
+                border: 1px solid #eee;
+                border-radius: 12px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+                overflow: hidden; /* Garante bordas arredondadas */
+            }
+
+            td {
+                text-align: right; /* Conteúdo à direita */
+                padding-left: 50%; /* Espaço para o rótulo */
+                position: relative;
+                border-bottom: 1px solid #f0f0f0;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 1rem;
+            }
+            
+            /* Inserção automática dos títulos via CSS */
+            td::before {
+                content: attr(data-label); /* Pega o texto do atributo data-label */
+                font-weight: 700;
+                color: var(--primary);
+                text-transform: uppercase;
+                font-size: 0.75rem;
+                text-align: left;
+            }
+
+            /* Específico para celular */
+            .badge { font-size: 0.7rem; padding: 0.3rem 0.6rem; }
+            
+            /* Ajuste destaque */
+            .row-highlight { border-left: 5px solid var(--primary); border-top: none; border-bottom: none; }
+        }
+
+        @media print {
+            .floating-container, header, .header-back-home { display: none !important; }
+            body { padding: 0 !important; background: white; }
+            .container { margin: 0 !important; max-width: 100% !important; padding: 0 !important; }
+            .table-wrapper { box-shadow: none !important; border: none !important; }
+            /* Na impressão, volta a ser tabela normal */
+            table { display: table !important; width: 100% !important; }
+            thead { display: table-header-group !important; }
+            tbody { display: table-row-group !important; }
+            tr { display: table-row !important; border: none !important; box-shadow: none !important; }
+            td { display: table-cell !important; text-align: left !important; border-bottom: 1px solid #ccc !important; }
+            td::before { content: none !important; }
+            .badge { border: 1px solid #ccc !important; -webkit-print-color-adjust: exact; }
+        }
+    
+/* === EFEITO DE CLIQUE BOTÃO FLUTUANTE (ORIGINAL) === */
+.float-btn.btn-share {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.float-btn.btn-share:active {
+    transform: scale(0.92);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.6);
+}
+
+</style>
+</head>
+<body>
+<header>
+<div class="logo">
+<img alt="ARDEFA" class="logo-img" src="imagens/logo-ardefa.png"/>
+<img alt="inpEV" class="inpev-logo" src="imagens/inpev-logo.png"/>
+<img alt="Sistema Campo Limpo" class="camposlimpo-header-logo" src="imagens/campolimpo.png"/>
+</div>
+<nav class="header-back-home">
+<a href="index.html" title="Voltar para a página inicial">
+<i class="fas fa-arrow-left"></i>
+<span>Início</span>
+</a>
+</nav>
+</header>
+<div class="container">
+<div class="page-title">
+<h1>Calendário de Recebimento</h1>
+<p>1º Semestre - 2026</p>
+</div>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Dia</th>
+<th>Data</th>
+<th>Equipe</th>
+<th>Saída</th>
+<th>Início</th>
+<th>Local de Recebimento</th>
+<th>Encerramento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">02/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>NOVA AURORA - COOATOL/C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">02/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>TUPASSI - COOATOL/C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">03/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ASSIS CHATEUBRIAND - C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">03/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ASSIS CHATEUBRIAND - C VALE/AGROPAR</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">04/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ASSIS CHATEUBRIAND - I RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">04/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ASSIS CHATEUBRIAND - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">05/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ENCANTADO - C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">05/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ENCANTADO - I.RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">06/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>NICE - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">06/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>BARREIRO - C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">09/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>SEDE-ALVORADA CVEL - I.RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">09/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ITAIPULANDIA - I.RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">10/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>SÃO PEDRO DO IGUAÇU - I RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">10/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>SÃO PEDRO DO IGUAÇU - COOATOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">11/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>SÃO LUIZ DO OESTE - I. RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">11/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>SÃO LUIZ DO OESTE - COOATOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">12/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:45</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>TOLEDO - I RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">12/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>TOLEDO - COOATOL/C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">13/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>VILA IPIRANGA - COOATOL/C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">13/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>VILA NOVA - COOATOL/CVALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">16/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>S J DAS PALMEIRAS - COPAGRIL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">16/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:45</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>M.C.RONDON - AGRO BICKEL LTDA</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">17/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>SUB-SEDE STA HEL - COPAGRIL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">17/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>SUB-SEDE STA HEL - I RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">18/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>PORTO MENDES - COPAGRIL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">18/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>PORTO MENDES - SOUZA CRUZ</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">19/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>MARGARIDA - UNID. L S JOÃO</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">19/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>MARGARIDA - A. HORIZONTE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">20/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>IGUIPORÃ - COPAGRIL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">20/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>IGUIPORÃ - AGRICOLA HORIZONTE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">23/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>BELA VISTA - C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">23/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>BELA VISTA - COPAGRIL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">24/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>BELA VISTA - INTEGRADA</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">24/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>GUAIRA - INTEGRADA</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">25/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>OLIVEIRA CASTRO - COPAGRIL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">25/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>MARACAJU - I. RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">26/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>GUAIRA - COPAGRIL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">26/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>GUAIRA - I. RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">27/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>GUAIRA - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">27/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>BAIRRO CATARINENSE - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">30/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>EXT. EXPER. COPAGRIL - COPAGRIL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">30/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>SÃO CLEMENTE - COPAGRIL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">31/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ENTRE RIOS - COPAGRIL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">31/03/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:45</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>CONCORDIA OESTE - COOATOL/C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">01/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>MERCEDES - COPAGRIL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">01/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>MERCEDES - AGRICOLA ANDREIS </strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">02/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>MERCEDES - AGRIC. HORIZONTE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">02/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>MERCEDES - INTEGRADA</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">06/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>PAULISTANEA - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">07/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ALTO PIQUiRI - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">08/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>BRASILANDIA - C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">09/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>SÃO FRANCISCO - C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">10/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>BRAGANTINA - I. RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">13/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">06:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>COLETA ESPECIAL - GOIERÊ</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">13/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">06:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>COLETA ESPECIAL - GOIERÊ</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">14/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>NOVA AURORA - COOATOL/C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">14/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>TUPASSI - COOATOL/C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">15/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ASSIS CHATEUBRIAND - I RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">15/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>BRASILANDIA - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">16/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ASSIS CHATEUBRIAND - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">16/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ASSIS CHATEUBRIAND - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">17/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ASSIS CHATEUBRIAND - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">17/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ASSIS CHATEUBRIAND - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">20/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>JESUITAS - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">22/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ENCANTADO - C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">22/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ENCANTADO - I.RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">23/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>NICE - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">23/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>BARREIRO - C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">24/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>COMUM. STO ANT. - PAV. COMUNITARIO</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">24/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>VILA FLORESTA - PAV. COMUNITARIO</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">27/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:45</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>TOLEDO - I RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">27/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>CANDEIA - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">28/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:20</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>PEROLA - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">28/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:20</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>PEROLA - I. RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">29/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>MARIPA - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">29/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>MARIPA - I. RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">30/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>NOVA STA ROSA - I. RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">30/04/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>SANTA FÉ - C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">04/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>PALMITOLANDIA - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">04/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:20</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>PALMITOPOLIS - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">05/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>JOTAESSE - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">05/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>UNIVERSO - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">06/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>CENTRAL STA CRUZ - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">06/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>CARAJAS - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">07/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>IRACEMA - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">07/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>IRACEMA - I RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+
+
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">11/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>PATO BRAGADO - COPAGRIL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">11/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>EXT. EXPER. COPAGRIL - COPAGRIL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">12/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:45</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>QUATRO PONTES - COPAGRIL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">12/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:45</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>QUATRO PONTES - AGRIC. HORIZONTE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">13/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>NOVO SARANDI - AGRIC. HORIZONTE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">13/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:20</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>BOM JARDIM - AGRIC. HORIZONTE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">14/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:20</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>SÃO ROQUE - COPAGRIL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">14/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>CURVADO - PAVILH. COMUNITARIO</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">15/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>NOVO HORIZONTE - PAVILH. COMUNITARIO</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">15/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>NOVO TRÊS PASSOS - PAVILH. COMUNITARIO</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">18/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>PAULISTANEA - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">19/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ALTO PIQUiRI - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">20/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>BRASILANDIA - C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">21/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ASSIS CHATEUBRIAND - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">21/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ASSIS CHATEUBRIAND - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">22/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ASSIS CHATEUBRIAND - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">22/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ASSIS CHATEUBRIAND - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">25/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>JESUITAS - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">27/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>FORMOSA - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">28/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>JOTAESSE - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">29/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>TERRA NOVA - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">29/05/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>BRASILANDIA - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">01/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>NOVO SOBRADINHO - COOATOL/C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">01/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>MARGARIDA - UNID. L S JOÃO</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">02/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:20</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>M.C.RONDON - COOATOL/C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">02/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:45</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>M.C.RONDON - AGRO BICKEL LTDA</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">03/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>TERRA ROXA - C.VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">03/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>TERRA ROXA - I.RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">05/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>SANTA RITA/T. ROXA - C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">05/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>SANTA RITA/T. ROXA - I. RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">08/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>BELA VISTA - C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">08/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>BELA VISTA - COPAGRIL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">09/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>BELA VISTA - INTEGRADA</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">09/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>GUAIRA - INTEGRADA</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">10/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>OLIVEIRA CASTRO - COPAGRIL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">10/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>MARACAJU - I. RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">11/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>GUAIRA - COPAGRIL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">11/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>GUAIRA - I. RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">12/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>GUAIRA - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">12/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>BAIRRO CATARINENSE - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">15/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>SEDE-ALVORADA CVEL - I.RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">15/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:45</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>TOLEDO - I RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">16/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>VILA IPIRANGA - COOATOL/C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">16/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>TOLEDO - COOATOL/C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">17/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>SÃO PEDRO DO IGUAÇU - I RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">17/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>SÃO PEDRO DO IGUAÇU - COOATOL/ C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">18/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>SÃO LUIZ DO OESTE - I. RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">18/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>SÃO LUIZ DO OESTE - COOATOL/C VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">19/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>VILA NOVA - COOATOL/CVALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">19/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>CANDEIA - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">22/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>COMUNID. STO ANTONIO - SALÃO DA IGREJA</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">22/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>COM.S.JOSE/CAFELANDIA - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">23/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>CAMPINA - CAFELAND. - SALÃO DA IGREJA</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">23/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>CENTRAL STA CRUZ - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">24/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>CARAJAS - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUARTA</strong></td>
+<td data-label="Data">24/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:15</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>FORMOSA - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">25/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>IRACEMA - COPACOL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>QUINTA</strong></td>
+<td data-label="Data">25/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>IRACEMA - I RIEDI</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">26/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ASSIS CHATEUBRIAND - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEXTA</strong></td>
+<td data-label="Data">26/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">08:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>ASSIS CHATEUBRIAND - C. VALE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">29/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>MERCEDES - COPAGRIL</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>SEGUNDA</strong></td>
+<td data-label="Data">29/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:00</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>MERCEDES - AGRICOLA ANDREIS </strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">30/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe2">EQUIPE 2</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>MERCEDES - AGRIC. HORIZONTE</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+<tr>
+<td data-label="Dia"><strong>TERÇA</strong></td>
+<td data-label="Data">30/06/2026</td>
+<td data-label="Equipe"><span class="badge badge-equipe1">EQUIPE 1</span></td>
+<td data-label="Saída">07:30</td>
+<td data-label="Início">09:00Hs</td>
+<td data-label="Local"><strong>MERCEDES - INTEGRADA</strong></td>
+<td data-label="Encerramento">16:30</td>
+</tr>
+
+
+
+
+
+
+</tbody>
+</table>
+</div>
+</div>
+<div class="floating-container">
+<button class="float-btn btn-share" data-tooltip="Compartilhar" onclick="shareCalendarLink()">
+<i class="fas fa-share-alt"></i>
+</button>
+<a class="float-btn btn-back" data-tooltip="Voltar ao Início" href="index.html">
+<i class="fas fa-home"></i>
+</a>
+</div>
+<script>
+        
+
+
+
+
+
+        function highlightNearestDate() {
+            const rows = document.querySelectorAll('tbody tr');
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            let nearestRow = null;
+            let minDiff = Infinity;
+
+            rows.forEach(row => {
+                const dateCell = row.cells[1];
+                if (dateCell) {
+                    const dateStr = dateCell.textContent.trim();
+                    const [day, month, year] = dateStr.split('/').map(Number);
+                    const rowDate = new Date(year, month - 1, day);
+                    
+                    const diff = Math.abs(rowDate - today);
+                    
+                    // Priorizar datas futuras ou iguais se a diferença for pequena
+                    if (diff < minDiff) {
+                        minDiff = diff;
+                        nearestRow = row;
+                    }
+                }
+            });
+
+            if (nearestRow) {
+                nearestRow.classList.add('row-highlight');
+                // Se for mobile, talvez rolar suavemente até perto
+                if (window.innerWidth < 768) {
+                    // nearestRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', highlightNearestDate);
+    </script>
+<footer>
+<div class="footer-grid">
+<div class="footer-col">
+<h3>ARDEFA</h3>
+<p>Associação Regional Oeste Paranaense de Distribuidores de Defensivos Agrícolas.</p>
+<br/>
+<p>Transformando responsabilidade em preservação desde 2001.</p>
+</div>
+<div class="footer-col">
+<h3>Contato</h3>
+<ul>
+<li><i class="fas fa-map-marker-alt"></i> Rodovia PR 364, Linha Alvorada - Palotina/PR</li>
+<li><i class="fas fa-phone"></i> (44) 3649-1417</li>
+<li><i class="fas fa-envelope"></i> <a href="mailto:palotina@embalagensvazias.org.br" style="color:#aaa;text-decoration:none;">palotina@embalagensvazias.org.br</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h3>Links Rápidos</h3>
+<ul>
+<li><a href="index.html" style="color:#aaa; text-decoration:none;">Página Inicial</a></li>
+<li><a href="historia.html" style="color:#aaa; text-decoration:none;">Nossa História</a></li>
+<li><a href="#" style="color:#aaa; text-decoration:none;">Calendário</a></li>
+</ul>
+</div>
+</div>
+<div class="copyright">
+            © 2026 ARDEFA. Todos os direitos reservados.
+        </div>
+
+<div class="footer-developer" style="margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.1);font-size:0.85rem;color:#888;text-align:center;display:flex;justify-content:center;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+  <span>Desenvolvido por Douglas</span>
+  <a href="https://wa.me/5544999186911" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.25rem;color:#25D366;text-decoration:none;transition:all 0.3s ease;" title="Entre em contato via WhatsApp">
+    <i class="fab fa-whatsapp" style="font-size:1.1rem;"></i>
+    <span style="font-size:0.85rem;">(44) 99918-6911</span>
+  </a>
+</div>
+
+</footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+);
+    } else {
+        navigator.clipboard.writeText(url).then(() => {
+            alert('Link do calendário copiado com sucesso!');
+        });
+    }
+}
+</script>
+
+<script>
+async function shareCalendarLink() {
+    const btn = document.querySelector('.btn-share');
+    const originalContent = btn.innerHTML;
+    
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+    btn.disabled = true;
+    btn.style.cursor = 'not-allowed';
+    
+    try {
+        const url = window.location.href;
+        const title = 'Calendário ARDEFA - 1º Semestre 2026';
+        const text = '📅 Confira o calendário oficial de recebimento de embalagens da ARDEFA. Informação sempre atualizada para agricultores do Oeste do Paraná.';
+        
+        await new Promise(resolve => setTimeout(resolve, 300));
+        
+        if (navigator.share) {
+            await navigator.share({ title, text, url });
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            btn.style.background = 'linear-gradient(135deg, #4CAF50, #388E3C)';
+        } else {
+            await navigator.clipboard.writeText(url);
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            btn.style.background = 'linear-gradient(135deg, #4CAF50, #388E3C)';
+            
+            const tooltip = document.createElement('div');
+            tooltip.textContent = 'Link copiado!';
+            tooltip.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#2E7D32;color:white;padding:1rem 2rem;border-radius:12px;font-weight:600;font-size:1.1rem;box-shadow:0 10px 40px rgba(0,0,0,0.3);z-index:99999;animation:fadeInOut 2s ease;';
+            
+            const style = document.createElement('style');
+            style.textContent = '@keyframes fadeInOut{0%{opacity:0;transform:translate(-50%,-50%) scale(0.8);}20%{opacity:1;transform:translate(-50%,-50%) scale(1);}80%{opacity:1;transform:translate(-50%,-50%) scale(1);}100%{opacity:0;transform:translate(-50%,-50%) scale(0.8);}}';
+            document.head.appendChild(style);
+            document.body.appendChild(tooltip);
+            
+            setTimeout(() => {
+                document.body.removeChild(tooltip);
+                document.head.removeChild(style);
+            }, 2000);
+        }
+        
+        setTimeout(() => {
+            btn.innerHTML = originalContent;
+            btn.style.background = '';
+            btn.disabled = false;
+            btn.style.cursor = 'pointer';
+        }, 1500);
+        
+    } catch (error) {
+        console.error('Erro ao compartilhar:', error);
+        btn.innerHTML = '<i class="fas fa-times"></i>';
+        btn.style.background = 'linear-gradient(135deg, #f44336, #c62828)';
+        alert('Não foi possível compartilhar. Tente novamente.');
+        
+        setTimeout(() => {
+            btn.innerHTML = originalContent;
+            btn.style.background = '';
+            btn.disabled = false;
+            btn.style.cursor = 'pointer';
+        }, 2000);
+    }
+}
+</script>
+
+
+<script>
+async function shareCalendarLink() {
+    const btn = document.querySelector('.btn-share');
+    const originalContent = btn.innerHTML;
+
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+    btn.disabled = true;
+    btn.style.cursor = 'not-allowed';
+
+    try {
+        const url = window.location.href;
+
+        const mensagem = `📅 *Calendário ARDEFA - 1º Semestre 2026*
+
+Confira os locais e datas de recebimento de embalagens vazias de defensivos agrícolas na sua região!
+
+🌱 Sistema Campo Limpo
+♻️ Sustentabilidade no campo
+📍 Oeste do Paraná
+
+Acesse: ${url}
+
+*ARDEFA - Compromisso com o meio ambiente desde 2001*`;
+
+        await new Promise(resolve => setTimeout(resolve, 400));
+
+        if (navigator.share) {
+            await navigator.share({
+                title: 'Calendário ARDEFA 2026',
+                text: mensagem,
+                url: url
+            });
+
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            btn.style.background = 'linear-gradient(135deg, #4CAF50, #388E3C)';
+
+            setTimeout(() => restoreBtn(), 1500);
+
+        } else {
+            await navigator.clipboard.writeText(mensagem);
+
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            btn.style.background = 'linear-gradient(135deg, #4CAF50, #388E3C)';
+
+            mostrarNotificacao('📋 Mensagem copiada! Cole onde quiser compartilhar.');
+
+            setTimeout(() => restoreBtn(), 1500);
+        }
+
+    } catch (error) {
+        console.error('Erro ao compartilhar:', error);
+
+        if (error.name === 'AbortError') {
+            restoreBtn();
+            return;
+        }
+
+        btn.innerHTML = '<i class="fas fa-times"></i>';
+        btn.style.background = 'linear-gradient(135deg, #f44336, #c62828)';
+
+        mostrarNotificacao('❌ Não foi possível compartilhar. Tente novamente.', true);
+
+        setTimeout(() => restoreBtn(), 2000);
+    }
+
+    function restoreBtn() {
+        btn.innerHTML = originalContent;
+        btn.style.background = '';
+        btn.disabled = false;
+        btn.style.cursor = 'pointer';
+    }
+}
+
+function mostrarNotificacao(texto, erro = false) {
+    const notif = document.createElement('div');
+    notif.textContent = texto;
+    notif.style.cssText = `
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: ${erro ? '#d32f2f' : '#2E7D32'};
+        color: white;
+        padding: 1.2rem 2.5rem;
+        border-radius: 16px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+        z-index: 99999;
+        animation: slideInOut 3s ease;
+        text-align: center;
+        max-width: 90%;
+    `;
+
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes slideInOut {
+            0% { opacity: 0; transform: translate(-50%, -60%); }
+            15% { opacity: 1; transform: translate(-50%, -50%); }
+            85% { opacity: 1; transform: translate(-50%, -50%); }
+            100% { opacity: 0; transform: translate(-50%, -40%); }
+ 
