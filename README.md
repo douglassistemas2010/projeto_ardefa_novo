@@ -1,108 +1,39 @@
-# ARDEFA – Associação Regional Oeste Paranaense de Distribuidores de Defensivos Agrícolas
+# ARDEFA · nova versão do site (página única)
 
-Site institucional da **ARDEFA**, desenvolvido em **HTML, CSS e JavaScript** e hospedado via **GitHub Pages**, com foco em sustentabilidade, logística reversa de embalagens agrícolas e educação ambiental no Oeste do Paraná.
+Remodelagem completa do site institucional da **ARDEFA** (Associação Regional Oeste Paranaense de Distribuidores de Defensivos Agrícolas, Palotina-PR).
 
-🌐 **Site publicado em:**  
-https://douglassistemas2010.github.io/Ardefa/
+> **Este repositório é uma cópia de trabalho privada, sem hospedagem.**
+> O site no ar (ardefa.com.br) continua sendo publicado pelo repositório `Ardefa`, que não é alterado por aqui.
+> O arquivo `CNAME` foi renomeado para `CNAME.original` de propósito, para nunca apontar o domínio para esta cópia.
 
-📍 **Localização:** Palotina – PR
+## Estrutura
 
----
-
-## 🌱 Sobre a ARDEFA
-
-A **ARDEFA (Associação Regional Oeste Paranaense de Distribuidores de Defensivos Agrícolas)** atua desde 2001 na gestão da logística reversa de embalagens vazias de defensivos agrícolas, em conformidade com a Lei nº 9.974.
-
-O site apresenta:
-- A história e missão da ARDEFA  
-- O ciclo da logística reversa  
-- Informações sobre o Sistema Campo Limpo e o inpEV  
-- Associados parceiros  
-- Calendário de recolhimento  
-- Localização e canais de contato  
-
----
-
-## 🧩 Estrutura do Projeto
-
-```plaintext
+```
 /
-├── index.html              # Página principal
-├── historia.html           # Página institucional (história)
-├── calendario_ardefa.html  # Calendário completo de recolhimento
-├── imagens/                # Imagens do site
-│   └── associados/
-└── README.md
+├── index.html            # o site inteiro (HTML + CSS + JS em um único arquivo)
+├── assets/img/           # imagens otimizadas (≈6 MB, antes ≈58 MB)
+│   └── associados/       # logos das 16 empresas associadas
+├── favicon*, apple-touch-icon.png
+├── robots.txt, sitemap.xml
+├── googlef54cb41774c6646a.html   # verificação do Google Search Console
+├── CNAME.original        # domínio do site oficial (desativado nesta cópia)
+└── _site_antigo/         # versão anterior (index, história, calendário e imagens originais)
 ```
 
----
+## Seções da página
 
-## 🛠️ Tecnologias Utilizadas
+Início (com status "aberto/fechado" da central) · Números · Acesso rápido · Nossa história e presidentes · Como funciona (5 etapas) e tríplice lavagem · Impacto (gráfico anual 2002–2025 e por material) · Calendário itinerante (busca, filtro por mês, próximo atendimento) · Associados · Parceria inpEV / Campo Limpo · Galeria · Vídeos · Dúvidas frequentes · Equipe e contato.
 
-- HTML5  
-- CSS3 (inline no index.html)  
-- JavaScript (Vanilla)  
-- Font Awesome (ícones)  
-- Google Maps Embed  
+## Como atualizar
 
-⚠️ Site totalmente estático, sem backend.
+- **Calendário:** no fim do `index.html`, edite o bloco `<script type="application/json" id="calData">`. Cada linha é um atendimento: `data` (AAAA-MM-DD), `equipe`, `saida`, `inicio`, `local`, `unidade` e `fim`. Atualize também o campo `semestre`. O site calcula sozinho o próximo atendimento e marca as datas já realizadas.
+- **Gráfico de impacto:** lista `YEARS` (kg por ano, a partir de 2002) e `MATS` (kg por material) no script.
+- **Associados, galeria e etapas:** listas `LOGOS`, `PHOTOS` e `STEPS` no script.
 
----
+## Tecnologia
 
-## 🌐 Hospedagem – GitHub Pages
+HTML, CSS e JavaScript puros, sem bibliotecas nem etapa de build. Fontes Inter e Sora (Google Fonts) e ícones SVG embutidos. Vídeos do YouTube e o Google Maps só carregam quando o visitante clica, o que deixa a página mais rápida. Inclui SEO (meta tags, Open Graph e dados estruturados), acessibilidade (navegação por teclado, contraste e respeito a "reduzir movimento") e versão de impressão do calendário.
 
-Este projeto utiliza **GitHub Pages** para hospedagem.
+Para ver: abra o `index.html` no navegador.
 
-### Configuração:
-
-1. Repositório: **Ardefa**
-2. Branch: `main`
-3. Pasta: `/ (root)`
-4. Caminho:
-   ```
-   https://SEU-USUARIO.github.io/Ardefa/
-   ```
-
-Após o primeiro commit, o deploy é automático.
-
----
-
-## 🚀 Execução Local
-
-Nenhuma instalação é necessária.
-
-Basta abrir:
-```
-index.html
-```
-diretamente no navegador.
-
----
-
-## ♿ Boas Práticas Aplicadas
-
-- Design responsivo  
-- Animações leves (CSS + JS)  
-- Scroll suave  
-- Código organizado  
-- Compatível com GitHub Pages  
-
----
-
-## 🤝 Manutenção
-
-Qualquer alteração:
-- Commit na branch `main`
-- Publicação automática no GitHub Pages
-
----
-
-## 📄 Licença
-
-Projeto institucional da **ARDEFA**.  
-Uso condicionado à autorização da associação.
-
----
-
-© 2026 – ARDEFA  
-Educação ambiental, responsabilidade e compromisso com o futuro.
+© ARDEFA · Desenvolvido por Douglas

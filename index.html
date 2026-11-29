@@ -1,2588 +1,1316 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-
-<!-- Favicon ARDEFA -->
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta content="Douglas Araujo Gomes" name="developer"/>
-<meta content="44999186911" name="developer-contact"/>
-<title>ARDEFA - Associação Regional Oeste Paranaense de Distribuidores de Defensivos Agrícolas</title>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARDEFA · Logística reversa de embalagens vazias de defensivos agrícolas · Palotina-PR</title>
+<meta name="description" content="Desde 2001, a ARDEFA recebe e destina corretamente as embalagens vazias de defensivos agrícolas no Oeste do Paraná. Central em Palotina-PR, postos itinerantes em 27 municípios e parceria com o inpEV no Sistema Campo Limpo.">
+<meta name="theme-color" content="#0B3B34">
+<link rel="canonical" href="https://ardefa.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="ARDEFA">
+<meta property="og:title" content="ARDEFA · Embalagem vazia tem destino certo">
+<meta property="og:description" content="Logística reversa de embalagens vazias de defensivos agrícolas no Oeste do Paraná, desde 2001.">
+<meta property="og:url" content="https://ardefa.com.br/">
+<meta property="og:image" content="https://ardefa.com.br/assets/img/fundosite.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
-
-
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/fundosite.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "name": "ARDEFA – Associação Regional Oeste Paranaense de Distribuidores de Defensivos Agrícolas",
+  "alternateName": "ARDEFA",
+  "url": "https://ardefa.com.br/",
+  "logo": "https://ardefa.com.br/assets/img/logo-ardefa.png",
+  "foundingDate": "2001-10-10",
+  "email": "palotina@embalagensvazias.org.br",
+  "telephone": "+55-44-3649-1417",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rodovia PR 364, Km 07, Linha Alvorada",
+    "addressLocality": "Palotina",
+    "addressRegion": "PR",
+    "postalCode": "85950-000",
+    "addressCountry": "BR"
+  },
+  "sameAs": [
+    "https://www.facebook.com/ardefa.centralderecebimento",
+    "https://instagram.com/ardefa_embalagensvazias"
+  ]
+}
+</script>
 <style>
-:root {
-    --primary: #2E7D32;
-    --secondary: #0288D1;
-    --dark: #1a1a1a;
-    --light: #f4f7f6;
-    --white: #ffffff;
-    --transition: all 0.3s ease;
-
-    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-display: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: var(--font-body);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background-color: var(--light);
-    color: var(--dark);
-    line-height: 1.6;
-    overflow-x: hidden;
-}
-
-/* TIPOGRAFIA MODERNA - MANTÉM TODOS OS GRADIENTES */
-h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
-    letter-spacing: -0.02em;
-}
-
-section {
-    scroll-margin-top: 110px;
-}
-
-/* HEADER */
-header {
-    background: linear-gradient(180deg, #f0f0f0 0%, #eaeaea 100%);
-    padding: 1rem 5%;
-    position: fixed;
-    width: 100%;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid rgba(0,0,0,0.05);
-    transition: var(--transition);
-}
-
-header.scrolled {
-    background: rgba(255, 255, 255, 0.95);
-    padding: 0.7rem 5%;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    transition: var(--transition);
-}
-
-.logo-img {
-    height: 50px;
-    width: auto;
-    transition: var(--transition);
-}
-
-header.scrolled .logo-img {
-    height: 40px;
-}
-
-.inpev-logo {
-    height: 52px;
-}
-
-.camposlimpo-header-logo {
-    height: 48px;
-}
-
-header.scrolled .inpev-logo {
-    height: 44px;
-}
-
-header.scrolled .camposlimpo-header-logo {
-    height: 40px;
-}
-
-nav ul {
-    display: flex;
-    list-style: none;
-    gap: 2rem;
-}
-
-nav a {
-    text-decoration: none;
-    color: var(--dark);
-    font-weight: 600;
-    transition: var(--transition);
-    position: relative;
-}
-
-nav a:hover {
-    color: var(--primary);
-}
-
-nav a::after {
-    content: '';
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: -5px;
-    left: 0;
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
-    transition: var(--transition);
-}
-
-nav a:hover::after { 
-    width: 100%; 
-}
-
-
-/* ===== MENU HAMBÚRGUER - PRIORIDADE ALTA ===== */
-.menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 1.8rem;
-    color: var(--dark);
-    cursor: pointer;
-    padding: 10px;
-    transition: var(--transition);
-}
-
-.menu-toggle:hover {
-    color: var(--primary);
-}
-
-.menu-toggle:active {
-    transform: scale(0.95);
-}
-
-
-/* HERO */
-.hero {
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: var(--white);
-    padding: 0 20px;
-    position: relative;
-    overflow: hidden;
-    background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.35)), url('imagens/fundosite.jpg');
-    background-size: cover;
-    background-position: center center;
-    background-attachment: fixed;
-}
-
-.hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 20% 50%, rgba(46, 125, 50, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(2, 136, 209, 0.15) 0%, transparent 50%);
-    animation: pulse 8s ease-in-out infinite;
-    z-index: 1;
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: 0.5; }
-    50% { opacity: 1; }
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-}
-
-.hero-content h1 {
-    font-size: 3.92rem;
-    margin-bottom: 2rem;
-    font-weight: 900;
-    letter-spacing: 2px;
-    line-height: 1.2;
-}
-
-.hero-content p {
-    font-size: 1.4rem;
-    max-width: 800px;
-    margin: 0 auto 2.5rem;
-    opacity: 0.95;
-    text-shadow: 2px 2px 15px rgba(0,0,0,0.5);
-}
-
-.cta-button {
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    display: inline-block;
-    padding: 1.2rem 3rem;
-    background: linear-gradient(135deg, var(--secondary), #0277BD);
-    color: var(--white);
-    text-decoration: none;
-    font-size: 1.1rem;
-    border-radius: 50px;
-    font-weight: bold;
-    transition: var(--transition);
-    box-shadow: 0 8px 25px rgba(2, 136, 209, 0.4);
-}
-
-.cta-button:hover {
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 12px 35px rgba(2, 136, 209, 0.5);
-}
-
-.scroll-indicator {
-    position: absolute;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-    animation: bounce 2s infinite;
-    z-index: 3;
-}
-
-.scroll-indicator i {
-    font-size: 2rem;
-    color: var(--white);
-    opacity: 0.8;
-}
-
-@keyframes bounce {
-    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
-    40% { transform: translateX(-50%) translateY(-10px); }
-    60% { transform: translateX(-50%) translateY(-5px); }
-}
-
-/* TÍTULOS DE SEÇÃO PADRONIZADOS */
-.section-header {
-    text-align: center;
-    margin-bottom: 1.5rem;
-}
-
-.section-heading {
-    font-size: 2.8rem;
-    font-weight: 800;
-    line-height: 1.15;
-    display: inline-block;
-    position: relative;
-    padding-bottom: 0.9rem;
-    background: linear-gradient(135deg, #1B5E20, #000000);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.section-heading::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    transform: translateX(-50%);
-    width: 70px;
-    height: 3px;
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
-    border-radius: 3px;
-}
-
-.section-heading.white-title {
-    background: none;
-    -webkit-text-fill-color: #ffffff;
-    color: #ffffff;
-}
-
-/* IMPACT SECTION */
-.impact-section {
-    padding: 5rem 10%;
-    background: linear-gradient(135deg, var(--white) 0%, #E8F5E9 100%);
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.impact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 2rem;
-    margin-top: 2rem;
-}
-
-.impact-card {
-    padding: 1.8rem;
-    padding: 2.5rem;
-    background: var(--white);
-    border-radius: 20px;
-    transition: var(--transition);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-}
-
-.impact-card:hover {
-    transform: translateY(-15px) scale(1.03);
-    box-shadow: 0 15px 40px rgba(46, 125, 50, 0.2);
-}
-
-.impact-number {
-    font-size: 2.3rem;
-    font-weight: 800;
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    display: block;
-    margin-bottom: 0.5rem;
-}
-
-/* ABOUT */
-.about {
-    padding: 5rem 10%;
-    display: flex;
-    align-items: center;
-    gap: 1.5rem; /* Reduzido conforme solicitado */
-    flex-wrap: wrap;
-    background: var(--white);
-}
-
-.about-img {
-    flex: 1;
-    min-width: 300px;
-    max-width: 450px;
-    animation: logoFloat 6s ease-in-out infinite;
-}
-
-@keyframes logoFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-20px); }
-}
-
-.about-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.about-text {
-    flex: 1;
-    min-width: 300px;
-}
-
-.about-text h2 {
-    font-size: 2.8rem;
-    margin-bottom: 1.5rem;
-    line-height: 1.2;
-    color: var(--dark);
-}
-
-.about-text p { 
-    margin-bottom: 1rem; 
-    color: #555;
-    font-size: 1.05rem;
-}
-
-.about-history-btn {
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    display: inline-block;
-    margin-top: 2rem;
-    padding: 1rem 2.5rem;
-    background: linear-gradient(135deg, #0288D1, #0277BD);
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 1.05rem;
-    border-radius: 50px;
-    box-shadow: 0 8px 25px rgba(2, 136, 209, 0.4);
-    transition: var(--transition);
-}
-
-.about-history-btn:hover {
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 12px 35px rgba(2, 136, 209, 0.6);
-}
-
-/* PROCESS */
-.process {
-    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('imagens/agricultor-embalagens.jpg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    color: var(--white);
-    padding: 5rem 10%;
-    text-align: center;
-}
-
-.process-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2.5rem;
-    margin-top: 2rem;
-}
-
-.process-item {
-    background: rgba(255,255,255,0.15);
-    padding: 2.5rem;
-    border-radius: 20px;
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(255,255,255,0.2);
-    transition: var(--transition);
-}
-
-.process-item:hover {
-    transform: translateY(-10px);
-    background: rgba(255,255,255,0.25);
-    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
-}
-
-.process-icon {
-    font-size: 3.5rem;
-    margin-bottom: 1.5rem;
-    color: #81C784;
-}
-
-/* PARTNERS */
-.partners {
-    background: var(--white);
-    padding: 5rem 10%;
-    text-align: center;
-    overflow: hidden;
-}
-
-.partners-carousel {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start !important; /* Força o alinhamento no início */
-    gap: 10px !important; /* Espaçamento fixo e pequeno de 10px */
-    animation: scroll 30s linear infinite;
-    width: max-content;
-    margin-top: 2rem;
-}
-
-@keyframes scroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-}
-
-.partners-carousel:hover {
-    animation-play-state: paused;
-}
-
-.partner-logo {
-    flex-shrink: 0;
-    width: 140px; /* Reduzido de 180px para 140px */
-    height: 100px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.5rem; /* Reduzido de 1rem para 0.5rem */
-    background: var(--white);
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-    transition: var(--transition);
-}
-
-.partner-logo:hover {
-    transform: translateY(-10px) scale(1.1);
-    box-shadow: 0 15px 40px rgba(46, 125, 50, 0.2);
-}
-
-.partner-logo img {
-    max-height: 60px;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-}
-
-/* CALENDAR */
-.calendar {
-    position: relative;
-    background-image: url('imagens/fundo-calendario.jpg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    padding: 5rem 10%;
-    overflow: hidden;
-}
-
-/* Overlay com blur suave */
-.calendar::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-    background: rgba(255,255,255,0.35);
-    z-index: 0;
-}
-
-/* Conteúdo acima do blur */
-.calendar > * {
-    position: relative;
-    z-index: 1;
-}
-
-.calendar-content {
-    display: flex;
-    align-items: center;
-    gap: 4rem;
-    flex-wrap: wrap;
-    margin-top: 2rem;
-}
-
-.calendar-image {
-    flex: 1;
-    min-width: 300px;
-    max-width: 500px;
-}
-
-.calendar-image img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 16px;
-}
-
-.calendar-text {
-    flex: 1;
-    min-width: 300px;
-}
-
-.calendar-text p {
-    font-size: 1.35em;
-    color: #0D2A4A;
-    line-height: 1.8;
-    margin-bottom: 2rem;
-    font-weight: 700;
-}
-
-.calendar-btn {
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    display: inline-flex;
-    align-items: center;
-    gap: 15px;
-    padding: 1.2rem 2.5rem;
-    background: linear-gradient(135deg, var(--secondary), #0277BD);
-    color: var(--white);
-    text-decoration: none;
-    font-size: 1.1rem;
-    border-radius: 50px;
-    font-weight: bold;
-    transition: var(--transition);
-    box-shadow: 0 8px 25px rgba(2, 136, 209, 0.4);
-}
-
-.calendar-btn:hover {
-    transform: translateY(-3px) scale(1.08);
-    box-shadow: 0 15px 40px rgba(2, 136, 209, 0.6);
-}
-
-.calendar-btn i {
-    font-size: 1.5rem;
-}
-
-.calendar-features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 1.5rem;
-    margin-top: 2rem;
-}
-
-.calendar-feature {
-    background: rgba(255, 255, 255, 0.9);
-    padding: 1rem;
-    border-radius: 12px;
-    text-align: center;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-    transition: var(--transition);
-    backdrop-filter: blur(4px);
-}
-
-.calendar-feature:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(2, 136, 209, 0.2);
-}
-
-.calendar-feature i {
-    font-size: 2rem;
-    color: var(--secondary);
-    margin-bottom: 0.5rem;
-}
-
-.calendar-feature h4 {
-    font-size: 1rem;
-    color: var(--dark);
-    margin-bottom: 0.3rem;
-}
-
-.calendar-feature p {
-    font-size: 0.9rem;
-    color: #777;
-    margin: 0;
-}
-
-/* VIDEOS */
-.videos {
-    background: var(--white);
-    padding: 5rem 10%;
-}
-
-.videos-description {
-    text-align: center;
-    font-size: 1.1rem;
-    color: #666;
-    max-width: 700px;
-    margin: 0 auto 3rem;
-}
-
-.videos-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-}
-
-.video-card {
-    background: linear-gradient(135deg, #f8f9fa, var(--white));
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    transition: var(--transition);
-}
-
-.video-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 50px rgba(46, 125, 50, 0.2);
-}
-
-.video-wrapper {
-    position: relative;
-    padding-bottom: 56.25%;
-    height: 0;
-    overflow: hidden;
-    background: #000;
-}
-
-.video-thumbnail {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.video-info {
-    padding: 1.5rem;
-    text-align: center;
-}
-
-.video-info h3 {
-    font-size: 1.3rem;
-    color: var(--primary);
-    margin-bottom: 0.5rem;
-}
-
-.video-info p {
-    color: #777;
-    font-size: 0.95rem;
-}
-
-.video-link {
-    display: inline-block;
-    margin-top: 0.8rem;
-    padding: 0.6rem 1.3rem;
-    background: linear-gradient(135deg, #FF0000, #CC0000);
-    color: white;
-    text-decoration: none;
-    border-radius: 25px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    transition: var(--transition);
-    box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
-}
-
-.video-link:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(255, 0, 0, 0.4);
-}
-
-.video-link i {
-    margin-right: 0.5rem;
-}
-
-/* INPEV SECTION */
-.inpev-section {
-    padding: 5rem 10%;
-    background-image: linear-gradient(180deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.65) 35%, rgba(255,255,255,0.45) 70%, rgba(255,255,255,0.85) 100%), url('imagens/fundo_inpev.jpg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-}
-
-.inpev-header {
-    text-align: center;
-    margin-bottom: 3rem;
-}
-
-.inpev-logos-center {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 18px;
-    margin-bottom: 1rem;
-}
-
-.inpev-logo-big,
-.campolimpo-logo-big {
-    height: 120px;
-    width: auto;
-}
-
-.inpev-header p {
-    color: #2f2f2f;
-    font-size: 1.15rem;
-    line-height: 1.7;
-    max-width: 900px;
-    margin: 0 auto;
-}
-
-.inpev-cards {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-}
-
-.inpev-card {
-    background: rgba(255,255,255,0.30);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255,255,255,0.55);
-    border-radius: 22px;
-    padding: 2.6rem 2rem;
-    text-align: center;
-    box-shadow: 0 30px 60px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.45);
-    transition: var(--transition);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    position: relative;
-    overflow: hidden;
-}
-
-.inpev-card:hover {
-    transform: translateY(-12px);
-    box-shadow: 0 30px 70px rgba(46,125,50,0.28);
-}
-
-.inpev-card i {
-    font-size: 3.2rem;
-    color: #0288D1;
-    margin-bottom: 1.3rem;
-}
-
-.inpev-card h3 {
-    font-size: 1.45rem;
-    font-weight: 800;
-    background: linear-gradient(135deg, #1B5E20, #388E3C);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 0.7rem;
-}
-
-.inpev-card p {
-    font-size: 1rem;
-    line-height: 1.65;
-    color: #2f2f2f;
-}
-
-.inpev-card.main {
-    background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('imagens/agendamento.jpg');
-    background-size: cover;
-    background-position: center;
-    border: 1px solid rgba(255,255,255,0.35);
-}
-
-.inpev-card.main h3,
-.inpev-card.main p,
-.inpev-card.main i {
-    color: #ffffff;
-    -webkit-text-fill-color: #ffffff;
-}
-
-.inpev-ribbon {
-    position: absolute;
-    top: 16px;
-    left: -36px;
-    width: 170px;
-    padding: 8px 0;
-    text-align: center;
-    background: linear-gradient(135deg, #FFB74D 0%, #FF9800 40%, #F57C00 70%, #EF6C00 100%);
-    color: #ffffff;
-    font-size: 0.78rem;
-    font-weight: 900;
-    letter-spacing: 1.2px;
-    transform: rotate(-30deg);
-    box-shadow: 0 10px 28px rgba(255,152,0,0.65), inset 0 1px 0 rgba(255,255,255,0.45);
-    z-index: 60;
-    text-transform: uppercase;
-}
-
-.inpev-card-footer {
-    margin-top: 2rem;
-    display: flex;
-    justify-content: center;
-}
-
-.inpev-access-btn {
-    background: var(--primary);
-    color: #fff;
-    padding: 0.6rem 1.6rem;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: var(--transition);
-    animation: pulse-access 2.5s infinite;
-}
-
-.inpev-access-btn:hover {
-    background: #1B5E20;
-    transform: translateY(-2px);
-}
-
-@keyframes pulse-access {
-    0% {
-        box-shadow: 0 0 0 0 rgba(27, 94, 32, 0.6);
-    }
-    70% {
-        box-shadow: 0 0 0 14px rgba(27, 94, 32, 0);
-    }
-    100% {
-        box-shadow: 0 0 0 0 rgba(27, 94, 32, 0);
-    }
-}
-
-.btn-blue {
-    background: linear-gradient(135deg, #0288D1, #0277BD);
-    box-shadow: 0 6px 18px rgba(2,136,209,0.35);
-    animation: none;
-}
-
-.btn-blue:hover {
-    background: linear-gradient(135deg, #0277BD, #01579B);
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 10px 28px rgba(2,136,209,0.55);
-}
-
-.inpev-card.main .inpev-access-btn {
-    background: linear-gradient(135deg, #FF9800, #F57C00);
-    box-shadow: 0 6px 18px rgba(255,152,0,0.45);
-}
-
-.inpev-card.main .inpev-access-btn:hover {
-    background: linear-gradient(135deg, #F57C00, #EF6C00);
-    box-shadow: 0 10px 28px rgba(255,152,0,0.65);
-}
-
-/* MAP */
-
-
-/* ===== AJUSTE DO GRÁFICO - RESPONSIVIDADE ===== */
-.chart-container {
-    position: relative;
-    width: 100%;
-    max-width: 1100px;
-    margin: 3rem auto 0;
-    padding: 0 20px;
-    box-sizing: border-box;
-}
-
-.chart-container canvas {
-    display: block;
-    width: 100% !important;
-    height: auto !important;
-    max-height: 400px;
-}
-
-@media (max-width: 768px) {
-
-    .inpev-cards {
-        gap: 15px;
-    }
-
-    .inpev-card {
-        padding: 1.8rem 1.3rem;
-    }
-
-    .inpev-ribbon {
-        font-size: 0.68rem;
-        width: 145px;
-        top: 15px;
-        left: -38px;
-        padding: 7px 0;
-        letter-spacing: 0.9px;
-        transform: rotate(-35deg);
-        transform-origin: center center;
-        box-shadow: 0 8px 20px rgba(255,152,0,0.55), inset 0 1px 0 rgba(255,255,255,0.4);
-    }
-
-    .inpev-card.main {
-        padding-top: 2.5rem !important;
-        overflow: visible;
-    }
-
-
-@media (max-width: 768px) and (min-width: 481px) {
-    .inpev-ribbon {
-        font-size: 0.7rem;
-        width: 130px;
-        top: 14px;
-        left: -30px;
-    }
-}
-
-    .chart-container {
-        padding: 0 10px;
-        max-width: 100%;
-    }
-
-@media (max-width: 480px) {
-    .inpev-ribbon {
-        font-size: 0.62rem;
-        width: 135px;
-        top: 13px;
-        left: -35px;
-        padding: 6px 0;
-        letter-spacing: 0.75px;
-        transform: rotate(-36deg);
-    }
-
-    .inpev-card.main {
-        padding-top: 2.3rem !important;
-        min-height: 300px;
-    }
-    
-    .inpev-card {
-        padding: 2rem 1.2rem;
-        min-height: 280px;
-    }
-}
-
-    .chart-container canvas {
-        max-height: 300px;
-    }
-
-    /* Ajuste específico iOS - título menor */
-    .chart-container {
-        padding: 0 15px;
-    }
-}
-
-@media (max-width: 480px) {
-    .chart-container canvas {
-        max-height: 220px;
-    }
-
-    .impact-section p {
-        font-size: 0.95rem;
-        padding: 0 10px;
-    }
-
-    .chart-container canvas {
-        max-height: 250px;
-    }
-}
-
-.map-section {
-    position: relative;
-    background: linear-gradient(
-        180deg,
-        rgba(220,235,225,0.95) 0%,
-        rgba(200,225,205,0.9) 45%,
-        rgba(220,235,225,0.95) 100%
-    );
-    padding: 5rem 10%;
-    overflow: hidden;
-}
-
-/* textura sutil para profundidade */
-.map-section::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(
-        circle at 20% 20%,
-        rgba(46,125,50,0.10),
-        transparent 60%
-    ),
-    radial-gradient(
-        circle at 80% 80%,
-        rgba(2,136,209,0.06),
-        transparent 60%
-    );
-    z-index: 0;
-}
-
-.map-section > * {
-    position: relative;
-    z-index: 1;
-}
-
-.map-content-wrapper {
-    display: flex;
-    gap: 20px;
-    margin-top: 2rem;
-    align-items: stretch;
-}
-
-.map-container {
-    flex: 2;
-    height: 450px;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
-    transition: var(--transition);
-}
-
-.map-container:hover {
-    box-shadow: 0 15px 50px rgba(46, 125, 50, 0.25);
-    transform: translateY(-5px);
-}
-
-.map-container iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-}
-
-.map-side-image {
-    flex: 1;
-    height: 450px;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
-    transition: var(--transition);
-}
-
-.map-side-image:hover {
-    box-shadow: 0 15px 50px rgba(46, 125, 50, 0.25);
-    transform: translateY(-5px);
-}
-
-.map-side-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: var(--transition);
-}
-
-.map-side-image:hover img {
-    transform: scale(1.05);
-}
-
-.map-info {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-    margin-top: 2rem;
-}
-
-.map-info-card {
-    background: linear-gradient(135deg, #E8F5E9, var(--white));
-    padding: 1.5rem;
-    border-radius: 15px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-    transition: var(--transition);
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-}
-
-.map-info-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(46, 125, 50, 0.15);
-}
-
-.map-info-card i {
-    font-size: 2rem;
-    color: var(--primary);
-    flex-shrink: 0;
-    width: 60px;
-    height: 60px;
-    background: rgba(255,255,255,0.8);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-}
-
-.map-card-text h3 {
-    font-size: 1rem;
-    margin-bottom: 0.2rem;
-    color: var(--secondary);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-weight: 800;
-}
-
-.map-card-text p {
-    color: #444;
-    line-height: 1.4;
-    font-size: 0.95rem;
-    font-weight: 600;
-}
-
-.map-directions-btn {
-    display: inline-block;
-    margin-top: 2rem;
-    padding: 1rem 2rem;
-    background: linear-gradient(135deg, var(--secondary), #0277BD);
-    color: var(--white);
-    text-decoration: none;
-    border-radius: 50px;
-    font-weight: bold;
-    transition: var(--transition);
-    box-shadow: 0 4px 15px rgba(2, 136, 209, 0.3);
-}
-
-.map-directions-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(2, 136, 209, 0.5);
-}
-
-.map-directions-btn i {
-    margin-right: 0.5rem;
-}
-
-/* FLOAT BUTTONS */
-.float-buttons {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    z-index: 999;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-/* iOS Safe Area - Prioridade Alta */
-@supports (padding: max(0px)) {
-    .float-buttons {
-        bottom: max(30px, env(safe-area-inset-bottom, 30px));
-        right: max(30px, env(safe-area-inset-right, 30px));
-    }
-}
-
-.float-btn {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--white);
-    text-decoration: none;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-    transition: var(--transition);
-    position: relative;
-}
-
-.whatsapp-btn {
-    background: linear-gradient(135deg, #25D366, #128C7E);
-}
-
-.whatsapp-btn:hover {
-    background: linear-gradient(135deg, #128C7E, #075E54);
-    transform: translateY(-5px) scale(1.1);
-    box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
-}
-
-.instagram-btn {
-    background: linear-gradient(135deg, #E4405F, #C13584, #833AB4);
-}
-
-.instagram-btn:hover {
-    background: linear-gradient(135deg, #C13584, #833AB4, #5851DB);
-    transform: translateY(-5px) scale(1.1);
-    box-shadow: 0 8px 30px rgba(228, 64, 95, 0.5);
-}
-
-.email-btn {
-    background: linear-gradient(135deg, var(--secondary), #0277BD);
-}
-
-.facebook-btn {
-    background: linear-gradient(135deg, #1877F2, #0D47A1);
-}
-
-.facebook-btn:hover {
-    background: linear-gradient(135deg, #0D47A1, #08306B);
-    transform: translateY(-5px) scale(1.1);
-    box-shadow: 0 8px 30px rgba(24,119,242,0.55);
-}
-
-.email-btn:hover {
-    background: linear-gradient(135deg, #0277BD, #01579B);
-    transform: translateY(-5px) scale(1.1);
-    box-shadow: 0 8px 30px rgba(2, 136, 209, 0.5);
-}
-
-.historia-btn {
-    background: linear-gradient(135deg, #FF9800, #F57C00);
-}
-
-.historia-btn:hover {
-    background: linear-gradient(135deg, #F57C00, #EF6C00);
-    transform: translateY(-5px) scale(1.1);
-    box-shadow: 0 8px 30px rgba(255, 152, 0, 0.5);
-}
-
-.float-btn i {
-    font-size: 28px;
-}
-
-.float-btn-tooltip {
-    font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    position: absolute;
-    right: 75px;
-    background: var(--dark);
-    color: var(--white);
-    padding: 8px 15px;
-    border-radius: 5px;
-    white-space: nowrap;
-    font-size: 0.9rem;
-    font-weight: 600;
-    opacity: 0;
-    visibility: hidden;
-    transition: var(--transition);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-}
-
-.float-btn-tooltip::after {
-    content: '';
-    position: absolute;
-    right: -8px;
-    top: 50%;
-    transform: translateY(-50%);
-    border: 8px solid transparent;
-    border-left-color: var(--dark);
-}
-
-.float-btn:hover .float-btn-tooltip {
-    font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    opacity: 1;
-    visibility: visible;
-}
-
-/* FOOTER */
-footer {
-    background: linear-gradient(135deg, #212121 0%, var(--dark) 100%);
-    color: #aaa;
-    padding: 4rem 10% 1rem;
-}
-
-.footer-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 3rem;
-    margin-bottom: 3rem;
-}
-
-.footer-col h3 { 
-    color: var(--white); 
-    margin-bottom: 1.5rem;
-    font-size: 1.3rem;
-}
-
-.footer-col ul { 
-    list-style: none; 
-}
-
-.footer-col li { 
-    margin-bottom: 0.8rem;
-}
-
-.footer-col i { 
-    margin-right: 10px; 
-    color: var(--secondary);
-}
-
-.copyright {
-    text-align: center;
-    border-top: 1px solid #333;
-    padding-top: 2rem;
-    font-size: 0.9rem;
-}
-
-/* REVEAL ANIMATION */
-.reveal {
-    opacity: 0;
-    transform: translateY(50px);
-    transition: all 1s ease;
-}
-
-.reveal.active {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* === ÊNFASE ESCURA PARA TEXTO DO HERO === */
-.hero-content h1,
-.hero-content p {
-    text-shadow:
-        0 4px 20px rgba(0,0,0,0.85),
-        0 0 35px rgba(0,0,0,0.65);
-}
-
-/* === DESTAQUE ESCURO DIRETO NAS LOGOS (SEM FUNDO) === */
-.inpev-logo-big,
-.campolimpo-logo-big {
-    filter: drop-shadow(0 6px 18px rgba(255,255,255,0.75))
-            drop-shadow(0 0 28px rgba(255,255,255,0.55));
+/* =========================================================
+   ARDEFA · site institucional (página única)
+   Paleta derivada da marca: grafite #6D6E70 + verde-água #00A99D
+   ========================================================= */
+:root{
+  --ink:#10201D;
+  --ink-2:#3E4A47;
+  --muted:#66736F;
+  --line:#E3E1D8;
+  --sand:#F6F4EE;
+  --sand-2:#EDEAE0;
+  --white:#FFFFFF;
+  --forest:#0B3B34;
+  --forest-2:#0F4A41;
+  --teal:#00A99D;          /* cor da marca (superfícies e destaques grandes) */
+  --teal-ink:#00756C;      /* verde-água para texto sobre claro (contraste AA) */
+  --teal-chart:#009C90;    /* marca de gráfico validada */
+  --teal-soft:#E2F4F1;
+  --graphite:#6D6E70;
+  --sun:#F2B544;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow:0 1px 2px rgba(16,32,29,.06),0 8px 24px rgba(16,32,29,.06);
+  --shadow-lg:0 2px 6px rgba(16,32,29,.08),0 24px 60px rgba(16,32,29,.14);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --display:'Sora','Inter',system-ui,sans-serif;
+  --wrap:1200px;
+  --header-h:76px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:17px;line-height:1.6;color:var(--ink);background:var(--sand);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;letter-spacing:-.02em;margin:0;font-weight:600}
+p{margin:0}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:fixed;left:16px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.ico{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico.fill{fill:currentColor;stroke:none}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:.85em 1.35em;border-radius:999px;border:1.5px solid transparent;font-weight:600;font-size:.95rem;text-decoration:none;line-height:1;transition:transform .2s var(--ease),background-color .2s,box-shadow .2s,border-color .2s,color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--teal);color:#062A25;box-shadow:0 6px 20px rgba(0,169,157,.35)}
+.btn-primary:hover{background:#13BBAE;box-shadow:0 10px 28px rgba(0,169,157,.45)}
+.btn-dark{background:var(--forest);color:#fff}
+.btn-dark:hover{background:var(--forest-2)}
+.btn-ghost{border-color:rgba(255,255,255,.45);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.16);border-color:#fff}
+.btn-line{border-color:var(--line);background:var(--white);color:var(--ink)}
+.btn-line:hover{border-color:var(--teal);color:var(--teal-ink)}
+.btn-sm{padding:.6em 1em;font-size:.875rem}
+
+/* ---------- cabeçalho ---------- */
+.header{position:fixed;inset:0 0 auto;z-index:100;height:var(--header-h);display:flex;align-items:center;transition:background-color .3s,box-shadow .3s,height .3s}
+.header .wrap{display:flex;align-items:center;gap:28px}
+.header.solid{background:rgba(255,255,255,.92);backdrop-filter:saturate(160%) blur(14px);box-shadow:0 1px 0 var(--line);--header-h:66px;height:66px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex:none}
+.brand-logo{background:#fff;border-radius:12px;padding:8px 12px;display:flex;align-items:center;transition:padding .3s,box-shadow .3s;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.header.solid .brand-logo{box-shadow:none;padding:6px 4px}
+.brand-logo img{height:26px;width:auto}
+.nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+.nav a{color:#fff;text-decoration:none;font-weight:500;font-size:.94rem;padding:8px 12px;border-radius:999px;transition:background-color .2s,color .2s}
+.nav a:hover{background:rgba(255,255,255,.14)}
+.header.solid .nav a{color:var(--ink-2)}
+.header.solid .nav a:hover{background:var(--sand);color:var(--ink)}
+.nav a.active{color:var(--teal-ink)!important;background:var(--teal-soft)!important}
+.header:not(.solid) .nav a.active{color:#fff!important;background:rgba(255,255,255,.18)!important}
+.header .btn{margin-left:8px}
+.menu-btn{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;align-items:center;justify-content:center}
+.header.solid .menu-btn{background:var(--sand);color:var(--ink)}
+.menu-btn .ico{width:22px;height:22px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;isolation:isolate;padding:calc(var(--header-h) + 60px) 0 150px}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:url('assets/img/fundosite.jpg') center/cover no-repeat;transform:scale(1.06);animation:heroZoom 18s var(--ease) forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,28,24,.92) 0%,rgba(6,28,24,.78) 38%,rgba(6,28,24,.25) 75%,rgba(6,28,24,.15) 100%),linear-gradient(0deg,rgba(6,28,24,.85) 0%,rgba(6,28,24,0) 45%)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:end}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-ink)}
+.hero .eyebrow{color:#9FE7DF}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px}
+.hero h1{font-size:clamp(2.6rem,6.2vw,5rem);font-weight:700;letter-spacing:-.035em;margin:20px 0 22px;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero-lead{font-size:clamp(1.05rem,1.4vw,1.2rem);color:rgba(255,255,255,.86);max-width:56ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:var(--radius);padding:22px;display:grid;gap:16px}
+.hero-card h2{font-size:.78rem;font-family:var(--font);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.status .dot{width:9px;height:9px;border-radius:50%;background:#9AA5A2;box-shadow:0 0 0 4px rgba(154,165,162,.25)}
+.status.open .dot{background:#3EE0A1;box-shadow:0 0 0 4px rgba(62,224,161,.25);animation:ping 2s infinite}
+@keyframes ping{50%{box-shadow:0 0 0 7px rgba(62,224,161,.08)}}
+.hero-card .row{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;color:rgba(255,255,255,.9)}
+.hero-card .row .ico{margin-top:3px;color:#9FE7DF}
+.hero-card .row strong{display:block;color:#fff}
+.hero-card hr{border:0;border-top:1px solid rgba(255,255,255,.16);margin:0}
+.scroll-cue{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.5);border-radius:14px;display:none}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.8s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+/* ---------- números ---------- */
+.stats{position:relative;z-index:2;margin-top:-96px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);background:var(--white);border-radius:calc(var(--radius) + 4px);box-shadow:var(--shadow-lg);overflow:hidden}
+.stat{padding:30px 28px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat .num{font-family:var(--display);font-weight:700;font-size:clamp(2rem,3.4vw,2.8rem);letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.stat .num small{font-size:.55em;color:var(--teal-ink);margin-left:2px}
+.stat .lbl{margin-top:10px;color:var(--muted);font-size:.95rem;line-height:1.4}
+
+/* ---------- seções ---------- */
+section{position:relative}
+.section{padding:120px 0}
+.section-sm{padding:80px 0}
+.sec-head{display:grid;gap:16px;max-width:720px;margin-bottom:56px}
+.sec-head.center{margin-inline:auto;text-align:center;justify-items:center}
+.sec-head h2{font-size:clamp(2rem,3.6vw,3rem)}
+.sec-head p{color:var(--muted);font-size:1.08rem}
+.dark{background:var(--forest);color:#fff}
+.dark .sec-head p{color:rgba(255,255,255,.72)}
+.dark .eyebrow{color:#9FE7DF}
+.white{background:var(--white)}
+
+/* ações rápidas */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.q-card{position:relative;display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:var(--radius);background:var(--white);border:1px solid var(--line);text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
+.q-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:transparent}
+.q-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-ink)}
+.q-ico .ico{width:24px;height:24px}
+.q-card h3{font-size:1.15rem}
+.q-card p{color:var(--muted);font-size:.95rem;flex:1}
+.q-go{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem;color:var(--teal-ink)}
+.q-go .ico{transition:transform .2s}
+.q-card:hover .q-go .ico{transform:translateX(4px)}
+.q-card.feature{background:var(--forest);color:#fff;border-color:var(--forest)}
+.q-card.feature p{color:rgba(255,255,255,.75)}
+.q-card.feature .q-ico{background:rgba(0,169,157,.2);color:#7FE3D9}
+.q-card.feature .q-go{color:#7FE3D9}
+
+/* sobre */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.about-media{position:relative}
+.about-media .ph{border-radius:24px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow-lg)}
+.about-media .ph img{width:100%;height:100%;object-fit:cover}
+.about-media .ph2{position:absolute;right:-28px;bottom:-36px;width:46%;aspect-ratio:1;border-radius:20px;overflow:hidden;border:6px solid var(--sand);box-shadow:var(--shadow-lg)}
+.about-media .ph2 img{width:100%;height:100%;object-fit:cover}
+.seal{position:absolute;left:-26px;top:32px;background:var(--white);border-radius:20px;padding:14px 18px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:14px}
+.seal img{width:56px;height:56px;object-fit:contain}
+.seal strong{font-family:var(--display);font-size:1.5rem;display:block;line-height:1}
+.seal span{font-size:.8rem;color:var(--muted)}
+.about-text{display:grid;gap:20px}
+.about-text h2{font-size:clamp(2rem,3.4vw,2.8rem)}
+.about-text p{color:var(--ink-2)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.fact{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:var(--radius-sm);background:var(--white);border:1px solid var(--line)}
+.fact .ico{color:var(--teal-ink);margin-top:3px}
+.fact strong{display:block;font-size:.98rem}
+.fact span{font-size:.88rem;color:var(--muted);line-height:1.4;display:block}
+
+/* diretoria */
+.board{margin-top:96px}
+.board-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+.board-head h3{font-size:1.5rem}
+.board-head p{color:var(--muted);font-size:.95rem}
+.timeline{display:grid;grid-template-columns:repeat(8,minmax(150px,1fr));gap:0;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory}
+.tl{position:relative;padding:34px 16px 0 0;scroll-snap-align:start}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
+.tl::after{content:"";position:absolute;left:0;top:3px;width:14px;height:14px;border-radius:50%;background:var(--white);border:3px solid var(--graphite)}
+.tl b{display:block;font-family:var(--display);font-size:.82rem;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.tl span{display:block;font-weight:600;line-height:1.3;margin-top:6px;font-size:.98rem}
+.tl.now::after{border-color:var(--teal);background:var(--teal);box-shadow:0 0 0 6px var(--teal-soft)}
+.tl.now b{color:var(--teal-ink)}
+
+/* como funciona */
+.process{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.steps{display:grid;gap:8px;counter-reset:s}
+.step{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;text-align:left;padding:18px 20px;border-radius:var(--radius-sm);border:1px solid transparent;background:transparent;color:rgba(255,255,255,.7);transition:background-color .25s,border-color .25s,color .25s;position:relative;overflow:hidden}
+.step:hover{background:rgba(255,255,255,.05);color:#fff}
+.step[aria-selected="true"]{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#fff}
+.step .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:600;border:1.5px solid rgba(255,255,255,.3)}
+.step[aria-selected="true"] .n{background:var(--teal);border-color:var(--teal);color:#062A25}
+.step h3{font-size:1.08rem;font-weight:600;color:inherit;margin-top:2px}
+.step p{font-size:.94rem;color:rgba(255,255,255,.7);max-height:0;overflow:hidden;transition:max-height .4s var(--ease),margin .3s}
+.step[aria-selected="true"] p{max-height:120px;margin-top:6px}
+.step .bar{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--teal)}
+.step[aria-selected="true"] .bar.run{animation:bar 6s linear forwards}
+@keyframes bar{to{width:100%}}
+.stage{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:#06231F;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .6s,transform 1.2s var(--ease)}
+.stage img.on{opacity:1;transform:scale(1)}
+.stage figcaption{position:absolute;left:18px;bottom:18px;right:18px;display:flex;gap:10px;align-items:center;font-size:.9rem;font-weight:500;background:rgba(6,35,31,.72);backdrop-filter:blur(10px);padding:12px 16px;border-radius:12px}
+.stage figcaption b{color:#7FE3D9;font-family:var(--display)}
+
+.rinse{margin-top:80px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);padding:36px;display:grid;grid-template-columns:.8fr 2fr;gap:36px;align-items:center}
+.rinse h3{font-size:1.6rem}
+.rinse > div:first-child p{color:rgba(255,255,255,.72);margin:12px 0 20px;font-size:.98rem}
+.rinse ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:r}
+.rinse li{counter-increment:r;padding:18px;border-radius:14px;background:rgba(0,0,0,.18);font-size:.92rem;color:rgba(255,255,255,.85);line-height:1.45}
+.rinse li::before{content:counter(r);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#062A25;font-weight:700;font-family:var(--display);margin-bottom:12px;font-size:.9rem}
+
+/* impacto */
+.impact{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:28px}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.panel h3{font-size:1.1rem}
+.panel .sub{color:var(--muted);font-size:.9rem;margin-top:4px}
+.hero-num{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,4vw,3.2rem);letter-spacing:-.03em;line-height:1}
+.hero-num small{font-size:.42em;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:6px}
+.chart{position:relative}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .grid line{stroke:#ECEAE3;stroke-width:1}
+.chart .axis text{fill:var(--muted);font-size:11px;font-family:var(--font)}
+.chart .area{fill:url(#areaFill)}
+.chart .line{fill:none;stroke:var(--teal-chart);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .cross{stroke:var(--ink-2);stroke-width:1;stroke-dasharray:3 3;opacity:0;transition:opacity .15s}
+.chart .pt{fill:var(--teal-chart);stroke:#fff;stroke-width:2;opacity:0;transition:opacity .15s}
+.chart.hover .cross,.chart.hover .pt{opacity:1}
+.chart .lab{font-size:12px;font-weight:600;fill:var(--ink);font-family:var(--font)}
+.chart .hit{fill:transparent;cursor:crosshair}
+.chart:focus-visible{outline-offset:6px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;padding:8px 12px;border-radius:10px;font-size:.82rem;line-height:1.35;white-space:nowrap;transform:translate(-50%,calc(-100% - 14px));opacity:0;transition:opacity .15s;box-shadow:var(--shadow)}
+.tip b{display:block;font-size:.95rem}
+.chart.hover .tip{opacity:1}
+.mats{display:grid;gap:14px;margin-top:6px}
+.mat{display:grid;gap:6px}
+.mat-top{display:flex;justify-content:space-between;gap:10px;font-size:.92rem}
+.mat-top span{color:var(--ink-2)}
+.mat-top b{font-variant-numeric:tabular-nums;font-weight:600}
+.mat-track{height:10px;border-radius:999px;background:var(--sand-2);overflow:hidden}
+.mat-fill{height:100%;width:0;border-radius:999px;background:var(--teal-chart);transition:width 1.2s var(--ease)}
+.data-table{margin-top:16px;font-size:.9rem}
+.data-table summary{cursor:pointer;color:var(--teal-ink);font-weight:600;width:max-content}
+.data-table table{margin-top:12px;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.data-table th,.data-table td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+.data-table td:last-child,.data-table th:last-child{text-align:right}
+.data-table .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px}
+
+/* calendário */
+.cal-top{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:28px}
+.cal-banner{display:flex;gap:16px;align-items:center;padding:18px 22px;border-radius:16px;background:var(--forest);color:#fff;margin-bottom:24px}
+.cal-banner .ico{width:28px;height:28px;color:#7FE3D9}
+.cal-banner p{color:rgba(255,255,255,.8);font-size:.95rem}
+.cal-banner strong{display:block;font-size:1.05rem;color:#fff}
+.cal-banner .btn{margin-left:auto}
+.cal-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:22px}
+.search{position:relative;flex:1 1 280px;max-width:420px}
+.search .ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search input{width:100%;height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);padding:0 18px 0 46px;font:inherit;font-size:.95rem;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.search input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);font-size:.9rem;font-weight:500;transition:all .2s}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.switch{display:inline-flex;align-items:center;gap:10px;font-size:.9rem;color:var(--ink-2);cursor:pointer;user-select:none}
+.switch input{appearance:none;width:42px;height:24px;border-radius:999px;background:#CFCBC0;position:relative;cursor:pointer;transition:background .2s;margin:0}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s var(--ease);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch input:checked{background:var(--teal-ink)}
+.switch input:checked::after{transform:translateX(18px)}
+.cal-count{font-size:.9rem;color:var(--muted);margin-left:auto}
+.cal-list{display:grid;gap:12px}
+.day{display:grid;grid-template-columns:120px 1fr;background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:box-shadow .2s}
+.day:hover{box-shadow:var(--shadow)}
+.day-date{padding:18px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line);background:var(--sand)}
+.day-date .wd{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.day-date .dd{font-family:var(--display);font-size:2rem;font-weight:700;line-height:1.05}
+.day-date .mm{font-size:.85rem;color:var(--ink-2);text-transform:capitalize}
+.day-items{display:grid}
+.slot{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:16px 20px}
+.slot + .slot{border-top:1px dashed var(--line)}
+.team{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--teal-soft);color:var(--teal-ink);white-space:nowrap}
+.team.t2{background:#EEE9DC;color:#6B5A2E}
+.slot h4{font-family:var(--font);font-size:1.02rem;font-weight:600;letter-spacing:0}
+.slot .unit{font-size:.88rem;color:var(--muted)}
+.slot .hrs{display:flex;gap:6px;align-items:center;font-size:.88rem;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.slot .hrs .ico{color:var(--muted)}
+.slot .hrs small{color:var(--muted)}
+.day.past{opacity:.6}
+.day.past .day-date{background:var(--sand-2)}
+.day.today{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.day.next{border-color:var(--sun);box-shadow:0 0 0 3px rgba(242,181,68,.25)}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-top:8px;width:max-content}
+.tag.done{background:#E6E3DA;color:#5F625E}
+.tag.hoje{background:var(--teal);color:#062A25}
+.tag.prox{background:var(--sun);color:#3C2A00}
+.empty{padding:48px;text-align:center;color:var(--muted);background:var(--white);border:1px dashed var(--line);border-radius:16px}
+.more{display:flex;justify-content:center;margin-top:20px}
+
+/* associados */
+.logos{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
+.logo-card{aspect-ratio:3/2;background:var(--white);border:1px solid var(--line);border-radius:16px;display:grid;place-items:center;padding:16px;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
+.logo-card img{max-height:56px;width:auto;max-width:100%;object-fit:contain;filter:grayscale(1) contrast(1.05);opacity:.72;transition:filter .3s,opacity .3s}
+.logo-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:transparent}
+.logo-card:hover img{filter:none;opacity:1}
+.partners-note{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-size:.88rem;color:var(--ink-2)}
+.pill .ico{color:var(--teal-ink)}
+
+/* inpEV */
+.inpev{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center;border-radius:28px;padding:56px;background:linear-gradient(135deg,#0B3B34 0%,#0E5148 100%);color:#fff;position:relative;overflow:hidden}
+.inpev::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(0,169,157,.35),transparent 70%)}
+.inpev-logos{display:flex;gap:14px;margin-bottom:22px}
+.inpev-logos span{background:#fff;border-radius:14px;padding:10px 16px;display:flex;align-items:center}
+.inpev-logos img{height:40px;width:auto}
+.inpev h2{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:14px}
+.inpev p{color:rgba(255,255,255,.78)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
+.link-card{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);text-decoration:none;transition:background-color .2s,transform .2s var(--ease)}
+.link-card:hover{background:rgba(255,255,255,.13);transform:translateY(-3px)}
+.link-card b{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:1rem}
+.link-card b .ico{color:#7FE3D9}
+.link-card span{font-size:.88rem;color:rgba(255,255,255,.7);line-height:1.45}
+
+/* galeria */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
+.g-item{position:relative;border-radius:16px;overflow:hidden;border:0;padding:0;background:var(--sand-2)}
+.g-item:nth-child(1){grid-column:span 2;grid-row:span 2}
+.g-item:nth-child(6){grid-column:span 2}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.g-item:hover img{transform:scale(1.05)}
+.g-item span{position:absolute;left:12px;bottom:12px;background:rgba(16,32,29,.72);backdrop-filter:blur(8px);color:#fff;font-size:.82rem;font-weight:500;padding:6px 12px;border-radius:999px;opacity:0;transform:translateY(6px);transition:all .25s}
+.g-item:hover span,.g-item:focus-visible span{opacity:1;transform:none}
+dialog.lightbox{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%;color:#fff}
+dialog.lightbox::backdrop{background:rgba(6,20,18,.9);backdrop-filter:blur(4px)}
+.lb-fig{margin:0;display:grid;gap:12px;justify-items:center}
+.lb-fig img{max-height:80vh;width:auto;border-radius:14px}
+.lb-fig figcaption{font-size:.95rem;color:rgba(255,255,255,.85)}
+.lb-btn{position:fixed;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}
+.lb-btn:hover{background:rgba(255,255,255,.24)}
+.lb-prev{left:20px}.lb-next{right:20px}
+.lb-close{position:fixed;top:20px;right:20px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}
+
+/* vídeos */
+.videos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.video{display:grid;gap:14px}
+.yt{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:0;padding:0;width:100%}
+.yt img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .3s,transform .6s var(--ease)}
+.yt:hover img{opacity:1;transform:scale(1.03)}
+.yt .play{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--forest);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s var(--ease)}
+.yt:hover .play{transform:scale(1.08)}
+.yt .play .ico{width:26px;height:26px;margin-left:3px}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video h3{font-size:1.1rem}
+.video p{color:var(--muted);font-size:.93rem;margin-top:4px}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.faq{display:grid;gap:10px}
+.faq details{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:0 22px;transition:box-shadow .2s}
+.faq details[open]{box-shadow:var(--shadow)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:var(--sand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310201D' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 20px;color:var(--ink-2);font-size:.97rem}
+
+/* contato */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.person{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:4px}
+.person .role{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-ink)}
+.person h3{font-size:1.06rem;font-family:var(--font);font-weight:600;letter-spacing:0}
+.person .btn{margin-top:12px;justify-self:start}
+.contact{display:grid;grid-template-columns:1fr 1.3fr;gap:24px}
+.contact-card{background:var(--forest);color:#fff;border-radius:22px;padding:34px;display:grid;gap:22px;align-content:start}
+.contact-card h3{font-size:1.5rem}
+.c-row{display:flex;gap:14px;align-items:flex-start}
+.c-row .ic{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none;color:#7FE3D9}
+.c-row small{display:block;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:600}
+.c-row a,.c-row span{color:#fff;text-decoration:none;font-weight:500}
+.c-row a:hover{text-decoration:underline}
+.socials{display:flex;gap:10px;flex-wrap:wrap}
+.map{border-radius:22px;overflow:hidden;min-height:440px;background:var(--sand-2);position:relative;border:1px solid var(--line)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map-load{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;text-align:center;background:linear-gradient(rgba(246,244,238,.65),rgba(246,244,238,.85)),url('assets/img/localizacao.jpg') center/cover;border:0;width:100%;padding:24px}
+.map-load strong{font-family:var(--display);font-size:1.2rem}
+
+/* rodapé */
+.footer{background:#071F1B;color:rgba(255,255,255,.72);padding:72px 0 28px;font-size:.94rem}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.f-logo{display:inline-flex;background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:18px}
+.f-logo img{height:28px}
+.footer h4{font-family:var(--font);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:16px;font-weight:600}
+.footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.footer a{text-decoration:none;color:rgba(255,255,255,.72)}
+.footer a:hover{color:#fff}
+.f-partners{display:flex;gap:10px;margin-top:6px}
+.f-partners span{background:#fff;border-radius:10px;padding:8px 10px;display:flex}
+.f-partners img{height:30px;width:auto}
+.f-bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem;color:rgba(255,255,255,.55)}
+
+/* whatsapp flutuante */
+.fab{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:10px;height:56px;padding:0 20px 0 16px;border-radius:999px;background:#25D366;color:#063B1C;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(37,211,102,.4);transition:transform .2s var(--ease)}
+.fab:hover{transform:translateY(-3px)}
+.fab .ico{width:24px;height:24px}
+
+/* animação de entrada */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1080px){
+  .nav{position:fixed;inset:0;background:var(--forest);flex-direction:column;justify-content:center;gap:6px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;margin:0}
+  .nav.open{opacity:1;visibility:visible}
+  .nav a,.header.solid .nav a{color:#fff;font-size:1.4rem;font-family:var(--display);padding:12px 22px}
+  .nav a.active{background:rgba(255,255,255,.12)!important;color:#fff!important}
+  .nav .btn{margin:18px 0 0}
+  .menu-btn{display:inline-flex;position:relative;z-index:2}
+  .nav.open ~ .menu-btn{background:rgba(255,255,255,.14);color:#fff}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-card{max-width:520px}
+  .quick{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:1fr;gap:80px}
+  .about-media{max-width:560px}
+  .process{grid-template-columns:1fr}
+  .rinse{grid-template-columns:1fr}
+  .impact{grid-template-columns:1fr}
+  .logos{grid-template-columns:repeat(4,1fr)}
+  .inpev{grid-template-columns:1fr;padding:40px}
+  .faq-grid{grid-template-columns:1fr;gap:32px}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .contact{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .section{padding:84px 0}
+  .hero{padding-bottom:130px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat{padding:22px 20px}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .quick{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .about-media .ph2{right:-8px}
+  .seal{left:-8px}
+  .rinse{padding:24px}
+  .rinse ol{grid-template-columns:1fr 1fr}
+  .panel{padding:20px}
+  .cal-top{grid-template-columns:1fr}
+  .cal-banner{flex-wrap:wrap}
+  .cal-banner .btn{margin-left:0}
+  .day{grid-template-columns:1fr}
+  .day-date{flex-direction:row;align-items:baseline;gap:10px;border-right:0;border-bottom:1px solid var(--line);padding:12px 18px}
+  .day-date .dd{font-size:1.4rem}
+  .slot{grid-template-columns:1fr;gap:6px}
+  .team{justify-self:start}
+  .logos{grid-template-columns:repeat(2,1fr)}
+  .links{grid-template-columns:1fr}
+  .inpev{padding:28px}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:160px}
+  .g-item:nth-child(6){grid-column:span 1}
+  .videos{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr}
+  .data-table .cols{grid-template-columns:1fr}
+  .fab span{display:none}
+  .fab{padding:0;width:56px;justify-content:center}
+  .lb-btn{top:auto;bottom:20px;transform:none}
+}
+@media (min-width:1081px) and (min-height:760px){.scroll-cue{display:block}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  body > *:not(main),main > *:not(#calendario),.cal-tools,.cal-banner .btn,.more,.fab{display:none!important}
+  #calendario{padding:0}
+  .day{break-inside:avoid;box-shadow:none!important}
+  .day.past{opacity:1}
 }
-
-/* === AJUSTE FINO: CARDS DE TIPOS DE EMBALAGEM === */
-.impact-grid-pack .impact-card {
-    padding: 1.3rem 1rem;
-}
-
-.impact-grid-pack .impact-number {
-    font-size: 1.85rem;
-}
-
-.impact-grid-pack p {
-    font-size: 0.9rem;
-    font-weight: 600;
-}
-
-.impact-grid-pack i {
-    font-size: 2.1rem;
-    margin-bottom: 0.6rem;
-}
-
-.impact-grid-pack .impact-card {
-    height: 190px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-.impact-grid-pack .impact-card p {
-    margin-top: 0.4rem;
-}
-
-/* === AJUSTE DEFINITIVO: LARGURA PADRONIZADA DOS CARDS === */
-.impact-grid-pack {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    align-items: stretch;
-}
-
-.impact-grid-pack .impact-card {
-    width: 100%;
-}
-
-.impact-section .impact-grid-pack .impact-card {
-    width: 100%;
-    max-width: 100%;
-}
-
-/* ==========================================================================
-   IMPACTO EM NÚMEROS – GRID EXCLUSIVO
-   ========================================================================== */
-
-.impact-pack-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 1.2rem;
-    max-width: 1100px;
-    margin: 3rem auto 0;
-}
-
-.impact-pack-grid .impact-card {
-    width: 100%;
-    padding: 1.3rem 1rem;
-}
-
-.impact-pack-grid .impact-number {
-    font-size: 1.85rem;
-}
-
-.impact-pack-grid p {
-    font-size: 0.9rem;
-    font-weight: 600;
-}
-
-.impact-pack-grid i {
-    font-size: 2.1rem;
-    margin-bottom: 0.6rem;
-}
-
-/* ================== CAMPO LIMPO – LINHA DO TEMPO ================== */
-.campo-limpo {
-    background: linear-gradient(135deg, #ffffff 0%, #E8F5E9 100%);
-    padding: 5rem 10%;
-}
-
-.campo-limpo-timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 4rem;
-    margin-top: 3rem;
-}
-
-.cl-step {
-    display: flex;
-    align-items: center;
-    gap: 4rem;
-}
-
-.cl-step.reverse {
-    flex-direction: row-reverse;
-}
-
-.cl-image {
-    flex: 1;
-}
-
-.cl-image img {
-    width: 100%;
-    height: 100%;
-    max-height: 420px;
-    object-fit: cover;
-    border-radius: 22px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-}
-
-.cl-text {
-    flex: 1;
-}
-
-.cl-number {
-    display: inline-block;
-    background: linear-gradient(135deg, #2E7D32, #66BB6A);
-    color: #ffffff;
-    font-weight: 900;
-    font-size: 1.4rem;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    text-align: center;
-    line-height: 46px;
-    margin-bottom: 1rem;
-}
-
-.cl-text h3 {
-    font-size: 1.9rem;
-    margin-bottom: 0.6rem;
-    color: #1B5E20;
-}
-
-.cl-text p {
-    font-size: 1.05rem;
-    color: #2f2f2f;
-    line-height: 1.7;
-    max-width: 520px;
-}
-
-/* ================== CAMPO LIMPO – VERSÃO COMPACTA ================== */
-.campo-limpo-compact {
-    background: linear-gradient(135deg, #ffffff 0%, #E8F5E9 100%);
-    padding: 4.5rem 10%;
-}
-
-.cl-steps-bar {
-    display: flex;
-    justify-content: center;
-    gap: 1.2rem;
-    margin: 3rem 0 2.5rem;
-    flex-wrap: wrap;
-}
-
-.cl-step-btn {
-    background: #cfe9d8;
-    border: none;
-    border-radius: 50%;
-    font-weight: 900;
-    color: #1B5E20;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    line-height: 1.1;
-    /* Styles merged from your snippets */
-    width: 104px;
-    height: 104px;
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    word-break: break-word;
-    font-size: 1.35rem; /* número */
-}
-
-.cl-step-btn span {
-    font-size: 0.7rem;  /* texto */
-    font-weight: 700;
-    line-height: 1.1;
-    margin-top: 4px;
-    display: block;
-    max-width: 90px;
-}
-
-.cl-step-btn.active {
-    background: linear-gradient(135deg, #FF9800, #F57C00) !important;
-    color: #ffffff;
-    transform: scale(1.15);
-    box-shadow: 0 10px 25px rgba(255,152,0,0.45);
-}
-
-.cl-step-content {
-    max-width: 1000px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 3rem;
-}
-
-.cl-step-content img {
-    width: 50%;
-    max-height: 360px;
-    object-fit: cover;
-    border-radius: 22px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-}
-
-.cl-step-content .cl-text {
-    width: 50%;
-}
-
-.cl-step-content h3 {
-    font-size: 1.9rem;
-    margin-bottom: 0.8rem;
-    color: #1B5E20;
-}
-
-.cl-step-content p {
-    font-size: 1.05rem;
-    line-height: 1.7;
-    color: #2f2f2f;
-}
-
-.cl-lightbox {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.9);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 99999;
-}
-
-.cl-lightbox.active { display: flex; }
-
-.cl-lightbox img {
-  max-width: 95%;
-  max-height: 95%;
-  border-radius: 10px;
-}
-
-
-/* ============================================================
-   === AJUSTES RESPONSIVOS (MOBILE) - DOUGLAS ARAUJO GOMES ===
-   ============================================================ 
-   Estas regras sobrescrevem as anteriores apenas quando a tela
-   for menor que 768px (Tablets e Celulares).
-*/
-
-@media (max-width: 1200px) {
-    .videos-grid {
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    }
-}
-
-@media (max-width: 1100px) {
-    .inpev-cards {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 900px) {
-    .map-content-wrapper {
-        flex-direction: column;
-    }
-    .map-container, .map-side-image {
-        flex: auto;
-        width: 100%;
-        height: 350px;
-    }
-    .cl-step,
-    .cl-step.reverse {
-        flex-direction: column;
-    }
-    .cl-text p {
-        max-width: 100%;
-    }
-    .cl-step-content {
-        flex-direction: column;
-    }
-    .cl-step-content img,
-    .cl-step-content .cl-text {
-        width: 100%;
-    }
-}
-
-@media (max-width: 768px) {
-
-    .inpev-cards {
-        gap: 15px;
-    }
-
-    .inpev-card {
-        padding: 1.8rem 1.3rem;
-    }
-
-
-    
-
-    /* 1. Ajuste Geral de Espaçamento */
-    section {
-        padding: 3rem 5%; /* Reduz o padding lateral excessivo */
-    }
-
-    /* Background Fixed - Correção iOS */
-    .hero,
-    .process,
-    .calendar,
-    .inpev-section {
-        background-attachment: scroll; /* iOS não suporta fixed */
-    }
-
-    /* 2. Menu de Navegação - Hambúrguer Funcional */
-    .menu-toggle {
-        display: block;
-        order: 2;
-        margin-left: auto;
-    }
-
-    nav { 
-        display: none;
-        width: 100%;
-        order: 3;
-        margin-top: 15px;
-    }
-
-    nav.active {
-        display: flex !important;
-    }
-    
-    header {
-        flex-wrap: wrap; /* Permite quebrar linha */
-        padding: 1rem 5%;
-        justify-content: center; /* Centraliza tudo */
-    }
-    
-    .logo {
-        width: 100%;
-        justify-content: center;
-        margin-bottom: 10px;
-    }
-
-    nav ul {
-        flex-direction: column; /* Pilha os links verticalmente */
-        gap: 0.8rem;
-        align-items: center;
-        width: 100%;
-        padding: 0;
-    }
-    
-    nav a {
-        font-size: 1.1rem;
-        display: block;
-        padding: 5px;
-    }
-
-    /* 3. Hero (Capa) */
-    .hero {
-        height: auto; /* Remove altura fixa */
-        min-height: 100vh; /* Garante que cubra a tela */
-        padding-top: 180px; /* Espaço para o cabeçalho expandido */
-        padding-bottom: 50px;
-    }
-
-    .hero-content h1 { 
-        font-size: 2.5rem; /* Reduz fonte gigante */
-        letter-spacing: 0;
-        line-height: 1.2;
-    }
-    
-    .hero-content p {
-        font-size: 1rem;
-        padding: 0 10px;
-    }
-
-    /* 4. Títulos das Seções */
-    .section-heading {
-        font-size: 2rem;
-    }
-
-    .about-text h2 { 
-        font-size: 2rem; 
-    }
-
-    /* 5. Grids e Cards */
-    .videos-grid {
-        grid-template-columns: 1fr; /* 1 coluna de vídeo */
-    }
-
-    .inpev-cards {
-        grid-template-columns: 1fr; /* 1 card por linha */
-    }
-
-    /* Otimização cards inpEV mobile */
-    .inpev-card {
-        padding: 2rem 1.5rem;
-    }
-
-    .inpev-card i {
-        font-size: 2.8rem;
-    }
-
-    .inpev-card h3 {
-        font-size: 1.25rem;
-        line-height: 1.3;
-    }
-
-    .inpev-card p {
-        font-size: 0.95rem;
-        line-height: 1.6;
-    }
-
-    
-
-    /* Correção do Grid de Impacto (Pack) */
-    .impact-pack-grid {
-        grid-template-columns: repeat(2, 1fr) !important; /* 2 colunas no celular */
-        gap: 1rem;
-    }
-
-    /* 6. Ajustes de Imagens e Logos */
-    .inpev-logo-big,
-    .campolimpo-logo-big {
-        height: 70px; /* Diminui logos grandes */
-    }
-    
-    .about-img, .calendar-image {
-        margin-bottom: 2rem;
-    }
-
-    /* 7. Botões Flutuantes - iOS Safe Area */
-    .float-buttons {
-        bottom: 80px; /* Aumenta para não sobrepor barra iOS */
-        right: 15px;
-    }
-
-    /* iOS Safari específico */
-    @supports (padding: max(0px)) {
-        .float-buttons {
-            bottom: max(80px, calc(env(safe-area-inset-bottom) + 20px));
-        }
-    }
-    
-    .float-btn {
-        width: 50px;
-        height: 50px;
-    }
-    
-    .float-btn i {
-        font-size: 22px;
-    }
-
-    /* 8. Campo Limpo Compacto - Botões */
-    .cl-steps-bar {
-        gap: 0.5rem;
-    }
-    
-    .cl-step-btn {
-        width: 60px;
-        height: 60px;
-        font-size: 1rem;
-    }
-    
-    .cl-step-btn span {
-        display: none; /* Esconde o texto dos botões redondos no celular para caber */
-    }
-
-    /* Área de toque mínima (Apple/Google Guidelines) */
-    .cta-button,
-    .calendar-btn,
-    .about-history-btn,
-    .map-directions-btn {
-        min-height: 48px;
-        padding: 1rem 2.2rem;
-    }
-
-    .cl-step-btn {
-        width: 65px;
-        height: 65px;
-        min-width: 48px;
-        min-height: 48px;
-    }
-
-    .float-btn {
-        width: 56px;
-        height: 56px;
-    }
-
-    .float-btn i {
-        font-size: 24px;
-    }
-}
-
-@media (max-width: 480px) {
-    .chart-container canvas {
-        max-height: 220px;
-    }
-
-    .impact-section p {
-        font-size: 0.95rem;
-        padding: 0 10px;
-    }
-
-    /* Ajustes para telas muito pequenas (celulares estreitos) */
-    .impact-pack-grid {
-        grid-template-columns: 1fr !important; /* 1 coluna apenas */
-    }
-    
-    .hero-content h1 {
-        font-size: 2rem;
-    }
-    
-    .map-container, .map-side-image {
-        height: 250px;
-    }
-}
-
 </style>
 </head>
 <body>
-<header id="header">
-<div class="logo">
-<img alt="ARDEFA" class="logo-img" src="imagens/logo-ardefa.png"/>
-<img alt="inpEV" class="inpev-logo" src="imagens/inpev-logo.png"/>
-<img alt="Sistema Campo Limpo" class="camposlimpo-header-logo" src="imagens/campolimpo.png"/>
-</div>
-<nav>
-<ul>
-<li><a href="#inicio">Início</a></li>
-<li><a href="#associacao">Nossa História</a></li>
-<li><a href="#processo">O Processo</a></li>
-<li><a href="#associados">Associados</a></li>
-<li><a href="#calendario">Calendário</a></li>
-<li><a href="#mapa">Localização</a></li>
-<li><a href="#inpev">inpEV</a></li>
-</ul>
-</nav>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ícones (SVG sprite) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+  <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1M12 18h1M7 18h1"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.5 9.5c.3 1.6 1.4 3.4 3.4 4.6l1.2-1.1 2 .9c-.2 1.2-1.1 1.9-2.3 1.8-3.4-.4-6.6-3.6-7-7-.1-1.2.6-2.1 1.8-2.3l.9 2z"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+</svg>
+
+<!-- ===================== CABEÇALHO ===================== -->
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="ARDEFA — início">
+      <span class="brand-logo"><img src="assets/img/logo-ardefa.png" alt="ARDEFA" width="140" height="26"></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#impacto">Impacto</a>
+      <a href="#calendario">Calendário</a>
+      <a href="#associados">Associados</a>
+      <a href="#contato">Contato</a>
+      <a class="btn btn-primary btn-sm" href="https://agendamento.inpev.org.br/Page/Home.aspx" target="_blank" rel="noopener">Agendar entrega <svg class="ico"><use href="#i-ext"/></svg></a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="Abrir menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+  </div>
 </header>
 
+<main id="conteudo">
+
+<!-- ===================== HERO ===================== -->
 <section class="hero" id="inicio">
-<div class="hero-content">
-<h1>Compromisso com o campo<br/>limpo e por um destino melhor</h1>
-<p style="max-width:1200px;margin:0 auto 1.8rem;line-height:1.65;">
-Através da logística reversa e com a participação dos elos que compõem a cadeia agrícola – agricultores, revendas, cooperativas, indústria fabricante e poder público, realizamos ações e iniciativas simultâneas pela educação ambiental e pelo desenvolvimento sustentável da agricultura, da qual fazemos parte.<br>
-Orgulhamo-nos de sermos exemplo de gestão de resíduos sólidos para o mundo, fazendo um planeta melhor para viver, para nós e para as futuras gerações.
-</p>
-<a class="cta-button" href="#associacao">Conheça Nossa História</a>
-</div>
-<div class="scroll-indicator">
-<i class="fas fa-chevron-down"></i>
-</div>
-</div>
+  <div class="hero-bg" role="img" aria-label="Lavoura de soja ao pôr do sol com embalagens de defensivos em primeiro plano"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow">Logística reversa · Oeste do Paraná · desde 2001</span>
+      <h1>Embalagem vazia tem <em>destino certo.</em></h1>
+      <p class="hero-lead">A ARDEFA recebe, confere e destina corretamente as embalagens vazias de defensivos agrícolas da região, unindo agricultores, revendas, cooperativas, indústria e poder público no Sistema Campo Limpo.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://agendamento.inpev.org.br/Page/Home.aspx" target="_blank" rel="noopener"><svg class="ico"><use href="#i-cal"/></svg> Agendar entrega</a>
+        <a class="btn btn-ghost" href="#calendario">Postos itinerantes <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="Central de recebimento">
+      <h2>Central de recebimento · Palotina</h2>
+      <span class="status" id="openStatus"><span class="dot"></span><span>Seg a sex, 8h às 17h</span></span>
+      <div class="row"><svg class="ico"><use href="#i-pin"/></svg><div><strong>Rodovia PR 364, Km 07</strong>Linha Alvorada · Palotina-PR</div></div>
+      <hr>
+      <div class="row" id="nextBox"><svg class="ico"><use href="#i-truck"/></svg><div><strong>Postos itinerantes</strong>27 municípios atendidos por 2 caminhões</div></div>
+    </aside>
+  </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
 </section>
 
-<section class="inpev-section reveal" id="inpev">
-<div class="inpev-header">
-<div class="inpev-logos-center">
-<img alt="inpEV" class="inpev-logo-big" src="imagens/inpev-logo.png"/>
-<img loading="lazy" alt="Campo Limpo" class="campolimpo-logo-big" src="imagens/campolimpo.png"/>
-</div>
-<p>O <strong style="color:#1B5E20;">inpEV</strong> (Instituto Nacional de Processamento de Embalagens Vazias) é uma entidade sem fins lucrativos que representa a indústria fabricante de defensivos agrícolas, atuando de forma estruturada e responsável no <strong style="color:#1B5E20;">Sistema Campo Limpo</strong>.</p>
-</div>
-<div class="inpev-cards">
-<div class="inpev-card main">
-<span class="inpev-ribbon">AGENDE AQUI</span>
-<i class="fas fa-calendar-check"></i>
-<h3>Agendamento de entrega de embalagens vazias</h3>
-<p>Agende online a entrega das embalagens vazias de forma rápida, prática e segura diretamente pelo sistema oficial do inpEV.</p>
-<div class="inpev-card-footer">
-<a class="inpev-access-btn" href="https://agendamento.inpev.org.br/Page/Home.aspx" rel="noopener noreferrer" target="_blank">Acesso o sistema</a>
-</div>
-</div>
-<div class="inpev-card">
-<i class="fas fa-recycle"></i>
-<h3>Entenda como funciona a tríplice lavagem</h3>
-<p>Aprenda o passo a passo correto da tríplice lavagem das embalagens, garantindo segurança, conformidade legal e proteção ao meio ambiente.</p>
-<div class="inpev-card-footer">
-<a class="inpev-access-btn btn-blue" href="https://www.sistemacampolimpo.org.br/logistica-reversa/passo-a-passo-da-destinacao/#lavagem" rel="noopener noreferrer" target="_blank">Veja mais detalhes</a>
-</div>
-</div>
-<div class="inpev-card">
-<i class="fas fa-route"></i>
-<h3>Fluxo do sistema</h3>
-<p>Da lavoura à indústria, a embalagem percorre um longo caminho de volta até se tornar um novo produto, passando por diversos elos da cadeia agrícola.</p>
-<div class="inpev-card-footer">
-<a class="inpev-access-btn btn-blue" href="https://www.sistemacampolimpo.org.br/inpev/fluxo-do-sistema/" rel="noopener noreferrer" target="_blank">Conheça o fluxo</a>
-</div>
-</div>
-<div class="inpev-card">
-<i class="fas fa-desktop"></i>
-<h3>Sistema campo limpo</h3>
-<p>Acesse o portal oficial do Sistema Campo Limpo para obter informações detalhadas sobre a gestão de embalagens vazias e sustentabilidade no campo.</p>
-<div class="inpev-card-footer">
-<a class="inpev-access-btn btn-blue" href="https://www.sistemacampolimpo.org.br/noticias-publicacoes/portal-sistema-campo-limpo/" rel="noopener noreferrer" target="_blank">Saiba mais</a>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-
-
-<section class="campo-limpo-compact reveal" id="campo-limpo">
-  <div class="section-header">
-    <h2 class="section-heading">Sistema Campo Limpo</h2>
-    <p style="max-width:900px;margin:1rem auto 0;color:#2f2f2f;font-weight:600;">
-      O <strong>Sistema Campo Limpo</strong> garante a destinação correta das embalagens vazias de defensivos agrícolas,
-      promovendo segurança, sustentabilidade e conformidade ambiental.
-    </p>
+<!-- ===================== NÚMEROS ===================== -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><div class="num"><span data-count="75">0</span><small>mi+</small></div><div class="lbl">embalagens vazias recebidas e destinadas desde 2002</div></div>
+      <div class="stat"><div class="num"><span data-count="17151">0</span><small>t</small></div><div class="lbl">enviadas ao inpEV para reciclagem ou incineração</div></div>
+      <div class="stat"><div class="num" data-count="27">0</div><div class="lbl">municípios atendidos no Oeste do Paraná</div></div>
+      <div class="stat"><div class="num" data-count="16">0</div><div class="lbl">empresas associadas, com 97 unidades na região</div></div>
+    </div>
   </div>
+</div>
 
-  <div class="cl-steps-bar">
-    <button class="cl-step-btn active" data-step="1">1<br><span>Entrega</span></button>
-    <button class="cl-step-btn" data-step="2">2<br><span>Triagem</span></button>
-    <button class="cl-step-btn" data-step="3">3<br><span>Separação</span></button>
-    <button class="cl-step-btn" data-step="4">4<br><span>Armazenar</span></button>
-    <button class="cl-step-btn" data-step="5">5<br><span>Destinação</span></button>
-  </div>
-
-  <div class="cl-step-content">
-    <img loading="lazy" src="imagens/campolimpo1.jpg" id="cl-image" alt="Sistema Campo Limpo">
-    <div class="cl-text">
-      <h3 id="cl-title">Entrega nas unidades autorizadas</h3>
-      <p id="cl-desc">
-        O agricultor devolve as embalagens vazias nas centrais ou postos credenciados,
-        cumprindo a legislação ambiental vigente.
-      </p>
+<!-- ===================== AÇÕES RÁPIDAS ===================== -->
+<section class="section-sm" aria-labelledby="acoes-t">
+  <div class="wrap">
+    <h2 id="acoes-t" class="sr-only">Acesso rápido</h2>
+    <div class="quick">
+      <a class="q-card feature reveal" href="https://agendamento.inpev.org.br/Page/Home.aspx" target="_blank" rel="noopener">
+        <span class="q-ico"><svg class="ico"><use href="#i-cal"/></svg></span>
+        <h3>Agendar entrega</h3>
+        <p>Marque online a devolução das embalagens pelo sistema oficial do inpEV.</p>
+        <span class="q-go">Acessar o sistema <svg class="ico"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="q-card reveal d1" href="#triplice-lavagem">
+        <span class="q-ico"><svg class="ico"><use href="#i-drop"/></svg></span>
+        <h3>Tríplice lavagem</h3>
+        <p>O passo a passo para lavar e inutilizar a embalagem antes de devolver.</p>
+        <span class="q-go">Ver como fazer <svg class="ico"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="q-card reveal d2" href="#calendario">
+        <span class="q-ico"><svg class="ico"><use href="#i-truck"/></svg></span>
+        <h3>Postos itinerantes</h3>
+        <p>Datas, horários e locais do recolhimento perto da sua propriedade.</p>
+        <span class="q-go">Consultar calendário <svg class="ico"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="q-card reveal d3" href="https://api.whatsapp.com/send?phone=554436491417&amp;text=Ol%C3%A1%2C%20venho%20em%20contato%20atrav%C3%A9s%20do%20site%20da%20ARDEFA." target="_blank" rel="noopener">
+        <span class="q-ico"><svg class="ico"><use href="#i-chat"/></svg></span>
+        <h3>Falar com a central</h3>
+        <p>Tire dúvidas sobre devolução, documentos e horários pelo WhatsApp.</p>
+        <span class="q-go">(44) 3649-1417 <svg class="ico"><use href="#i-arrow"/></svg></span>
+      </a>
     </div>
   </div>
 </section>
 
+<!-- ===================== SOBRE ===================== -->
+<section class="section" id="sobre" style="padding-top:60px">
+  <div class="wrap">
+    <div class="about">
+      <div class="about-media reveal">
+        <div class="ph"><img src="assets/img/ardefa7.jpg" alt="Equipe da ARDEFA no Dia Nacional do Campo Limpo" loading="lazy" width="900" height="1125"></div>
+        <div class="ph2"><img src="assets/img/ardefa2.jpg" alt="Estrutura da central de recebimento" loading="lazy"></div>
+        <div class="seal"><img src="assets/img/ardefabrasao.png" alt="" loading="lazy"><div><strong>2001</strong><span>fundada em Palotina-PR</span></div></div>
+      </div>
+      <div class="about-text reveal d1">
+        <span class="eyebrow">Nossa história</span>
+        <h2>Mais de duas décadas cuidando do que volta do campo.</h2>
+        <p>Fundada em <strong>10 de outubro de 2001</strong>, em Palotina-PR, a ARDEFA é uma entidade sem fins lucrativos que representa as empresas associadas em suas obrigações na destinação final das embalagens de defensivos devolvidas pelos seus clientes, conforme a <strong>Lei 9.974/00</strong>.</p>
+        <p>Integramos o <strong>Sistema Campo Limpo</strong>, coordenado pelo inpEV, que reúne agricultores, canais de distribuição, indústria e poder público. Cada elo tem sua responsabilidade, e o resultado é um modelo de gestão de resíduos que é referência para o mundo.</p>
+        <div class="facts">
+          <div class="fact"><svg class="ico"><use href="#i-factory"/></svg><div><strong>Sede própria</strong><span>PR 364, Km 07, Linha Alvorada</span></div></div>
+          <div class="fact"><svg class="ico"><use href="#i-truck"/></svg><div><strong>2 caminhões</strong><span>atendem os postos itinerantes</span></div></div>
+          <div class="fact"><svg class="ico"><use href="#i-users"/></svg><div><strong>17 colaboradores</strong><span>na central e nas equipes de campo</span></div></div>
+          <div class="fact"><svg class="ico"><use href="#i-shield"/></svg><div><strong>Parcerias públicas</strong><span>órgãos ambientais, Patrulha Rural, prefeituras, escolas e universidades</span></div></div>
+        </div>
+      </div>
+    </div>
 
-
-<section class="impact-section reveal">
-  <div class="section-header">
-    <h2 class="section-heading">Nosso Impacto em Números</h2>
-    <p style="max-width:900px;margin:1rem auto 0;color:#2f2f2f;font-weight:600;">
-      Evolução anual do volume de embalagens destinadas corretamente ao inpEV, refletindo mais de duas décadas de compromisso ambiental contínuo.
-    </p>
+    <div class="board reveal">
+      <div class="board-head">
+        <div><h3>Presidentes da associação</h3><p>Lideranças que construíram a ARDEFA desde a fundação.</p></div>
+      </div>
+      <div class="timeline" role="list">
+        <div class="tl" role="listitem"><b>1º</b><span>Ronaldo João Vendrame</span></div>
+        <div class="tl" role="listitem"><b>2º</b><span>Armando Lang</span></div>
+        <div class="tl" role="listitem"><b>3º</b><span>Olivio Meneghel</span></div>
+        <div class="tl" role="listitem"><b>4º</b><span>Luiz Carlos Paludo</span></div>
+        <div class="tl" role="listitem"><b>5º</b><span>Ronaldo João Vendrame</span></div>
+        <div class="tl" role="listitem"><b>6º</b><span>Carlos Alberto Konig</span></div>
+        <div class="tl" role="listitem"><b>7º</b><span>Vinicius Livi</span></div>
+        <div class="tl now" role="listitem"><b>8º · atual</b><span>Carlos Alberto Konig</span></div>
+      </div>
+    </div>
   </div>
-
-  <div class="chart-container">
-    <canvas id="impactChart"></canvas>
-  </div>
-
-  
-<div style="max-width:1100px;margin:3rem auto 0;">
-<div class="impact-pack-grid">
-  <div class="impact-card">
-    <i class="fas fa-wine-bottle" style="font-size:2.5rem;color:#0288D1;"></i>
-    <span class="impact-number">2.401.107 kg</span>
-    <p>Embalagens de Litros</p>
-  </div>
-  <div class="impact-card">
-    <i class="fas fa-box" style="font-size:2.5rem;color:#0288D1;"></i>
-    <span class="impact-number">3.430.152 kg</span>
-    <p>Galões</p>
-  </div>
-  <div class="impact-card">
-    <i class="fas fa-box" style="font-size:2.5rem;color:#0288D1;"></i>
-    <span class="impact-number">6.860.305 kg</span>
-    <p>Baldes</p>
-  </div>
-  <div class="impact-card">
-    <i class="fas fa-box-open" style="font-size:2.5rem;color:#0288D1;"></i>
-    <span class="impact-number">2.915.630 kg</span>
-    <p>Papelão</p>
-  </div>
-  <div class="impact-card">
-    <i class="fas fa-skull-crossbones" style="font-size:2.5rem;color:#FFC107;"></i>
-    <span class="impact-number">1.372.061 kg</span>
-    <p>Contaminadas</p>
-  </div>
-  <div class="impact-card">
-    <i class="fas fa-cog" style="font-size:2.5rem;color:#0288D1;"></i>
-    <span class="impact-number">171.508 kg</span>
-    <p>Metal</p>
-  </div>
-</div>
-</div>
 </section>
 
+<!-- ===================== COMO FUNCIONA ===================== -->
+<section class="section dark" id="como-funciona">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Sistema Campo Limpo</span>
+      <h2>Da lavoura de volta à indústria, em cinco etapas.</h2>
+      <p>Cada embalagem devolvida percorre um caminho controlado até virar matéria-prima de novos produtos ou ser incinerada com segurança.</p>
+    </div>
+    <div class="process">
+      <div class="steps" role="tablist" aria-label="Etapas do processo" id="steps"></div>
+      <figure class="stage reveal d1" id="stage" aria-live="polite"></figure>
+    </div>
 
-<section class="about reveal" id="associacao">
-<div class="about-img">
-<img alt="Brasão ARDEFA" src="imagens/ardefabrasao.png"/>
-</div>
-<div class="about-text">
-<div class="section-header">
-<h2 class="section-heading">História de Dedicação e Sustentabilidade</h2>
-</div>
-<p>Fundada em 10 de outubro de 2001, em Palotina-PR, a ARDEFA nasceu da união de distribuidores comprometidos com a Lei 9.974. Nossa missão é gerenciar a logística reversa de embalagens vazias de defensivos agrícolas com excelência.</p>
-<p>Atuamos como o elo vital entre agricultores, canais de distribuição e indústria, promovendo educação ambiental e garantindo que o resíduo do campo tenha o destino correto.</p>
-<a class="about-history-btn" href="historia.html">Conheça melhor nossa história</a>
-</div>
-</div>
+    <div class="rinse reveal" id="triplice-lavagem">
+      <div>
+        <span class="eyebrow">Antes de devolver</span>
+        <h3 style="margin-top:12px">Tríplice lavagem</h3>
+        <p>Embalagens rígidas laváveis precisam ser lavadas três vezes e inutilizadas antes da entrega.</p>
+        <a class="btn btn-ghost btn-sm" href="https://www.sistemacampolimpo.org.br/logistica-reversa/passo-a-passo-da-destinacao/#lavagem" target="_blank" rel="noopener">Guia oficial do inpEV <svg class="ico"><use href="#i-ext"/></svg></a>
+      </div>
+      <ol>
+        <li>Esvazie totalmente a embalagem no tanque do pulverizador.</li>
+        <li>Adicione água limpa até ¼ do volume, tampe e agite por 30 segundos.</li>
+        <li>Despeje a água no tanque. Repita o processo três vezes.</li>
+        <li>Inutilize a embalagem perfurando o fundo e guarde-a com a tampa.</li>
+      </ol>
+    </div>
+  </div>
 </section>
 
-<section class="process reveal" id="processo">
-<div class="section-header">
-<h2 class="section-heading white-title">Ciclo da Logística Reversa</h2>
-</div>
-<div class="process-grid">
-<div class="process-item">
-<i class="fas fa-truck-loading process-icon"></i>
-<h3>Recebimento</h3>
-<p>Agricultores entregam as embalagens lavadas em nossa central ou postos itinerantes.</p>
-</div>
-<div class="process-item">
-<i class="fas fa-search process-icon"></i>
-<h3>Inspeção</h3>
-<p>Nossa equipe técnica verifica a classificação e limpeza das embalagens.</p>
-</div>
-<div class="process-item">
-<i class="fas fa-recycle process-icon"></i>
-<h3>Prensagem</h3>
-<p>O material é compactado para otimizar o transporte e envio à indústria.</p>
-</div>
-<div class="process-item">
-<i class="fas fa-industry process-icon"></i>
-<h3>Destinação</h3>
-<p>Envio para reciclagem (artefatos) ou incineração controlada pelo InpEV.</p>
-</div>
-</div>
-</div>
+<!-- ===================== IMPACTO ===================== -->
+<section class="section" id="impacto">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Impacto em números</span>
+      <h2>Mais de 17 mil toneladas que não ficaram no campo.</h2>
+      <p>Volume de embalagens destinadas corretamente ao inpEV, ano a ano, desde o início da operação.</p>
+    </div>
+    <div class="impact">
+      <div class="panel reveal">
+        <div class="panel-head">
+          <div><h3>Quilos enviados ao inpEV por ano</h3><p class="sub">2002 a 2025</p></div>
+          <div class="hero-num" id="totalKg">17.150.763<small>kg no total</small></div>
+        </div>
+        <div class="chart" id="chart" tabindex="0" role="img" aria-label="Gráfico de área: quilos enviados ao inpEV por ano, de 24.500 kg em 2002 a 1.118.738 kg em 2025. Use as setas para navegar pelos anos."></div>
+        <details class="data-table"><summary>Ver dados em tabela</summary><div id="yearTable"></div></details>
+      </div>
+      <div class="panel reveal d1">
+        <h3>Por tipo de material</h3>
+        <p class="sub" style="margin-bottom:18px">Total acumulado, em kg</p>
+        <div class="mats" id="mats"></div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="partners reveal" id="associados">
-<div class="section-header">
-<h2 class="section-heading">Nossos Associados Parceiros</h2>
-</div>
-<div class="partners-carousel">
-<div class="partner-logo"><img loading="lazy" alt="Contiagro" src="imagens/associados/contiagro.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Copacol" src="imagens/associados/copacol.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Copagril" src="imagens/associados/copagril.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="C.Vale" src="imagens/associados/cvale.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="D&3 Insumos Agrícolas" src="imagens/associados/d3.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Agro Fortuna" src="imagens/associados/fortuna.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Horizonte" src="imagens/associados/horizonte.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Integrada" src="imagens/associados/integrada.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="I.Riedi" src="imagens/associados/iriedi.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Siloti" src="imagens/associados/siloti.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Souza Cruz" src="imagens/associados/souzacruz.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Tertulia" src="imagens/associados/tertulia.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Aduplan" src="imagens/associados/aduplan.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Agro Bickel" src="imagens/associados/agrobickel.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Agro MR" src="imagens/associados/agromr.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Agrícola Andreis" src="imagens/associados/andreis.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Contiagro" src="imagens/associados/contiagro.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Copacol" src="imagens/associados/copacol.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Copagril" src="imagens/associados/copagril.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="C.Vale" src="imagens/associados/cvale.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="D&3" src="imagens/associados/d3.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Fortuna" src="imagens/associados/fortuna.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Horizonte" src="imagens/associados/horizonte.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Integrada" src="imagens/associados/integrada.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="I.Riedi" src="imagens/associados/iriedi.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Siloti" src="imagens/associados/siloti.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Souza Cruz" src="imagens/associados/souzacruz.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Tertulia" src="imagens/associados/tertulia.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Aduplan" src="imagens/associados/aduplan.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Agro Bickel" src="imagens/associados/agrobickel.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Agro MR" src="imagens/associados/agromr.png"/></div>
-<div class="partner-logo"><img loading="lazy" alt="Andreis" src="imagens/associados/andreis.png"/></div>
-</div>
-</div>
+<!-- ===================== CALENDÁRIO ===================== -->
+<section class="section white" id="calendario">
+  <div class="wrap">
+    <div class="cal-top">
+      <div class="sec-head reveal" style="margin:0">
+        <span class="eyebrow">Recolhimento itinerante</span>
+        <h2>Calendário de recebimento</h2>
+        <p id="calSub">Nossas equipes vão até o município. Encontre a data e o local mais perto de você.</p>
+      </div>
+      <button class="btn btn-line btn-sm" type="button" onclick="window.print()"><svg class="ico"><use href="#i-print"/></svg> Imprimir calendário</button>
+    </div>
+    <div class="cal-banner" id="calBanner" hidden></div>
+    <div class="cal-tools">
+      <label class="search"><span class="sr-only">Buscar município ou unidade</span><svg class="ico"><use href="#i-search"/></svg><input id="calSearch" type="search" placeholder="Buscar município ou unidade (ex.: Toledo, Copagril)" autocomplete="off"></label>
+      <div class="chips" id="calMonths" role="group" aria-label="Filtrar por mês"></div>
+      <label class="switch"><input type="checkbox" id="calPast"> Mostrar datas encerradas</label>
+      <span class="cal-count" id="calCount" aria-live="polite"></span>
+    </div>
+    <div class="cal-list" id="calList"></div>
+    <div class="more" id="calMore" hidden><button class="btn btn-line btn-sm" type="button">Mostrar mais datas</button></div>
+  </div>
 </section>
 
-<section class="calendar reveal" id="calendario">
-<div class="section-header">
-<h2 class="section-heading">Calendário de Recolhimento</h2>
-</div>
-<div class="calendar-content">
-<div class="calendar-image">
-<img loading="lazy" alt="Calendário de Recolhimento" src="imagens/calendario-recolhimento.jpg"/>
-</div>
-<div class="calendar-text">
-<p>Confira as datas e locais dos postos de recolhimento itinerante.</p>
-<a class="calendar-btn" href="calendario_ardefa.html">
-<i class="fas fa-calendar-alt"></i>
-Acessar Calendário Completo
-</a>
-<div class="calendar-features">
-<div class="calendar-feature">
-<i class="fas fa-map-marked-alt"></i>
-<h4>27 Municípios</h4>
-<p>Atendidos</p>
-</div>
-<div class="calendar-feature">
-<i class="fas fa-clock"></i>
-<h4>Horários</h4>
-<p>Flexíveis</p>
-</div>
-<div class="calendar-feature">
-<i class="fas fa-truck"></i>
-<h4>Postos</h4>
-<p>Itinerantes</p>
-</div>
-</div>
-</div>
-</div>
-</div>
+<!-- ===================== ASSOCIADOS ===================== -->
+<section class="section" id="associados">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Quem faz parte</span>
+      <h2>Empresas associadas</h2>
+      <p>16 distribuidoras e cooperativas, com 97 unidades no Oeste do Paraná, que assumem juntas a responsabilidade pelo destino das embalagens.</p>
+    </div>
+    <div class="logos" id="logos"></div>
+  </div>
 </section>
 
-<section class="videos reveal">
-<div class="section-header">
-<h2 class="section-heading">Vídeos Institucionais</h2>
-</div>
-<p class="videos-description">Por meio de nossos vídeos institucionais, mostramos como a <strong style="color:#1B5E20;">ARDEFA</strong>, em conjunto com a <strong style="color:#1B5E20;">inpEV</strong>, transforma a logística reversa de embalagens agrícolas em um compromisso real com a sustentabilidade, a responsabilidade ambiental e o futuro do Oeste do Paraná.</p>
-<div class="videos-grid">
-<div class="video-card">
-<div class="video-wrapper">
-<div class="video-thumbnail" style="background-image: url('https://img.youtube.com/vi/Cu0HTn6XmNo/maxresdefault.jpg');"></div>
-</div>
-<div class="video-info">
-<h3><i class="fas fa-play-circle"></i> Conheça a ARDEFA</h3>
-<p>Soluções sustentáveis para o campo - Nossa história e compromisso ambiental</p>
-<a class="video-link" href="https://www.youtube.com/watch?v=Cu0HTn6XmNo" rel="noopener noreferrer" target="_blank">
-<i class="fab fa-youtube"></i> Assistir Vídeo
-</a>
-</div>
-</div>
-<div class="video-card">
-<div class="video-wrapper">
-<div class="video-thumbnail" style="background-image: url('https://img.youtube.com/vi/4mQvZI3DNFk/maxresdefault.jpg');"></div>
-</div>
-<div class="video-info">
-<h3><i class="fas fa-play-circle"></i> Conheça a inpEV</h3>
-<p>InpEV e ARDEFA - Parceria pela sustentabilidade e logística reversa</p>
-<a class="video-link" href="https://www.youtube.com/watch?v=4mQvZI3DNFk" rel="noopener noreferrer" target="_blank">
-<i class="fab fa-youtube"></i> Assistir Vídeo
-</a>
-</div>
-</div>
-<div class="video-card">
-<div class="video-wrapper">
-<div class="video-thumbnail" style="background-image: url('https://img.youtube.com/vi/UEN26K_n_aI/maxresdefault.jpg');"></div>
-</div>
-<div class="video-info">
-<h3><i class="fas fa-play-circle"></i> Conheça o Campo Limpo</h3>
-<p>Sistema Campo Limpo - Referência mundial em logística reversa</p>
-<a class="video-link" href="https://www.youtube.com/watch?v=UEN26K_n_aI" rel="noopener noreferrer" target="_blank">
-<i class="fab fa-youtube"></i> Assistir Vídeo
-</a>
-</div>
-</div>
-</div>
-</div>
+<!-- ===================== inpEV ===================== -->
+<section class="section-sm" style="padding-top:0">
+  <div class="wrap">
+    <div class="inpev reveal">
+      <div style="position:relative">
+        <div class="inpev-logos"><span><img src="assets/img/inpev-logo.png" alt="inpEV" loading="lazy"></span><span><img src="assets/img/campolimpo.png" alt="Sistema Campo Limpo" loading="lazy"></span></div>
+        <h2>Parceria com o inpEV e o Sistema Campo Limpo</h2>
+        <p>O inpEV (Instituto Nacional de Processamento de Embalagens Vazias) é a entidade sem fins lucrativos que representa a indústria fabricante e coordena o Sistema Campo Limpo, referência mundial em logística reversa.</p>
+      </div>
+      <div class="links">
+        <a class="link-card" href="https://agendamento.inpev.org.br/Page/Home.aspx" target="_blank" rel="noopener"><b>Agendamento online <svg class="ico"><use href="#i-ext"/></svg></b><span>Agende a entrega das embalagens vazias no sistema oficial.</span></a>
+        <a class="link-card" href="https://www.sistemacampolimpo.org.br/logistica-reversa/passo-a-passo-da-destinacao/#lavagem" target="_blank" rel="noopener"><b>Tríplice lavagem <svg class="ico"><use href="#i-ext"/></svg></b><span>Passo a passo oficial para preparar as embalagens.</span></a>
+        <a class="link-card" href="https://www.sistemacampolimpo.org.br/inpev/fluxo-do-sistema/" target="_blank" rel="noopener"><b>Fluxo do sistema <svg class="ico"><use href="#i-ext"/></svg></b><span>O caminho da embalagem até virar um novo produto.</span></a>
+        <a class="link-card" href="https://www.sistemacampolimpo.org.br/noticias-publicacoes/portal-sistema-campo-limpo/" target="_blank" rel="noopener"><b>Portal Campo Limpo <svg class="ico"><use href="#i-ext"/></svg></b><span>Notícias, publicações e dados nacionais do programa.</span></a>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="map-section reveal" id="mapa">
-<div class="section-header">
-<h2 class="section-heading">Nossa Central - Palotina / PR</h2>
-</div>
-<div class="map-content-wrapper">
-<div class="map-container">
-<iframe allowfullscreen="" loading="lazy" src="https://maps.google.com/maps?q=ARDEFA+Palotina+PR&t=&z=13&ie=UTF8&iwloc=&output=embed" title="Localização ARDEFA - Palotina PR"></iframe>
-</div>
-<div class="map-side-image">
-<img loading="lazy" alt="Fachada Central ARDEFA" src="imagens/localizacao.jpg"/>
-</div>
-</div>
-<div class="map-info">
-<div class="map-info-card">
-<i class="fas fa-map-marker-alt"></i>
-<div class="map-card-text">
-<h3>Endereço</h3>
-<p>Rodovia PR 364, Linha Alvorada<br/>Palotina - PR<br/>CEP: 85950-000</p>
-</div>
-</div>
-<div class="map-info-card">
-<i class="fas fa-clock"></i>
-<div class="map-card-text">
-<h3>Horário</h3>
-<p>Segunda a Sexta<br/>08:00 às 17:00</p>
-</div>
-</div>
-<div class="map-info-card">
-<i class="fas fa-phone"></i>
-<div class="map-card-text">
-<h3>Telefone Fixo</h3>
-<p>(44) 3649-1417<br/>WhatsApp: (44) 3649-1417</p>
-</div>
-</div>
-</div>
-<div style="text-align: center; margin-top: 2rem;">
-<a class="map-directions-btn" href="https://maps.app.goo.gl/sNCZdCWMjjmZjaWQA" rel="noopener noreferrer" target="_blank">
-<i class="fas fa-directions"></i> Abrir no Google Maps
-</a>
-</div>
-</div>
+<!-- ===================== GALERIA ===================== -->
+<section class="section white" id="galeria">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Por dentro da ARDEFA</span>
+      <h2>Estrutura, equipe e ações de campo</h2>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+<dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
+  <figure class="lb-fig"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-btn lb-prev" type="button" aria-label="Foto anterior" data-dir="-1"><svg class="ico"><use href="#i-left"/></svg></button>
+  <button class="lb-btn lb-next" type="button" aria-label="Próxima foto" data-dir="1"><svg class="ico"><use href="#i-right"/></svg></button>
+  <button class="lb-close" type="button" aria-label="Fechar"><svg class="ico"><use href="#i-close"/></svg></button>
+</dialog>
+
+<!-- ===================== VÍDEOS ===================== -->
+<section class="section" id="videos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Vídeos institucionais</span>
+      <h2>Veja a logística reversa acontecendo</h2>
+      <p>Como a ARDEFA, junto com o inpEV, transforma o retorno das embalagens em compromisso com o futuro do Oeste do Paraná.</p>
+    </div>
+    <div class="videos">
+      <div class="video reveal"><button class="yt" type="button" data-id="Cu0HTn6XmNo" aria-label="Reproduzir vídeo: Conheça a ARDEFA"><img src="https://i.ytimg.com/vi/Cu0HTn6XmNo/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg class="ico fill"><use href="#i-play"/></svg></span></button><div><h3>Conheça a ARDEFA</h3><p>Nossa história e compromisso ambiental.</p></div></div>
+      <div class="video reveal d1"><button class="yt" type="button" data-id="4mQvZI3DNFk" aria-label="Reproduzir vídeo: inpEV e ARDEFA"><img src="https://i.ytimg.com/vi/4mQvZI3DNFk/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg class="ico fill"><use href="#i-play"/></svg></span></button><div><h3>inpEV e ARDEFA</h3><p>Parceria pela sustentabilidade e pela logística reversa.</p></div></div>
+      <div class="video reveal d2"><button class="yt" type="button" data-id="UEN26K_n_aI" aria-label="Reproduzir vídeo: Sistema Campo Limpo"><img src="https://i.ytimg.com/vi/UEN26K_n_aI/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg class="ico fill"><use href="#i-play"/></svg></span></button><div><h3>Sistema Campo Limpo</h3><p>Referência mundial em logística reversa.</p></div></div>
+    </div>
+  </div>
 </section>
 
-<div class="float-buttons">
-<a class="float-btn whatsapp-btn" href="https://api.whatsapp.com/send?phone=554436491417&text=Ol%C3%A1%2C%20venho%20em%20contato%20atrav%C3%A9s%20do%20site%20institucional%20da%20ARDEFA." rel="noopener noreferrer" target="_blank">
-<span class="float-btn-tooltip">Fale Conosco</span>
-<i class="fab fa-whatsapp"></i>
-</a>
-<a class="float-btn facebook-btn" href="https://www.facebook.com/ardefa.centralderecebimento?locale=pt_BR" rel="noopener noreferrer" target="_blank">
-    <span class="float-btn-tooltip">Facebook</span>
-    <i class="fab fa-facebook-f"></i>
-</a>
-<a class="float-btn instagram-btn" href="https://instagram.com/ardefa_embalagensvazias" rel="noopener noreferrer" target="_blank">
-<span class="float-btn-tooltip">Siga no Instagram</span>
-<i class="fab fa-instagram"></i>
-</a>
-<a class="float-btn historia-btn" href="historia.html">
-<span class="float-btn-tooltip">Nossa História</span>
-<i class="fas fa-book-open"></i>
-</a>
-</div>
+<!-- ===================== FAQ ===================== -->
+<section class="section white" id="faq">
+  <div class="wrap faq-grid">
+    <div class="sec-head reveal" style="margin:0">
+      <span class="eyebrow">Dúvidas frequentes</span>
+      <h2>Antes de devolver suas embalagens</h2>
+      <p>Não encontrou o que precisava? Fale com a central pelo WhatsApp ou telefone.</p>
+      <a class="btn btn-dark" style="justify-self:start;margin-top:8px" href="#contato">Falar com a equipe <svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="faq reveal d1">
+      <details><summary>Onde devo devolver as embalagens vazias?</summary><p>No local indicado na nota fiscal de compra do produto. Na região, você pode entregar na central da ARDEFA em Palotina (segunda a sexta, das 8h às 17h) ou nos postos itinerantes, conforme o calendário de recebimento.</p></details>
+      <details><summary>Qual é o prazo para devolver?</summary><p>O agricultor tem até um ano a partir da data da compra para devolver as embalagens. Se sobrar produto na embalagem, o prazo é de até seis meses após o vencimento. Em caso de dúvida, consulte a revenda ou a central.</p></details>
+      <details><summary>Preciso lavar as embalagens antes da entrega?</summary><p>Sim. Embalagens rígidas que contêm formulações miscíveis ou dispersíveis em água devem passar pela tríplice lavagem (ou lavagem sob pressão) e ser inutilizadas, sem descartar a tampa. Embalagens flexíveis e as não laváveis devem ser entregues intactas, dentro do saco de recolhimento.</p></details>
+      <details><summary>Preciso agendar a entrega?</summary><p>Recomendamos agendar pelo sistema online do inpEV, o que agiliza o atendimento. Nos postos itinerantes, basta comparecer no dia e horário indicados no calendário.</p></details>
+      <details><summary>Recebo algum comprovante?</summary><p>Sim. No ato da entrega é emitido o comprovante de devolução, que deve ser guardado pelo agricultor para apresentar à fiscalização, se solicitado.</p></details>
+    </div>
+  </div>
+</section>
 
-<footer id="contato">
-<div class="footer-grid">
-<div class="footer-col">
-<h3>ARDEFA</h3>
-<p>Associação Regional Oeste Paranaense de Distribuidores de Defensivos Agrícolas.</p>
-<br/>
-<p>Transformando responsabilidade em preservação desde 2001.</p>
-</div>
-<div class="footer-col">
-<h3>Contato</h3>
-<ul>
-<li><i class="fas fa-map-marker-alt"></i> Rodovia PR 364, Linha Alvorada - Palotina/PR</li>
-<li><i class="fas fa-phone"></i> (44) 3649-1417</li>
-<li><i class="fas fa-envelope"></i> <a href="/cdn-cgi/l/email-protection#c7b7a6aba8b3aea9a687a2aaa5a6aba6a0a2a9b4b1a6bdaea6b4e9a8b5a0e9a5b5" style="color:#aaa;text-decoration:none;"><span class="__cf_email__" data-cfemail="1a6a7b76756e73747b5a7f77787b767b7d7f74696c7b60737b693475687d347868">[email&#160;protected]</span></a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h3>Links Rápidos</h3>
-<ul>
-<li><a href="#associacao" style="color:#aaa; text-decoration:none;">Sobre a ARDEFA</a></li>
-<li><a href="#processo" style="color:#aaa; text-decoration:none;">O Processo</a></li>
-<li><a href="#associados" style="color:#aaa; text-decoration:none;">Associados</a></li>
-</ul>
-</div>
-</div>
-<div class="copyright">
+<!-- ===================== CONTATO ===================== -->
+<section class="section" id="contato">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Contato</span>
+      <h2>Fale com a nossa equipe</h2>
+    </div>
+    <div class="team-grid">
+      <div class="person reveal"><span class="role">Gerente responsável</span><h3>Eliseu Lopes dos Santos</h3><a class="btn btn-line btn-sm" href="https://wa.me/5544984191123" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> WhatsApp</a></div>
+      <div class="person reveal d1"><span class="role">Responsável técnico</span><h3>Olivio Meneghel</h3><a class="btn btn-line btn-sm" href="https://wa.me/5544998903098" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> WhatsApp</a></div>
+      <div class="person reveal d2"><span class="role">Escritório</span><h3>Osmar Ferreira da Silva</h3><a class="btn btn-line btn-sm" href="https://wa.me/5544984191141" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> WhatsApp</a></div>
+      <div class="person reveal d3"><span class="role">Central de recebimento</span><h3>Heriton da Silva</h3><a class="btn btn-line btn-sm" href="https://wa.me/5544984191152" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> WhatsApp</a></div>
+    </div>
+    <div class="contact">
+      <div class="contact-card reveal">
+        <h3>Central ARDEFA · Palotina-PR</h3>
+        <div class="c-row"><span class="ic"><svg class="ico"><use href="#i-pin"/></svg></span><div><small>Endereço</small><span>Rodovia PR 364, Km 07, Linha Alvorada<br>Palotina-PR · CEP 85950-000</span></div></div>
+        <div class="c-row"><span class="ic"><svg class="ico"><use href="#i-clock"/></svg></span><div><small>Horário</small><span>Segunda a sexta, das 8h às 17h</span></div></div>
+        <div class="c-row"><span class="ic"><svg class="ico"><use href="#i-phone"/></svg></span><div><small>Telefone e WhatsApp</small><a href="tel:+554436491417">(44) 3649-1417</a></div></div>
+        <div class="c-row"><span class="ic"><svg class="ico"><use href="#i-mail"/></svg></span><div><small>E-mail</small><a href="mailto:palotina@embalagensvazias.org.br">palotina@embalagensvazias.org.br</a></div></div>
+        <div class="socials">
+          <a class="btn btn-ghost btn-sm" href="https://maps.app.goo.gl/sNCZdCWMjjmZjaWQA" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg> Como chegar</a>
+          <a class="btn btn-ghost btn-sm" href="https://instagram.com/ardefa_embalagensvazias" target="_blank" rel="noopener"><svg class="ico"><use href="#i-insta"/></svg> Instagram</a>
+          <a class="btn btn-ghost btn-sm" href="https://www.facebook.com/ardefa.centralderecebimento?locale=pt_BR" target="_blank" rel="noopener"><svg class="ico"><use href="#i-fb"/></svg> Facebook</a>
+        </div>
+      </div>
+      <div class="map reveal d1" id="map">
+        <button class="map-load" type="button" id="mapLoad"><svg class="ico" style="width:34px;height:34px;color:var(--teal-ink)"><use href="#i-pin"/></svg><strong>Ver a central no mapa</strong><span class="btn btn-dark btn-sm">Carregar Google Maps</span></button>
+      </div>
+    </div>
+  </div>
+</section>
 
-</div>
+</main>
 
-
-<div class="footer-logos" style="display:flex;justify-content:center;align-items:center;gap:2rem;margin-bottom:1rem;flex-wrap:wrap;">
-  <img loading="lazy" src="imagens/logo-ardefa.png" alt="ARDEFA" style="max-height:60px;width:auto;">
-  <img src="imagens/inpev-logo.png" alt="inpEV" style="max-height:60px;width:auto;">
-  <img loading="lazy" src="imagens/campolimpo.png" alt="Sistema Campo Limpo" style="max-height:60px;width:auto;">
-</div>
-
-<div class="footer-copyright" style="margin-top:1.5rem;font-size:0.9rem;color:#666;text-align:center;">
-  © <span id="year"></span> ARDEFA – Associação Regional Oeste Paranaense de Distribuidores de Defensivos Agrícolas. Todos os direitos reservados.
-</div>
-
-<div class="footer-developer" style="margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.1);font-size:0.85rem;color:#888;text-align:center;display:flex;justify-content:center;align-items:center;gap:0.4rem;flex-wrap:wrap;">
-  <span>Desenvolvido por Douglas</span>
-  <a href="https://wa.me/5544999186911" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.25rem;color:#25D366;text-decoration:none;transition:all 0.3s ease;" title="Entre em contato via WhatsApp">
-    <i class="fab fa-whatsapp" style="font-size:1.1rem;"></i>
-    <span style="font-size:0.85rem;">(44) 99918-6911</span>
-  </a>
-</div>
-
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
-
+<!-- ===================== RODAPÉ ===================== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <span class="f-logo"><img src="assets/img/logo-ardefa.png" alt="ARDEFA" loading="lazy"></span>
+        <p>Associação Regional Oeste Paranaense de Distribuidores de Defensivos Agrícolas. Transformando responsabilidade em preservação desde 2001.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul><li><a href="#sobre">Nossa história</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#calendario">Calendário</a></li><li><a href="#associados">Associados</a></li><li><a href="#faq">Dúvidas frequentes</a></li></ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul><li>PR 364, Km 07, Linha Alvorada<br>Palotina-PR</li><li><a href="tel:+554436491417">(44) 3649-1417</a></li><li><a href="mailto:palotina@embalagensvazias.org.br">palotina@embalagensvazias.org.br</a></li></ul>
+      </div>
+      <div>
+        <h4>Parceiros</h4>
+        <div class="f-partners"><span><img src="assets/img/inpev-logo.png" alt="inpEV" loading="lazy"></span><span><img src="assets/img/campolimpo.png" alt="Sistema Campo Limpo" loading="lazy"></span></div>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="year">2026</span> ARDEFA. Todos os direitos reservados.</span>
+      <span>Desenvolvido por <a href="https://wa.me/5544999186911" target="_blank" rel="noopener">Douglas</a></span>
+    </div>
+  </div>
 </footer>
 
+<a class="fab" href="https://api.whatsapp.com/send?phone=554436491417&amp;text=Ol%C3%A1%2C%20venho%20em%20contato%20atrav%C3%A9s%20do%20site%20da%20ARDEFA." target="_blank" rel="noopener" aria-label="Falar no WhatsApp com a central"><svg class="ico"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
+
+<!-- Dados do calendário: para atualizar, edite esta lista (data no formato AAAA-MM-DD) -->
+<script type="application/json" id="calData">{"semestre":"1º Semestre 2026","itens":[
+{"data":"2026-03-02","equipe":"1","saida":"07:15","inicio":"09:00","local":"NOVA AURORA","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-03-02","equipe":"2","saida":"07:15","inicio":"09:00","local":"TUPASSI","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-03-03","equipe":"1","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-03-03","equipe":"2","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C VALE/AGROPAR","fim":"16:30"},
+{"data":"2026-03-04","equipe":"1","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-03-04","equipe":"2","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-03-05","equipe":"1","saida":"08:15","inicio":"09:00","local":"ENCANTADO","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-03-05","equipe":"2","saida":"08:15","inicio":"09:00","local":"ENCANTADO","unidade":"I.RIEDI","fim":"16:30"},
+{"data":"2026-03-06","equipe":"1","saida":"08:00","inicio":"09:00","local":"NICE","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-03-06","equipe":"2","saida":"08:00","inicio":"09:00","local":"BARREIRO","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-03-09","equipe":"1","saida":"07:30","inicio":"09:00","local":"SEDE-ALVORADA CVEL","unidade":"I.RIEDI","fim":"16:30"},
+{"data":"2026-03-09","equipe":"2","saida":"07:00","inicio":"09:00","local":"ITAIPULANDIA","unidade":"I.RIEDI","fim":"16:30"},
+{"data":"2026-03-10","equipe":"1","saida":"07:00","inicio":"09:00","local":"SÃO PEDRO DO IGUAÇU","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-03-10","equipe":"2","saida":"07:00","inicio":"09:00","local":"SÃO PEDRO DO IGUAÇU","unidade":"COOATOL","fim":"16:30"},
+{"data":"2026-03-11","equipe":"1","saida":"07:30","inicio":"09:00","local":"SÃO LUIZ DO OESTE","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-03-11","equipe":"2","saida":"07:30","inicio":"09:00","local":"SÃO LUIZ DO OESTE","unidade":"COOATOL","fim":"16:30"},
+{"data":"2026-03-12","equipe":"1","saida":"07:45","inicio":"09:00","local":"TOLEDO","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-03-12","equipe":"2","saida":"07:30","inicio":"09:00","local":"TOLEDO","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-03-13","equipe":"1","saida":"07:30","inicio":"09:00","local":"VILA IPIRANGA","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-03-13","equipe":"2","saida":"07:30","inicio":"09:00","local":"VILA NOVA","unidade":"COOATOL/CVALE","fim":"16:30"},
+{"data":"2026-03-16","equipe":"1","saida":"07:00","inicio":"09:00","local":"S J DAS PALMEIRAS","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-16","equipe":"2","saida":"07:45","inicio":"09:00","local":"M.C.RONDON","unidade":"AGRO BICKEL LTDA","fim":"16:30"},
+{"data":"2026-03-17","equipe":"1","saida":"07:00","inicio":"09:00","local":"SUB-SEDE STA HEL","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-17","equipe":"2","saida":"07:00","inicio":"09:00","local":"SUB-SEDE STA HEL","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-03-18","equipe":"1","saida":"07:00","inicio":"09:00","local":"PORTO MENDES","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-18","equipe":"2","saida":"07:00","inicio":"09:00","local":"PORTO MENDES","unidade":"SOUZA CRUZ","fim":"16:30"},
+{"data":"2026-03-19","equipe":"1","saida":"07:30","inicio":"09:00","local":"MARGARIDA","unidade":"UNID. L S JOÃO","fim":"16:30"},
+{"data":"2026-03-19","equipe":"2","saida":"07:30","inicio":"09:00","local":"MARGARIDA","unidade":"A. HORIZONTE","fim":"16:30"},
+{"data":"2026-03-20","equipe":"1","saida":"07:30","inicio":"09:00","local":"IGUIPORÃ","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-20","equipe":"2","saida":"07:30","inicio":"09:00","local":"IGUIPORÃ","unidade":"AGRICOLA HORIZONTE","fim":"16:30"},
+{"data":"2026-03-23","equipe":"1","saida":"07:15","inicio":"09:00","local":"BELA VISTA","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-03-23","equipe":"2","saida":"07:15","inicio":"09:00","local":"BELA VISTA","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-24","equipe":"1","saida":"07:15","inicio":"09:00","local":"BELA VISTA","unidade":"INTEGRADA","fim":"16:30"},
+{"data":"2026-03-24","equipe":"2","saida":"07:30","inicio":"09:00","local":"GUAIRA","unidade":"INTEGRADA","fim":"16:30"},
+{"data":"2026-03-25","equipe":"1","saida":"07:00","inicio":"09:00","local":"OLIVEIRA CASTRO","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-25","equipe":"2","saida":"07:30","inicio":"09:00","local":"MARACAJU","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-03-26","equipe":"1","saida":"07:30","inicio":"09:00","local":"GUAIRA","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-26","equipe":"2","saida":"07:30","inicio":"09:00","local":"GUAIRA","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-03-27","equipe":"1","saida":"07:30","inicio":"09:00","local":"GUAIRA","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-03-27","equipe":"2","saida":"08:30","inicio":"09:00","local":"BAIRRO CATARINENSE","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-03-30","equipe":"1","saida":"08:00","inicio":"09:00","local":"EXT. EXPER. COPAGRIL","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-30","equipe":"2","saida":"07:00","inicio":"09:00","local":"SÃO CLEMENTE","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-31","equipe":"1","saida":"07:00","inicio":"09:00","local":"ENTRE RIOS","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-31","equipe":"2","saida":"07:45","inicio":"09:00","local":"CONCORDIA OESTE","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-04-01","equipe":"1","saida":"07:30","inicio":"09:00","local":"MERCEDES","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-04-01","equipe":"2","saida":"07:00","inicio":"09:00","local":"MERCEDES","unidade":"AGRICOLA ANDREIS","fim":"16:30"},
+{"data":"2026-04-02","equipe":"1","saida":"07:30","inicio":"09:00","local":"MERCEDES","unidade":"AGRIC. HORIZONTE","fim":"16:30"},
+{"data":"2026-04-02","equipe":"2","saida":"07:30","inicio":"09:00","local":"MERCEDES","unidade":"INTEGRADA","fim":"16:30"},
+{"data":"2026-04-06","equipe":"1","saida":"07:00","inicio":"09:00","local":"PAULISTANEA","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-04-07","equipe":"1","saida":"07:30","inicio":"09:00","local":"ALTO PIQUiRI","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-04-08","equipe":"1","saida":"07:15","inicio":"09:00","local":"BRASILANDIA","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-04-09","equipe":"1","saida":"07:30","inicio":"09:00","local":"SÃO FRANCISCO","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-04-10","equipe":"1","saida":"07:30","inicio":"09:00","local":"BRAGANTINA","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-04-13","equipe":"1","saida":"06:30","inicio":"09:00","local":"COLETA ESPECIAL","unidade":"GOIERÊ","fim":"16:30"},
+{"data":"2026-04-13","equipe":"2","saida":"06:30","inicio":"09:00","local":"COLETA ESPECIAL","unidade":"GOIERÊ","fim":"16:30"},
+{"data":"2026-04-14","equipe":"1","saida":"07:15","inicio":"09:00","local":"NOVA AURORA","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-04-14","equipe":"2","saida":"07:15","inicio":"09:00","local":"TUPASSI","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-04-15","equipe":"1","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-04-15","equipe":"2","saida":"07:15","inicio":"09:00","local":"BRASILANDIA","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-04-16","equipe":"1","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-04-16","equipe":"2","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-04-17","equipe":"1","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-04-17","equipe":"2","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-04-20","equipe":"1","saida":"07:30","inicio":"09:00","local":"JESUITAS","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-04-22","equipe":"1","saida":"08:15","inicio":"09:00","local":"ENCANTADO","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-04-22","equipe":"2","saida":"08:15","inicio":"09:00","local":"ENCANTADO","unidade":"I.RIEDI","fim":"16:30"},
+{"data":"2026-04-23","equipe":"1","saida":"08:00","inicio":"09:00","local":"NICE","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-04-23","equipe":"2","saida":"08:00","inicio":"09:00","local":"BARREIRO","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-04-24","equipe":"1","saida":"08:30","inicio":"09:00","local":"COMUM. STO ANT.","unidade":"PAV. COMUNITARIO","fim":"16:30"},
+{"data":"2026-04-24","equipe":"2","saida":"08:00","inicio":"09:00","local":"VILA FLORESTA","unidade":"PAV. COMUNITARIO","fim":"16:30"},
+{"data":"2026-04-27","equipe":"1","saida":"07:45","inicio":"09:00","local":"TOLEDO","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-04-27","equipe":"2","saida":"08:30","inicio":"09:00","local":"CANDEIA","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-04-28","equipe":"1","saida":"08:20","inicio":"09:00","local":"PEROLA","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-04-28","equipe":"2","saida":"08:20","inicio":"09:00","local":"PEROLA","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-04-29","equipe":"1","saida":"08:30","inicio":"09:00","local":"MARIPA","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-04-29","equipe":"2","saida":"08:30","inicio":"09:00","local":"MARIPA","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-04-30","equipe":"1","saida":"08:15","inicio":"09:00","local":"NOVA STA ROSA","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-04-30","equipe":"2","saida":"08:15","inicio":"09:00","local":"SANTA FÉ","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-05-04","equipe":"1","saida":"07:00","inicio":"09:00","local":"PALMITOLANDIA","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-04","equipe":"2","saida":"07:20","inicio":"09:00","local":"PALMITOPOLIS","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-05","equipe":"1","saida":"07:15","inicio":"09:00","local":"JOTAESSE","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-05","equipe":"2","saida":"07:00","inicio":"09:00","local":"UNIVERSO","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-06","equipe":"1","saida":"07:00","inicio":"09:00","local":"CENTRAL STA CRUZ","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-06","equipe":"2","saida":"07:15","inicio":"09:00","local":"CARAJAS","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-07","equipe":"1","saida":"07:30","inicio":"09:00","local":"IRACEMA","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-07","equipe":"2","saida":"07:30","inicio":"09:00","local":"IRACEMA","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-05-11","equipe":"1","saida":"07:30","inicio":"09:00","local":"PATO BRAGADO","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-05-11","equipe":"2","saida":"08:00","inicio":"09:00","local":"EXT. EXPER. COPAGRIL","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-05-12","equipe":"1","saida":"07:45","inicio":"09:00","local":"QUATRO PONTES","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-05-12","equipe":"2","saida":"07:45","inicio":"09:00","local":"QUATRO PONTES","unidade":"AGRIC. HORIZONTE","fim":"16:30"},
+{"data":"2026-05-13","equipe":"1","saida":"08:00","inicio":"09:00","local":"NOVO SARANDI","unidade":"AGRIC. HORIZONTE","fim":"16:30"},
+{"data":"2026-05-13","equipe":"2","saida":"07:20","inicio":"09:00","local":"BOM JARDIM","unidade":"AGRIC. HORIZONTE","fim":"16:30"},
+{"data":"2026-05-14","equipe":"1","saida":"07:20","inicio":"09:00","local":"SÃO ROQUE","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-05-14","equipe":"2","saida":"07:30","inicio":"09:00","local":"CURVADO","unidade":"PAVILH. COMUNITARIO","fim":"16:30"},
+{"data":"2026-05-15","equipe":"1","saida":"08:00","inicio":"09:00","local":"NOVO HORIZONTE","unidade":"PAVILH. COMUNITARIO","fim":"16:30"},
+{"data":"2026-05-15","equipe":"2","saida":"08:00","inicio":"09:00","local":"NOVO TRÊS PASSOS","unidade":"PAVILH. COMUNITARIO","fim":"16:30"},
+{"data":"2026-05-18","equipe":"1","saida":"07:00","inicio":"09:00","local":"PAULISTANEA","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-05-19","equipe":"1","saida":"07:30","inicio":"09:00","local":"ALTO PIQUiRI","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-05-20","equipe":"1","saida":"07:15","inicio":"09:00","local":"BRASILANDIA","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-05-21","equipe":"1","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-05-21","equipe":"2","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-05-22","equipe":"1","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-05-22","equipe":"2","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-05-25","equipe":"1","saida":"07:30","inicio":"09:00","local":"JESUITAS","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-27","equipe":"2","saida":"07:15","inicio":"09:00","local":"FORMOSA","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-28","equipe":"1","saida":"07:15","inicio":"09:00","local":"JOTAESSE","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-29","equipe":"1","saida":"07:30","inicio":"09:00","local":"TERRA NOVA","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-05-29","equipe":"2","saida":"07:15","inicio":"09:00","local":"BRASILANDIA","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-06-01","equipe":"1","saida":"07:30","inicio":"09:00","local":"NOVO SOBRADINHO","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-06-01","equipe":"2","saida":"07:30","inicio":"09:00","local":"MARGARIDA","unidade":"UNID. L S JOÃO","fim":"16:30"},
+{"data":"2026-06-02","equipe":"1","saida":"07:20","inicio":"09:00","local":"M.C.RONDON","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-06-02","equipe":"2","saida":"07:45","inicio":"09:00","local":"M.C.RONDON","unidade":"AGRO BICKEL LTDA","fim":"16:30"},
+{"data":"2026-06-03","equipe":"1","saida":"08:00","inicio":"09:00","local":"TERRA ROXA","unidade":"C.VALE","fim":"16:30"},
+{"data":"2026-06-03","equipe":"2","saida":"08:00","inicio":"09:00","local":"TERRA ROXA","unidade":"I.RIEDI","fim":"16:30"},
+{"data":"2026-06-05","equipe":"1","saida":"08:00","inicio":"09:00","local":"SANTA RITA/T. ROXA","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-06-05","equipe":"2","saida":"08:00","inicio":"09:00","local":"SANTA RITA/T. ROXA","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-06-08","equipe":"1","saida":"07:15","inicio":"09:00","local":"BELA VISTA","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-06-08","equipe":"2","saida":"07:15","inicio":"09:00","local":"BELA VISTA","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-06-09","equipe":"1","saida":"07:15","inicio":"09:00","local":"BELA VISTA","unidade":"INTEGRADA","fim":"16:30"},
+{"data":"2026-06-09","equipe":"2","saida":"07:30","inicio":"09:00","local":"GUAIRA","unidade":"INTEGRADA","fim":"16:30"},
+{"data":"2026-06-10","equipe":"1","saida":"07:00","inicio":"09:00","local":"OLIVEIRA CASTRO","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-06-10","equipe":"2","saida":"07:30","inicio":"09:00","local":"MARACAJU","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-06-11","equipe":"1","saida":"07:30","inicio":"09:00","local":"GUAIRA","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-06-11","equipe":"2","saida":"07:30","inicio":"09:00","local":"GUAIRA","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-06-12","equipe":"1","saida":"07:30","inicio":"09:00","local":"GUAIRA","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-06-12","equipe":"2","saida":"08:30","inicio":"09:00","local":"BAIRRO CATARINENSE","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-06-15","equipe":"1","saida":"07:30","inicio":"09:00","local":"SEDE-ALVORADA CVEL","unidade":"I.RIEDI","fim":"16:30"},
+{"data":"2026-06-15","equipe":"2","saida":"07:45","inicio":"09:00","local":"TOLEDO","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-06-16","equipe":"1","saida":"07:30","inicio":"09:00","local":"VILA IPIRANGA","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-06-16","equipe":"2","saida":"07:30","inicio":"09:00","local":"TOLEDO","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-06-17","equipe":"1","saida":"07:00","inicio":"09:00","local":"SÃO PEDRO DO IGUAÇU","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-06-17","equipe":"2","saida":"07:00","inicio":"09:00","local":"SÃO PEDRO DO IGUAÇU","unidade":"COOATOL/ C VALE","fim":"16:30"},
+{"data":"2026-06-18","equipe":"1","saida":"07:30","inicio":"09:00","local":"SÃO LUIZ DO OESTE","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-06-18","equipe":"2","saida":"07:30","inicio":"09:00","local":"SÃO LUIZ DO OESTE","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-06-19","equipe":"1","saida":"08:00","inicio":"09:00","local":"VILA NOVA","unidade":"COOATOL/CVALE","fim":"16:30"},
+{"data":"2026-06-19","equipe":"2","saida":"08:30","inicio":"09:00","local":"CANDEIA","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-06-22","equipe":"1","saida":"07:00","inicio":"09:00","local":"COMUNID. STO ANTONIO","unidade":"SALÃO DA IGREJA","fim":"16:30"},
+{"data":"2026-06-22","equipe":"2","saida":"07:00","inicio":"09:00","local":"COM.S.JOSE/CAFELANDIA","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-06-23","equipe":"1","saida":"07:00","inicio":"09:00","local":"CAMPINA","unidade":"CAFELAND. - SALÃO DA IGREJA","fim":"16:30"},
+{"data":"2026-06-23","equipe":"2","saida":"07:00","inicio":"09:00","local":"CENTRAL STA CRUZ","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-06-24","equipe":"1","saida":"07:15","inicio":"09:00","local":"CARAJAS","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-06-24","equipe":"2","saida":"07:15","inicio":"09:00","local":"FORMOSA","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-06-25","equipe":"1","saida":"07:30","inicio":"09:00","local":"IRACEMA","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-06-25","equipe":"2","saida":"07:30","inicio":"09:00","local":"IRACEMA","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-06-26","equipe":"1","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-06-26","equipe":"2","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-06-29","equipe":"1","saida":"07:30","inicio":"09:00","local":"MERCEDES","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-06-29","equipe":"2","saida":"07:00","inicio":"09:00","local":"MERCEDES","unidade":"AGRICOLA ANDREIS","fim":"16:30"},
+{"data":"2026-06-30","equipe":"2","saida":"07:30","inicio":"09:00","local":"MERCEDES","unidade":"AGRIC. HORIZONTE","fim":"16:30"},
+{"data":"2026-06-30","equipe":"1","saida":"07:30","inicio":"09:00","local":"MERCEDES","unidade":"INTEGRADA","fim":"16:30"}
+]}</script>
+
 <script>
-function reveal(){
-    const reveals = document.querySelectorAll('.reveal');
-    const windowHeight = window.innerHeight;
+(() => {
+  'use strict';
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = n => n.toLocaleString('pt-BR');
+  const icon = (id, cls = '') => `<svg class="ico ${cls}"><use href="#${id}"/></svg>`;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-    reveals.forEach(el => {
-        const revealTop = el.getBoundingClientRect().top;
-        const revealPoint = 100;
+  /* ---------- data/hora em Palotina (America/Sao_Paulo) ---------- */
+  const tz = 'America/Sao_Paulo';
+  const todayISO = new Intl.DateTimeFormat('en-CA', {timeZone: tz}).format(new Date());
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: tz, weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false}).formatToParts(new Date()).map(p => [p.type, p.value]));
+  $('#year').textContent = todayISO.slice(0, 4);
 
-        if(revealTop < windowHeight - revealPoint){
-            el.classList.add('active');
-        }
+  // status aberto/fechado da central
+  (() => {
+    const mins = (+parts.hour % 24) * 60 + (+parts.minute);
+    const open = !['Sat', 'Sun'].includes(parts.weekday) && mins >= 480 && mins < 1020;
+    const el = $('#openStatus');
+    el.classList.toggle('open', open);
+    el.lastElementChild.textContent = open ? 'Aberto agora · até 17h' : 'Fechado agora · seg a sex, 8h às 17h';
+  })();
+
+  /* ---------- cabeçalho e menu ---------- */
+  const header = $('#header'), nav = $('#nav'), menuBtn = $('#menuBtn');
+  const onScroll = () => header.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+  const setMenu = open => {
+    nav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    menuBtn.innerHTML = icon(open ? 'i-close' : 'i-menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  $$('a', nav).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) setMenu(false); });
+
+  // link ativo no menu
+  const navLinks = $$('a[href^="#"]', nav);
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
     });
-}
+  }, {rootMargin: '-45% 0px -50% 0px'});
+  ['inicio', 'sobre', 'como-funciona', 'impacto', 'calendario', 'associados', 'galeria', 'videos', 'faq', 'contato'].forEach(id => { const s = document.getElementById(id); if (s) spy.observe(s); });
 
-function handleScroll(){
-    const header = document.getElementById('header');
-    if(window.scrollY > 100){
-        header.classList.add('scrolled');
-    } else {
-        header.classList.remove('scrolled');
-    }
-}
+  /* ---------- animações de entrada + contadores ---------- */
+  const countUp = el => {
+    const target = +el.dataset.count, dur = 1400, t0 = performance.now();
+    if (reduced) { el.textContent = fmt(target); return; }
+    const tick = t => { const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(Math.round(target * e)); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target;
+    if (el.dataset.count) countUp(el); else el.classList.add('in');
+    if (el.id === 'mats') $$('.mat-fill', el).forEach(f => f.style.width = f.dataset.w);
+    io.unobserve(el);
+  }), {threshold: .15});
+  const watch = () => $$('.reveal:not(.in), [data-count]').forEach(el => io.observe(el));
 
-window.addEventListener('scroll', () => {
-    reveal();
-    handleScroll();
-});
-
-reveal();
-
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if(target){
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
-});
-</script>
-
-
-
-
-<script>
-const steps = {
-  1: {
-    img: 'imagens/campolimpo1.jpg',
-    title: 'Entrega nas unidades autorizadas',
-    desc: 'O agricultor devolve as embalagens vazias nas centrais ou postos credenciados, cumprindo a legislação ambiental vigente.'
-  },
-  2: {
-    img: 'imagens/campolimpo2.jpg',
-    title: 'Triagem e conferência',
-    desc: 'As embalagens são inspecionadas e separadas conforme tipo e estado de conservação.'
-  },
-  3: {
-    img: 'imagens/campolimpo3.jpg',
-    title: 'Separação e preparação',
-    desc: 'Os materiais são organizados para garantir eficiência logística e segurança.'
-  },
-  4: {
-    img: 'imagens/campolimpo4.jpg',
-    title: 'Armazenamento seguro',
-    desc: 'As embalagens ficam armazenadas de forma correta até a destinação final.'
-  },
-  5: {
-    img: 'imagens/campolimpo5.jpg',
-    title: 'Destinação ambientalmente correta',
-    desc: 'As embalagens seguem para reciclagem ou incineração controlada, fechando o ciclo da logística reversa.'
-  }
-};
-
-document.querySelectorAll('.cl-step-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.cl-step-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const step = steps[btn.dataset.step];
-    document.getElementById('cl-image').src = step.img;
-    document.getElementById('cl-title').innerText = step.title;
-    document.getElementById('cl-desc').innerText = step.desc;
+  /* ---------- etapas do processo ---------- */
+  const STEPS = [
+    {t: 'Entrega nas unidades autorizadas', d: 'O agricultor devolve as embalagens vazias na central ou nos postos credenciados, cumprindo a legislação ambiental.', img: 'campolimpo1.jpg'},
+    {t: 'Triagem e conferência', d: 'A equipe técnica inspeciona cada embalagem e verifica a classificação e a limpeza.', img: 'campolimpo2.jpg'},
+    {t: 'Separação e prensagem', d: 'Os materiais são separados por tipo e compactados para otimizar o transporte com segurança.', img: 'campolimpo3.jpg'},
+    {t: 'Armazenamento seguro', d: 'As embalagens ficam armazenadas corretamente na central até seguirem para a destinação final.', img: 'campolimpo4.jpg'},
+    {t: 'Destinação ambientalmente correta', d: 'O material segue para reciclagem ou incineração controlada pelo inpEV, fechando o ciclo da logística reversa.', img: 'campolimpo5.jpg'}
+  ];
+  const stepsEl = $('#steps'), stage = $('#stage');
+  stepsEl.innerHTML = STEPS.map((s, i) => `<button class="step" role="tab" id="tab${i}" aria-controls="stage" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="n">${i + 1}</span><span><h3>${s.t}</h3><p>${s.d}</p></span><span class="bar"></span></button>`).join('');
+  stage.innerHTML = STEPS.map((s, i) => `<img src="assets/img/${s.img}" alt="Etapa ${i + 1}: ${esc(s.t)}" ${i ? 'loading="lazy"' : ''} class="${i === 0 ? 'on' : ''}">`).join('') + `<figcaption><b id="stN">01</b><span id="stT">${STEPS[0].t}</span></figcaption>`;
+  let cur = 0, timer = null, paused = false;
+  const tabs = $$('.step', stepsEl), imgs = $$('img', stage);
+  const show = (i, focus) => {
+    cur = (i + STEPS.length) % STEPS.length;
+    tabs.forEach((b, k) => { b.setAttribute('aria-selected', k === cur); b.tabIndex = k === cur ? 0 : -1; const bar = $('.bar', b); bar.classList.remove('run'); void bar.offsetWidth; if (k === cur && !paused && !reduced) bar.classList.add('run'); });
+    imgs.forEach((im, k) => im.classList.toggle('on', k === cur));
+    $('#stN').textContent = String(cur + 1).padStart(2, '0'); $('#stT').textContent = STEPS[cur].t;
+    if (focus) tabs[cur].focus();
+  };
+  const play = () => { clearInterval(timer); if (reduced || paused) return; timer = setInterval(() => show(cur + 1), 6000); };
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => { show(i); play(); });
+    b.addEventListener('keydown', e => { if (['ArrowDown', 'ArrowRight'].includes(e.key)) { e.preventDefault(); show(cur + 1, true); play(); } if (['ArrowUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); show(cur - 1, true); play(); } });
   });
-});
-</script>
+  const proc = $('.process');
+  proc.addEventListener('mouseenter', () => { paused = true; clearInterval(timer); show(cur); });
+  proc.addEventListener('mouseleave', () => { paused = false; show(cur); play(); });
+  new IntersectionObserver(([en]) => { if (en.isIntersecting) { show(cur); play(); } else clearInterval(timer); }).observe(proc);
 
-
-<script>
-(function(){
-    const steps = {
-      1:{img:'imagens/campolimpo1.jpg',title:'Entrega nas unidades autorizadas',desc:'O agricultor devolve as embalagens vazias nas centrais ou postos credenciados, cumprindo a legislação ambiental vigente.'},
-      2:{img:'imagens/campolimpo2.jpg',title:'Triagem e conferência',desc:'As embalagens são inspecionadas e separadas conforme tipo e estado de conservação.'},
-      3:{img:'imagens/campolimpo3.jpg',title:'Separação e preparação',desc:'Os materiais são organizados para garantir eficiência logística e segurança.'},
-      4:{img:'imagens/campolimpo4.jpg',title:'Armazenamento seguro',desc:'As embalagens ficam armazenadas de forma correta até a destinação final.'},
-      5:{img:'imagens/campolimpo5.jpg',title:'Destinação ambientalmente correta',desc:'As embalagens seguem para reciclagem ou incineração controlada, fechando o ciclo da logística reversa.'}
+  /* ---------- gráfico anual (SVG, sem bibliotecas) ---------- */
+  const YEARS = [24500, 254670, 295356, 359239, 358261, 377560, 493065, 713268, 666580, 664960, 703000, 774000, 860971, 982709, 957077, 818536, 893456, 825470, 1058990, 1014978, 938674, 941167, 1055537, 1118738];
+  const Y0 = 2002, total = YEARS.reduce((a, b) => a + b, 0);
+  $('#totalKg').firstChild.nodeValue = fmt(total);
+  (() => {
+    const el = $('#chart'), W = 720, H = 300, m = {t: 24, r: 16, b: 30, l: 52};
+    const iw = W - m.l - m.r, ih = H - m.t - m.b, yMax = 1250000;
+    const x = i => m.l + (i / (YEARS.length - 1)) * iw, y = v => m.t + ih - (v / yMax) * ih;
+    const short = v => v === 0 ? '0' : v >= 1e6 ? fmt(v / 1e6) + ' mi' : fmt(v / 1e3) + ' mil';
+    const ticks = [0, 250000, 500000, 750000, 1000000, 1250000];
+    const pts = YEARS.map((v, i) => [x(i), y(v)]);
+    const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+    const area = line + `L${x(YEARS.length - 1)} ${m.t + ih}L${m.l} ${m.t + ih}Z`;
+    const last = YEARS.length - 1;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+      <defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#009C90" stop-opacity=".22"/><stop offset="1" stop-color="#009C90" stop-opacity="0"/></linearGradient></defs>
+      <g class="grid">${ticks.map(t => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}"/>`).join('')}</g>
+      <g class="axis">${ticks.map(t => `<text x="${m.l - 10}" y="${y(t) + 4}" text-anchor="end">${short(t)}</text>`).join('')}
+      ${YEARS.map((v, i) => (i % 3 === 0 || i === last) && !(i === last - 2) ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${Y0 + i}</text>` : '').join('')}</g>
+      <path class="area" d="${area}"/><path class="line" d="${line}"/>
+      <circle cx="${pts[last][0]}" cy="${pts[last][1]}" r="4" fill="#009C90" stroke="#fff" stroke-width="2"/>
+      <text class="lab" x="${pts[last][0] - 8}" y="${pts[last][1] - 12}" text-anchor="end">${fmt(YEARS[last])} kg em ${Y0 + last}</text>
+      <line class="cross" y1="${m.t}" y2="${m.t + ih}"/>
+      <circle class="pt" r="5"/>
+      <rect class="hit" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}"/>
+    </svg><div class="tip"></div>`;
+    const svg = $('svg', el), cross = $('.cross', el), pt = $('.pt', el), tip = $('.tip', el);
+    let idx = last;
+    const place = i => {
+      idx = Math.max(0, Math.min(last, i));
+      const [px, py] = pts[idx];
+      cross.setAttribute('x1', px); cross.setAttribute('x2', px);
+      pt.setAttribute('cx', px); pt.setAttribute('cy', py);
+      const r = svg.getBoundingClientRect(), k = r.width / W;
+      tip.style.left = Math.max(70, Math.min(r.width - 70, px * k)) + 'px';
+      tip.style.top = py * k + 'px';
+      const diff = idx ? YEARS[idx] - YEARS[idx - 1] : null;
+      tip.innerHTML = `<b>${fmt(YEARS[idx])} kg</b>${Y0 + idx}${diff !== null ? ` · ${diff >= 0 ? '+' : '−'}${fmt(Math.abs(diff))} kg vs ${Y0 + idx - 1}` : ''}`;
+      el.classList.add('hover');
     };
+    const fromEvent = e => { const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) * (W / r.width); return Math.round(((px - m.l) / iw) * last); };
+    el.addEventListener('pointermove', e => place(fromEvent(e)));
+    el.addEventListener('pointerleave', () => el.classList.remove('hover'));
+    el.addEventListener('focus', () => place(idx));
+    el.addEventListener('blur', () => el.classList.remove('hover'));
+    el.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); place(idx + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); place(idx - 1); } });
+    // tabela acessível
+    const rows = YEARS.map((v, i) => `<tr><td>${Y0 + i}</td><td>${fmt(v)}</td></tr>`);
+    const third = Math.ceil(rows.length / 3);
+    $('#yearTable').innerHTML = `<div class="cols">${[0, 1, 2].map(c => `<table><thead><tr><th>Ano</th><th>kg</th></tr></thead><tbody>${rows.slice(c * third, (c + 1) * third).join('')}</tbody></table>`).join('')}</div>`;
+  })();
 
-    let current = 1;
-    let timer = null;
+  // materiais
+  const MATS = [['Baldes', 6860305], ['Galões', 3430152], ['Papelão', 2915630], ['Embalagens de litro', 2401107], ['Contaminadas', 1372061], ['Metal', 171508]];
+  const mMax = MATS[0][1];
+  $('#mats').innerHTML = MATS.map(([n, v]) => `<div class="mat"><div class="mat-top"><span>${n}</span><b>${fmt(v)}</b></div><div class="mat-track"><div class="mat-fill" data-w="${(v / mMax * 100).toFixed(1)}%" title="${n}: ${fmt(v)} kg (${(v / total * 100).toFixed(1).replace('.', ',')}% do total)"></div></div></div>`).join('');
+  io.observe($('#mats'));
 
-    function render(step){
-        const data = steps[step];
-        document.getElementById('cl-image').src = data.img;
-        document.getElementById('cl-title').innerText = data.title;
-        document.getElementById('cl-desc').innerText = data.desc;
+  /* ---------- calendário ---------- */
+  const CAL = JSON.parse($('#calData').textContent);
+  const small = new Set(['do', 'da', 'das', 'de', 'dos', 'e']);
+  const title = s => s.toLowerCase().replace(/(^|[\s\-/])([\p{L}])/gu, (m, a, b) => a + b.toUpperCase()).split(' ').map((w, i) => i && small.has(w.toLowerCase()) ? w.toLowerCase() : w).join(' ');
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const items = CAL.itens.map(it => ({...it, localFmt: title(it.local), key: norm(it.local + ' ' + it.unidade)}));
+  const byDate = items.reduce((acc, it) => ((acc[it.data] ||= []).push(it), acc), {});
+  const dates = Object.keys(byDate).sort();
+  const upcoming = dates.filter(d => d >= todayISO);
+  const nextDate = upcoming[0];
+  const dObj = iso => { const [y, mo, d] = iso.split('-').map(Number); return new Date(y, mo - 1, d); };
+  const longDate = iso => dObj(iso).toLocaleDateString('pt-BR', {weekday: 'long', day: 'numeric', month: 'long'});
+  const months = [...new Set(dates.map(d => d.slice(0, 7)))];
+  const monthName = ym => dObj(ym + '-01').toLocaleDateString('pt-BR', {month: 'long'});
+  const state = {q: '', month: 'all', past: !upcoming.length, limit: 12};
 
-        document.querySelectorAll('.cl-step-btn').forEach(b=>b.classList.remove('active'));
-        const btn = document.querySelector('.cl-step-btn[data-step="'+step+'"]');
-        if(btn) btn.classList.add('active');
-
-        current = step;
-    }
-
-    function start(){
-        timer = setInterval(()=>{
-            let next = current + 1;
-            if(next > 5) next = 1;
-            render(next);
-        },4000);
-    }
-
-    document.querySelectorAll('.cl-step-btn').forEach(btn=>{
-        btn.addEventListener('click',()=>{
-            clearInterval(timer);
-            render(parseInt(btn.dataset.step));
-            start();
-        });
-    });
-
-    render(1);
-    start();
-})();
-</script>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-const ctx = document.getElementById('impactChart');
-
-new Chart(ctx, {
-  type: 'line',
-  data: {
-    labels: [2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
-    datasets: [{
-      label: 'Kg enviados ao inpEV',
-      data: [24500, 254670, 295356, 359239, 358261, 377560, 493065, 713268, 666580, 664960, 703000, 774000, 860971, 982709, 957077, 818536, 893456, 825470, 1058990, 1014978, 938674, 941167, 1055537, 1118738],
-      borderColor: '#0288D1',
-      backgroundColor: 'rgba(2,136,209,0.15)',
-      borderWidth: 3,
-      pointRadius: 4,
-      pointHoverRadius: 7,
-      tension: 0.35,
-      fill: true
-    }]
-  },
-  options: {
-    responsive: true,
-    maintainAspectRatio: true,
-    aspectRatio: 2.5,
-    plugins: {
-      legend: { display: false },
-      title: {
-        display: true,
-        text: 'Volume de embalagens destinadas ao inpEV (em kg)',
-        font: { size: 16, weight: 'bold' }
-      },
-      tooltip: {
-        callbacks: {
-          label: function(context) {
-            return context.parsed.y.toLocaleString('pt-BR') + ' kg';
-          }
-        }
-      }
-    },
-    scales: {
-      x: {
-        ticks: {
-          maxRotation: 45,
-          minRotation: 0,
-          font: {
-            size: 11
-          }
-        }
-      },
-      y: {
-        ticks: {
-          font: {
-            size: 11
-          },
-          callback: value => value.toLocaleString('pt-BR')
-        }
-      }
-    }
+  $('#calSub').textContent = `${CAL.semestre} · ${items.length} atendimentos em ${new Set(items.map(i => i.local)).size} localidades. Encontre a data e o local mais perto de você.`;
+  const wa = 'https://api.whatsapp.com/send?phone=554436491417&text=' + encodeURIComponent('Olá! Gostaria de saber as próximas datas de recolhimento itinerante da ARDEFA.');
+  const banner = $('#calBanner');
+  if (nextDate) {
+    const n = byDate[nextDate];
+    banner.innerHTML = `${icon('i-truck')}<div><strong>Próximo recolhimento: ${longDate(nextDate)}</strong><p>${n.map(i => esc(i.localFmt) + ' (' + esc(i.unidade) + ')').join(' · ')}</p></div><a class="btn btn-primary btn-sm" href="#d-${nextDate}">Ver no calendário</a>`;
+    $('#nextBox').innerHTML = `${icon('i-truck')}<div><strong>Próximo posto itinerante</strong>${longDate(nextDate)} · ${esc(n[0].localFmt)}</div>`;
+  } else {
+    banner.innerHTML = `${icon('i-cal')}<div><strong>As datas do ${esc(CAL.semestre)} já foram concluídas.</strong><p>O próximo calendário será publicado aqui. Enquanto isso, a central em Palotina recebe normalmente de segunda a sexta.</p></div><a class="btn btn-primary btn-sm" href="${wa}" target="_blank" rel="noopener">${icon('i-chat')} Perguntar próximas datas</a>`;
   }
-});
-</script>
+  banner.hidden = false;
+  $('#calPast').checked = state.past;
 
+  const chips = $('#calMonths');
+  chips.innerHTML = [['all', 'Todos'], ...months.map(m => [m, monthName(m)])].map(([v, l]) => `<button class="chip" type="button" data-m="${v}" aria-pressed="${v === 'all'}">${l.charAt(0).toUpperCase() + l.slice(1)}</button>`).join('');
+  chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; state.month = b.dataset.m; state.limit = 12; $$('.chip', chips).forEach(c => c.setAttribute('aria-pressed', c === b)); renderCal(); });
+  let deb; $('#calSearch').addEventListener('input', e => { clearTimeout(deb); deb = setTimeout(() => { state.q = norm(e.target.value.trim()); state.limit = 12; renderCal(); }, 120); });
+  $('#calPast').addEventListener('change', e => { state.past = e.target.checked; state.limit = 12; renderCal(); });
+  $('#calMore button').addEventListener('click', () => { state.limit += 12; renderCal(); });
 
-
-
-<script>
-(function(){
-  const lightbox = document.getElementById('clLightbox');
-  const lightboxImg = document.getElementById('clLightboxImg');
-
-  // Abrir ao clicar na imagem atual do Campo Limpo
-  document.addEventListener('click', function(e){
-    const img = e.target.closest('.cl-image img');
-    if(img){
-      lightboxImg.src = img.src;
-      lightbox.classList.add('active');
+  function renderCal() {
+    let ds = dates.filter(d => (state.past || d >= todayISO) && (state.month === 'all' || d.startsWith(state.month)));
+    const rows = ds.map(d => [d, byDate[d].filter(it => !state.q || it.key.includes(state.q))]).filter(([, l]) => l.length);
+    const n = rows.reduce((a, [, l]) => a + l.length, 0);
+    $('#calCount').textContent = n ? `${n} atendimento${n > 1 ? 's' : ''}` : '';
+    const shown = state.q ? rows : rows.slice(0, state.limit);
+    $('#calMore').hidden = shown.length >= rows.length;
+    if (!rows.length) {
+      $('#calList').innerHTML = `<div class="empty">${!state.past && !upcoming.length ? 'Não há datas futuras publicadas no momento. Ative “Mostrar datas encerradas” para consultar o calendário do semestre.' : 'Nenhum atendimento encontrado para essa busca.'}</div>`;
+      return;
     }
-    if(e.target === lightbox){
-      lightbox.classList.remove('active');
-      lightboxImg.src = '';
-    }
+    $('#calList').innerHTML = shown.map(([d, list]) => {
+      const dt = dObj(d), past = d < todayISO, today = d === todayISO, next = d === nextDate && !today;
+      const tag = today ? '<span class="tag hoje">Hoje</span>' : next ? '<span class="tag prox">Próximo</span>' : past ? '<span class="tag done">Realizado</span>' : '';
+      return `<article class="day${past ? ' past' : ''}${today ? ' today' : ''}${next ? ' next' : ''}" id="d-${d}">
+        <div class="day-date"><span class="wd">${dt.toLocaleDateString('pt-BR', {weekday: 'short'}).replace('.', '')}</span><span class="dd">${String(dt.getDate()).padStart(2, '0')}</span><span class="mm">${dt.toLocaleDateString('pt-BR', {month: 'long'})}</span>${tag}</div>
+        <div class="day-items">${list.map(it => `<div class="slot"><span class="team${it.equipe === '2' ? ' t2' : ''}">Equipe ${esc(it.equipe)}</span><div><h4>${esc(it.localFmt)}</h4><div class="unit">${esc(it.unidade)}</div></div><div class="hrs">${icon('i-clock')}<span>${esc(it.inicio)} às ${esc(it.fim)} <small>· saída ${esc(it.saida)}</small></span></div></div>`).join('')}</div>
+      </article>`;
+    }).join('');
+  }
+  renderCal();
+
+  /* ---------- associados ---------- */
+  const LOGOS = [['cvale', 'C.Vale'], ['copacol', 'Copacol'], ['copagril', 'Copagril'], ['integrada', 'Integrada'], ['iriedi', 'I.Riedi'], ['souzacruz', 'Souza Cruz'], ['horizonte', 'Agrícola Horizonte'], ['andreis', 'Agrícola Andreis'], ['agrobickel', 'Agro Bickel'], ['agromr', 'Agro MR'], ['aduplan', 'Aduplan'], ['contiagro', 'Contiagro'], ['d3', 'D3'], ['fortuna', 'Fortuna'], ['siloti', 'Siloti'], ['tertulia', 'Tertúlia']];
+  $('#logos').innerHTML = LOGOS.map(([f, n], i) => `<div class="logo-card reveal${i % 4 ? ' d' + (i % 4) : ''}"><img src="assets/img/associados/${f}.png" alt="${n}" loading="lazy"></div>`).join('');
+
+  /* ---------- galeria + lightbox ---------- */
+  const PHOTOS = [['equipe.jpg', 'Equipe ARDEFA em ação'], ['ardefa1.jpg', 'Nossa frota'], ['ardefa3.jpg', 'Estrutura industrial'], ['ardefa5.jpg', 'Refeitório'], ['ardefa6.jpg', 'Escritório'], ['ardefa8.jpg', 'Equipe no prêmio ACIPA'], ['ardefa4.jpg', 'Nossa frota'], ['ardefa0.jpg', 'Escritório'], ['ardefa9.jpg', 'Dia de Campo C.Vale'], ['ardefa10.jpg', 'Dia de Campo C.Vale'], ['ardefa11.jpg', 'Dia de Campo C.Vale'], ['ardefa2.jpg', 'Estrutura industrial']];
+  $('#gallery').innerHTML = PHOTOS.map(([f, c], i) => `<button class="g-item reveal" type="button" data-i="${i}" aria-label="Ampliar foto: ${c}"><img src="assets/img/${f}" alt="${c}" loading="lazy"><span>${c}</span></button>`).join('');
+  const lb = $('#lightbox'); let li = 0;
+  const lbShow = i => { li = (i + PHOTOS.length) % PHOTOS.length; $('#lbImg').src = 'assets/img/' + PHOTOS[li][0]; $('#lbImg').alt = PHOTOS[li][1]; $('#lbCap').textContent = `${PHOTOS[li][1]} · ${li + 1}/${PHOTOS.length}`; };
+  $('#gallery').addEventListener('click', e => { const b = e.target.closest('.g-item'); if (!b) return; lbShow(+b.dataset.i); lb.showModal(); });
+  $$('.lb-btn', lb).forEach(b => b.addEventListener('click', () => lbShow(li + +b.dataset.dir)));
+  $('.lb-close', lb).addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') lbShow(li + 1); if (e.key === 'ArrowLeft') lbShow(li - 1); });
+
+  /* ---------- vídeos (carregam só ao clicar) ---------- */
+  $$('.yt').forEach(b => b.addEventListener('click', () => {
+    b.outerHTML = `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0" title="${esc(b.getAttribute('aria-label').replace('Reproduzir vídeo: ', ''))}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+  }));
+
+  /* ---------- mapa (carrega só ao clicar) ---------- */
+  $('#mapLoad').addEventListener('click', () => {
+    $('#map').innerHTML = '<iframe src="https://maps.google.com/maps?q=ARDEFA+Palotina+PR&z=13&output=embed" title="Localização da central ARDEFA em Palotina-PR" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
   });
 
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape'){
-      lightbox.classList.remove('active');
-      lightboxImg.src = '';
-    }
-  });
+  watch();
 })();
 </script>
-
-
-<script>
-// ===== MENU MOBILE HAMBÚRGUER - PRIORIDADE ALTA =====
-(function() {
-    const menuToggle = document.createElement('button');
-    menuToggle.className = 'menu-toggle';
-    menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
-    menuToggle.setAttribute('aria-label', 'Abrir menu');
-
-    const header = document.getElementById('header');
-    const nav = header.querySelector('nav');
-    const logo = header.querySelector('.logo');
-
-    // Insere botão após a logo
-    logo.after(menuToggle);
-
-    // Toggle do menu
-    menuToggle.addEventListener('click', function() {
-        nav.classList.toggle('active');
-        const icon = this.querySelector('i');
-
-        if (nav.classList.contains('active')) {
-            icon.className = 'fas fa-times';
-            this.setAttribute('aria-label', 'Fechar menu');
-    
+</body>
+</html>

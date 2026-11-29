@@ -13,9 +13,10 @@ Disallow: /temp/
 Disallow: /tmp/
 Disallow: *.php$
 Disallow: /cgi-bin/
+Disallow: /_site_antigo/
 
 # Permite acesso às imagens (importante para Google Images)
-Allow: /imagens/
+Allow: /assets/
 Allow: *.jpg
 Allow: *.jpeg
 Allow: *.png
@@ -37,7 +38,7 @@ User-agent: Googlebot
 Allow: /
 
 User-agent: Googlebot-Image
-Allow: /imagens/
+Allow: /assets/
 
 # Bing
 User-agent: Bingbot
