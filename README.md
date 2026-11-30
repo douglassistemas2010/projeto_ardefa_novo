@@ -32,7 +32,7 @@ Início (com status "aberto/fechado" da central) · Números · Acesso rápido �
 
 ## Tecnologia
 
-HTML, CSS e JavaScript puros, sem bibliotecas nem etapa de build. Fontes Inter e Sora (Google Fonts) e ícones SVG embutidos. Vídeos do YouTube e o Google Maps só carregam quando o visitante clica, o que deixa a página mais rápida. Inclui SEO (meta tags, Open Graph e dados estruturados), acessibilidade (navegação por teclado, contraste e respeito a "reduzir movimento") e versão de impressão do calendário.
+HTML, CSS e JavaScript puros, sem bibliotecas nem etapa de build. Fontes Inter e Sora (Google Fonts) e ícones SVG embutidos. Os vídeos abrem direto no YouTube (no celular, no aplicativo) e o mapa só carrega quando a pessoa chega perto dele; os botões de rota abrem o app de mapas. Inclui SEO (meta tags, Open Graph e dados estruturados), acessibilidade (navegação por teclado, contraste e respeito a "reduzir movimento") e versão de impressão do calendário.
 
 Para ver: abra o `index.html` no navegador.
 

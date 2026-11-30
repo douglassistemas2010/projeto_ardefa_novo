@@ -439,13 +439,13 @@ dialog.lightbox::backdrop{background:rgba(6,20,18,.9);backdrop-filter:blur(4px)}
 /* vídeos */
 .videos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .video{display:grid;gap:14px}
-.yt{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:0;padding:0;width:100%}
+.yt{display:block;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:0;padding:0;width:100%}
 .yt img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .3s,transform .6s var(--ease)}
 .yt:hover img{opacity:1;transform:scale(1.03)}
 .yt .play{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--forest);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s var(--ease)}
 .yt:hover .play{transform:scale(1.08)}
 .yt .play .ico{width:26px;height:26px;margin-left:3px}
-.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-badge{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(16,32,29,.78);color:#fff;font-size:.78rem;font-weight:600}
 .video h3{font-size:1.1rem}
 .video p{color:var(--muted);font-size:.93rem;margin-top:4px}
 
@@ -1017,9 +1017,9 @@ dialog.lightbox::backdrop{background:rgba(6,20,18,.9);backdrop-filter:blur(4px)}
       <p>Como a ARDEFA, junto com o inpEV, transforma o retorno das embalagens em compromisso com o futuro do Oeste do Paraná.</p>
     </div>
     <div class="videos">
-      <div class="video reveal"><button class="yt" type="button" data-id="Cu0HTn6XmNo" aria-label="Reproduzir vídeo: Conheça a ARDEFA"><img src="https://i.ytimg.com/vi/Cu0HTn6XmNo/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg class="ico fill"><use href="#i-play"/></svg></span></button><div><h3>Conheça a ARDEFA</h3><p>Nossa história e compromisso ambiental.</p></div></div>
-      <div class="video reveal d1"><button class="yt" type="button" data-id="4mQvZI3DNFk" aria-label="Reproduzir vídeo: inpEV e ARDEFA"><img src="https://i.ytimg.com/vi/4mQvZI3DNFk/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg class="ico fill"><use href="#i-play"/></svg></span></button><div><h3>inpEV e ARDEFA</h3><p>Parceria pela sustentabilidade e pela logística reversa.</p></div></div>
-      <div class="video reveal d2"><button class="yt" type="button" data-id="UEN26K_n_aI" aria-label="Reproduzir vídeo: Sistema Campo Limpo"><img src="https://i.ytimg.com/vi/UEN26K_n_aI/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg class="ico fill"><use href="#i-play"/></svg></span></button><div><h3>Sistema Campo Limpo</h3><p>Referência mundial em logística reversa.</p></div></div>
+      <div class="video reveal"><a class="yt" href="https://www.youtube.com/watch?v=Cu0HTn6XmNo" target="_blank" rel="noopener" aria-label="Assistir no YouTube: Conheça a ARDEFA"><img src="https://i.ytimg.com/vi/Cu0HTn6XmNo/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg class="ico fill"><use href="#i-play"/></svg></span><span class="yt-badge">Assistir no YouTube <svg class="ico"><use href="#i-ext"/></svg></span></a><div><h3>Conheça a ARDEFA</h3><p>Nossa história e compromisso ambiental.</p></div></div>
+      <div class="video reveal d1"><a class="yt" href="https://www.youtube.com/watch?v=4mQvZI3DNFk" target="_blank" rel="noopener" aria-label="Assistir no YouTube: inpEV e ARDEFA"><img src="https://i.ytimg.com/vi/4mQvZI3DNFk/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg class="ico fill"><use href="#i-play"/></svg></span><span class="yt-badge">Assistir no YouTube <svg class="ico"><use href="#i-ext"/></svg></span></a><div><h3>inpEV e ARDEFA</h3><p>Parceria pela sustentabilidade e pela logística reversa.</p></div></div>
+      <div class="video reveal d2"><a class="yt" href="https://www.youtube.com/watch?v=UEN26K_n_aI" target="_blank" rel="noopener" aria-label="Assistir no YouTube: Sistema Campo Limpo"><img src="https://i.ytimg.com/vi/UEN26K_n_aI/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg class="ico fill"><use href="#i-play"/></svg></span><span class="yt-badge">Assistir no YouTube <svg class="ico"><use href="#i-ext"/></svg></span></a><div><h3>Sistema Campo Limpo</h3><p>Referência mundial em logística reversa.</p></div></div>
     </div>
   </div>
 </section>
@@ -1502,11 +1502,6 @@ dialog.lightbox::backdrop{background:rgba(6,20,18,.9);backdrop-filter:blur(4px)}
   $('.lb-close', lb).addEventListener('click', () => lb.close());
   lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
   lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') lbShow(li + 1); if (e.key === 'ArrowLeft') lbShow(li - 1); });
-
-  /* ---------- vídeos (carregam só ao clicar) ---------- */
-  $$('.yt').forEach(b => b.addEventListener('click', () => {
-    b.outerHTML = `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0" title="${esc(b.getAttribute('aria-label').replace('Reproduzir vídeo: ', ''))}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
-  }));
 
   /* ---------- mapa + rota no app de mapas nativo ---------- */
   const GEO = '-24.2507266,-53.8703575';
