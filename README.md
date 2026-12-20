@@ -1,8 +1,8 @@
 # ARDEFA · nova versão do site (página única)
 
-Remodelagem completa do site institucional da **ARDEFA** (Associação Regional Oeste Paranaense de Distribuidores de Defensivos Agrícolas, Palotina-PR).
+Remodelagem do site institucional da **ARDEFA** (Associação Regional Oeste Paranaense de Distribuidores de Defensivos Agrícolas, Palotina-PR).
 
-> **Este repositório é uma cópia de trabalho privada, sem hospedagem.**
+> **Este repositório é a prévia.** Endereço: https://douglassistemas2010.github.io/projeto_ardefa_novo/ (com `noindex`, para não aparecer no Google).
 > O site no ar (ardefa.com.br) continua sendo publicado pelo repositório `Ardefa`, que não é alterado por aqui.
 > O arquivo `CNAME` foi renomeado para `CNAME.original` de propósito, para nunca apontar o domínio para esta cópia.
 
@@ -11,29 +11,31 @@ Remodelagem completa do site institucional da **ARDEFA** (Associação Regional 
 ```
 /
 ├── index.html            # o site inteiro (HTML + CSS + JS em um único arquivo)
-├── assets/img/           # imagens otimizadas (≈6 MB, antes ≈58 MB)
-│   └── associados/       # logos das 16 empresas associadas
+├── assets/site/          # o que a página usa: fontes, fotos e logos já leves
+├── assets/img/           # imagens de origem (a página só usa fundosite.jpg, na prévia de link)
 ├── favicon*, apple-touch-icon.png
 ├── robots.txt, sitemap.xml
 ├── googlef54cb41774c6646a.html   # verificação do Google Search Console
 ├── CNAME.original        # domínio do site oficial (desativado nesta cópia)
-└── _site_antigo/         # versão anterior (index, história, calendário e imagens originais)
+└── _site_antigo/         # site original
 ```
+
+A versão anterior desta prévia está na etiqueta `v1-previa` do Git.
 
 ## Seções da página
 
-Início (com status "aberto/fechado" da central) · Números · Acesso rápido · Nossa história e presidentes · Como funciona (5 etapas) e tríplice lavagem · Impacto (gráfico anual 2002–2025 e por material) · Calendário itinerante (busca, filtro por mês, próximo atendimento) · Associados · Parceria inpEV / Campo Limpo · Galeria · Vídeos · Dúvidas frequentes · Equipe e contato.
+Início (com a central aberta ou fechada na hora) · Por onde começar · O caminho da embalagem (5 etapas que acompanham a rolagem) · Tríplice lavagem · Impacto (gráfico de 2002 a 2025 e por material) · Calendário itinerante (busca, mês, próximo atendimento, impressão) · Quem somos, marcos e presidentes · Associados e parceria · Fotos e vídeos · Dúvidas · Contato, mapa e equipe.
 
 ## Como atualizar
 
 - **Calendário:** no fim do `index.html`, edite o bloco `<script type="application/json" id="calData">`. Cada linha é um atendimento: `data` (AAAA-MM-DD), `equipe`, `saida`, `inicio`, `local`, `unidade` e `fim`. Atualize também o campo `semestre`. O site calcula sozinho o próximo atendimento e marca as datas já realizadas.
-- **Gráfico de impacto:** lista `YEARS` (kg por ano, a partir de 2002) e `MATS` (kg por material) no script.
-- **Associados, galeria e etapas:** listas `LOGOS`, `PHOTOS` e `STEPS` no script.
+- **Gráfico de impacto:** listas `ANOS` (quilos por ano, a partir de 2002) e `MATERIAIS` (quilos por material) no script.
+- **Associados, fotos, vídeos e textos:** direto no HTML da seção. Imagem nova entra em `assets/site/` em WebP, já no tamanho de uso.
 
 ## Tecnologia
 
-HTML, CSS e JavaScript puros, sem bibliotecas nem etapa de build. Fontes Inter e Sora (Google Fonts) e ícones SVG embutidos. Os vídeos abrem direto no YouTube (no celular, no aplicativo) e o mapa só carrega quando a pessoa chega perto dele; os botões de rota abrem o app de mapas. Inclui SEO (meta tags, Open Graph e dados estruturados), acessibilidade (navegação por teclado, contraste e respeito a "reduzir movimento") e versão de impressão do calendário.
+HTML, CSS e JavaScript puros, sem bibliotecas nem etapa de build. Fonte Archivo hospedada junto do site. Os efeitos de rolagem são em CSS e não atrapalham navegador antigo nem quem usa "reduzir movimento". Para abrir rápido, o script só trabalha depois que a página aparece, e as seções distantes e o mapa só são montados quando a pessoa chega perto.
 
-Para ver: abra o `index.html` no navegador.
+Ao publicar no domínio oficial: tirar a linha `noindex` do `index.html`.
 
-© ARDEFA · Desenvolvido por Douglas
+© ARDEFA · Desenvolvido por Douglas.dev
