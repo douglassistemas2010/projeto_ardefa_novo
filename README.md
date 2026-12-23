@@ -6,6 +6,16 @@ Remodelagem do site institucional da **ARDEFA** (Associação Regional Oeste Par
 > O site no ar (ardefa.com.br) continua sendo publicado pelo repositório `Ardefa`, que não é alterado por aqui.
 > O arquivo `CNAME` foi renomeado para `CNAME.original` de propósito, para nunca apontar o domínio para esta cópia.
 
+## Versões guardadas
+
+| Versão | Onde fica | O que é |
+|---|---|---|
+| V2 | `index.html` (raiz) | Repaginada de 19/12/2026 |
+| V3 | `v3/` | Nova roupagem de 23/12/2026: vidro, cores do dia no campo, painel de impacto com gráficos animados |
+| V4 | `v4/` | A versão anterior à V2 (29/11/2026), recuperada da etiqueta `v1-previa` |
+
+V3 e V4 usam as imagens de `assets/`: não apagar nem renomear essa pasta. Cada versão tem o próprio calendário e os próprios números; ao atualizar um dado, atualizar na versão escolhida.
+
 ## Estrutura
 
 ```

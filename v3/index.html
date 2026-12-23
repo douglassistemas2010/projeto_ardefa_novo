@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARDEFA · Logística reversa de embalagens vazias de defensivos agrícolas · Palotina-PR</title>
+<meta name="description" content="Desde 2001, a ARDEFA recebe e destina corretamente as embalagens vazias de defensivos agrícolas no Oeste do Paraná. Central em Palotina-PR, postos itinerantes em 27 municípios e parceria com o inpEV no Sistema Campo Limpo.">
+<meta name="theme-color" content="#07363C">
+<!-- PRÉVIA: impede o Google de indexar a cópia. REMOVER esta linha ao publicar no ardefa.com.br -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://ardefa.com.br/">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="fontes/sora.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* =========================================================
+   ARDEFA · V3 · "um dia no campo"
+   As cores acompanham o dia: amanhecer, manhã, fim de tarde e noite.
+   Vidro com desfoque real só onde há foto atrás; nos outros cartões
+   o fundo já é liso, então a transparência basta e a rolagem fica leve.
+   ========================================================= */
+@font-face{font-family:Sora;src:url(fontes/sora.woff2) format("woff2");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fontes/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --tinta:#06262B;--tinta-2:#34555A;--linha:rgba(6,38,43,.13);
+  --agua:#00A99D;--agua-f:#00736B;--agua-c:#5FE3D6;
+  --sol:#FFB02E;--coral:#FF6A4D;--ceu:#1F6FD0;--folha:#2F7D3B;
+  --noite:#07222A;
+  --tit:Sora,system-ui,sans-serif;--txt:"Instrument Sans",system-ui,sans-serif;
+  --calha:clamp(18px,4.4vw,68px);--raio:28px;
+  --sai:cubic-bezier(.16,.84,.28,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:104px;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.0625rem/1.6 var(--txt);color:var(--tinta);background:#EEF8F6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block;max-width:100%}img{height:auto}
+a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2{font-family:var(--tit);font-weight:500;letter-spacing:-.045em;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(2rem,4.6vw,4.1rem)}
+h3{font:600 1.25rem/1.25 var(--tit);letter-spacing:-.025em}
+p{text-wrap:pretty}
+.miolo{width:min(1320px,100% - 2*var(--calha));margin-inline:auto}
+.secao{position:relative;padding-block:clamp(84px,10vw,156px)}
+.cab{display:grid;gap:18px;max-width:820px;margin-bottom:clamp(34px,4.6vw,64px)}
+.cab p{max-width:58ch;color:var(--tinta-2);font-size:clamp(1.0625rem,1.3vw,1.1875rem)}
+.so-leitor{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pular{position:fixed;left:16px;top:-80px;z-index:90;background:var(--tinta);color:#fff;padding:12px 18px;border-radius:12px}.pular:focus{top:12px}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px;border-radius:8px}
+.ico{width:1.25em;height:1.25em;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* vidro */
+.vidro{border:1px solid rgba(255,255,255,.85);background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.46));box-shadow:inset 0 1px 0 #fff,0 26px 60px -34px rgba(6,58,64,.5);border-radius:var(--raio)}
+.vidro-foto{border:1px solid rgba(255,255,255,.34);background:linear-gradient(145deg,rgba(9,52,58,.62),rgba(9,52,58,.42));-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 24px 50px -28px rgba(0,0,0,.6);border-radius:var(--raio);color:#fff}
+
+.bt{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border:1px solid transparent;border-radius:99px;font-weight:600;line-height:1.1;text-decoration:none;white-space:nowrap;background:none;transition:background-color .25s,color .25s,transform .35s var(--sai)}
+.bt:active{transform:scale(.97)}
+.bt .vai{transition:transform .35s var(--sai)}.bt:hover .vai{transform:translateX(4px)}
+.bt-sol{background:var(--sol);color:#2A1A00}.bt-sol:hover{background:#FFC25C}
+.bt-claro{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff}.bt-claro:hover{background:#fff;color:var(--tinta)}
+.bt-tinta{background:var(--tinta);color:#fff}.bt-tinta:hover{background:var(--agua-f)}
+.bt-linha{border-color:rgba(6,38,43,.3)}.bt-linha:hover{background:var(--tinta);color:#fff}
+.bt-p{min-height:46px;padding:0 20px;font-size:.9688rem}
+
+/* entrada dos blocos: só opacidade e posição, uma vez */
+.js .r{opacity:0;transform:translateY(38px) scale(.985);transition:opacity .8s var(--sai),transform 1s var(--sai);transition-delay:calc(var(--d,0)*80ms)}
+.js .r.v{opacity:1;transform:none}
+
+/* ---------- barra ---------- */
+.barra{position:fixed;z-index:60;top:14px;left:0;right:0;width:min(1120px,100% - 28px);margin-inline:auto;height:62px;padding:0 8px 0 24px;display:flex;align-items:center;gap:22px;border-radius:99px;border:1px solid rgba(255,255,255,.75);background:rgba(246,253,252,.8);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);box-shadow:inset 0 1px 0 #fff,0 14px 40px -18px rgba(4,40,45,.45)}
+.barra .marca img{width:128px}
+.menu{display:flex;margin-left:auto}
+.menu a{padding:11px 14px;border-radius:99px;font-size:.9688rem;font-weight:500;text-decoration:none;color:#21464B;transition:background-color .25s,color .25s}
+.menu a:hover{background:rgba(6,38,43,.07)}
+.menu a.aqui{background:var(--tinta);color:#fff}
+.abre-menu{display:none;margin-left:auto;width:46px;height:46px;border:0;border-radius:50%;background:var(--tinta);color:#fff;place-items:center}
+.barra .fio{position:absolute;left:30px;right:30px;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--agua),var(--sol),var(--coral));transform:scaleX(0);transform-origin:0 50%}
+@supports (animation-timeline:scroll()){.barra .fio{animation:fio linear both;animation-timeline:scroll(root)}@keyframes fio{to{transform:none}}}
+.gaveta{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:20px 24px 110px;color:#fff;overflow:auto;background:linear-gradient(165deg,#07363C,#0B6A68 58%,#C8683A);opacity:0;transition:opacity .3s,display .3s allow-discrete,overlay .3s allow-discrete}
+.gaveta:popover-open{opacity:1}
+@starting-style{.gaveta:popover-open{opacity:0}}
+.gaveta-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.gaveta-topo button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);display:grid;place-items:center}
+.gaveta li a{display:block;padding:12px 0;font:400 1.7rem/1.2 var(--tit);letter-spacing:-.04em;text-decoration:none}
+
+/* ---------- abertura ---------- */
+.abre{position:relative;isolation:isolate;overflow:hidden;min-height:max(100svh,760px);display:flex;flex-direction:column;color:#fff;background:linear-gradient(180deg,#052C33 0,#07494E 24%,#0F6A69 41%,#D98A50 54%,#F6B96C 62%)}
+.abre-foto{position:absolute;z-index:-1;left:0;right:0;bottom:0;height:54%;-webkit-mask-image:linear-gradient(transparent,#000 26%);mask-image:linear-gradient(transparent,#000 26%)}
+.abre-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.abre-foto::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(4,34,38,.75))}
+.abre-txt{padding-top:clamp(108px,13.5svh,170px);text-align:center;display:grid;justify-items:center;gap:22px}
+.abre h1{font-size:clamp(2.55rem,7.1vw,6.7rem);font-weight:400;line-height:1;letter-spacing:-.06em}
+.abre h1 b{display:block;font-weight:600}
+.abre-txt p{max-width:56ch;font-size:clamp(1.0625rem,1.35vw,1.2rem);color:#E4F5F3}
+.abre-bts .bt-claro{background:rgba(5,44,51,.58)}.abre-bts .bt-claro:hover{background:#fff}
+.abre-bts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:6px}
+.paineis{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:16px;margin-top:auto;padding-block:clamp(60px,9svh,120px) clamp(24px,4svh,44px)}
+.painel{padding:20px 22px;text-decoration:none;display:flex;flex-direction:column;gap:4px;min-height:148px;transition:transform .5s var(--sai)}
+a.painel:hover{transform:translateY(-6px)}
+.painel small{display:flex;align-items:center;gap:9px;font-size:.9375rem;color:#D8EFEC}
+.painel b{font:500 1.5rem/1.2 var(--tit);letter-spacing:-.035em;margin-top:auto}
+.painel span{color:#E1F3F1;font-size:.9688rem;line-height:1.4}
+.luz{width:10px;height:10px;border-radius:50%;background:#B9C9C9}.luz.on{background:#7CF0A2;box-shadow:0 0 0 5px rgba(124,240,162,.25)}
+.dia-barra{height:6px;border-radius:6px;background:rgba(255,255,255,.24);margin-top:10px;overflow:hidden}.dia-barra i{display:block;height:100%;width:0;border-radius:6px;background:var(--sol)}
+.painel svg.mini{width:100%;height:46px;overflow:visible;margin-top:auto}
+.painel .junto{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:4px}
+.painel .junto b{margin:0}
+@supports (animation-timeline:scroll()){
+  .abre-foto img{animation:zoom linear both;animation-timeline:scroll(root);animation-range:0 100svh}
+  .abre-txt{animation:some linear both;animation-timeline:scroll(root);animation-range:20svh 75svh}
+  @keyframes zoom{to{transform:scale(1.16)}}
+  @keyframes some{to{opacity:0;transform:translateY(70px)}}
+}
+
+/* ---------- atalhos principais ---------- */
+.amanhecer{background:radial-gradient(60% 50% at 100% 0,#FFD9A6 0,transparent 70%),radial-gradient(55% 55% at 0 35%,#A5EBE2 0,transparent 72%),linear-gradient(#FFF3E3,#EAF8F6)}
+.bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:290px 290px;gap:18px}
+.peca{position:relative;isolation:isolate;overflow:hidden;border-radius:32px;padding:28px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#fff;background:var(--c)}
+.peca::before{content:"";position:absolute;z-index:-1;left:0;top:0;width:520px;height:520px;margin:-260px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.42),transparent 65%);opacity:0;transform:translate(var(--mx,0),var(--my,0));transition:opacity .4s}
+.peca:hover::before{opacity:1}
+.peca h3{font-size:clamp(1.45rem,2vw,1.9rem);font-weight:500;letter-spacing:-.04em}
+.peca p{max-width:32ch;line-height:1.45}
+.peca .bola{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin-bottom:auto;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.peca .bola .ico{width:25px;height:25px}
+.peca .seta{position:absolute;right:24px;top:24px;width:54px;height:54px;padding:14px;transition:transform .45s var(--sai)}
+.peca:hover .seta{transform:translate(5px,-5px)}
+.p-foto{grid-row:1/3;padding:14px;justify-content:flex-end}
+.p-foto > img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:62% 50%;transition:transform 1.1s var(--sai)}
+.p-foto:hover > img{transform:scale(1.06)}
+.p-foto .vidro-foto{padding:22px 24px;border-radius:22px;display:grid;gap:6px}
+.p-largo{grid-column:2/4}
+.p-sol{color:#2A1A00}.p-sol .bola{border-color:rgba(42,26,0,.25);background:rgba(255,255,255,.35)}
+
+/* ---------- painel de impacto ---------- */
+.entardecer{color:#fff;background:radial-gradient(60% 42% at 88% 4%,#E8703F 0,transparent 70%),radial-gradient(60% 50% at 0 30%,#0B7F7B 0,transparent 72%),radial-gradient(60% 45% at 75% 100%,#234C9E 0,transparent 72%),#082A33;border-radius:44px;margin-inline:min(14px,1vw)}
+.entardecer .cab p{color:#D9ECEB}
+.janela{border:1px solid rgba(255,255,255,.22);border-radius:34px;background:rgba(5,27,34,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 50px 90px -50px #000;padding:clamp(14px,1.8vw,24px)}
+.janela-topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:6px 8px 20px}
+.janela-topo h3{font-weight:500}
+.troca{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.troca::before{content:"";position:absolute;inset:4px 50% 4px 4px;border-radius:99px;background:#fff;transition:transform .45s var(--sai)}
+.troca.dois::before{transform:translateX(100%)}
+.troca button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;color:#E4F2F1;font-weight:600;transition:color .3s}
+.troca button[aria-pressed=true]{color:var(--tinta)}
+.grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.q{border-radius:24px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.035));padding:clamp(18px,1.8vw,26px)}
+.q-linha{grid-column:span 8}.q-rosca{grid-column:span 4;display:flex;flex-direction:column}
+.q-num{grid-column:span 3;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.q-per{grid-column:span 12}
+.q h4{margin:0;font:500 1rem/1.4 var(--txt);color:#D5E9E8}
+.num{font:500 clamp(2.1rem,4.2vw,3.7rem)/1.05 var(--tit);letter-spacing:-.055em;margin-top:4px}
+.num small{font-size:.5em;letter-spacing:-.02em;font-weight:400}
+.q-num .num{font-size:clamp(1.9rem,3vw,2.8rem)}
+.graf{position:relative;margin-top:14px;touch-action:pan-y;cursor:crosshair;border-radius:12px}
+.graf svg{width:100%;height:clamp(270px,30vw,390px);overflow:visible}
+.graf text{font:500 13px var(--txt);fill:#BFD8D8;font-variant-numeric:tabular-nums}
+.graf .grid{stroke:rgba(255,255,255,.12)}
+.graf .cursor{stroke:rgba(255,255,255,.5)}
+.dica{position:absolute;left:0;top:0;pointer-events:none;padding:11px 15px;border-radius:16px;background:#fff;color:var(--tinta);line-height:1.35;white-space:nowrap;opacity:0;transition:opacity .2s;font-size:.9375rem;box-shadow:0 14px 34px -10px rgba(0,0,0,.6)}
+.dica b{display:block;font:600 1.2rem/1.2 var(--tit);letter-spacing:-.03em}
+.rosca{position:relative;width:min(100%,250px);margin:18px auto 20px}
+.rosca svg{transform:rotate(-90deg)}
+.rosca circle{fill:none;stroke-width:15;transition:stroke-dashoffset 1.3s var(--sai),opacity .3s,stroke-width .3s}
+.rosca.foco circle{opacity:.25}.rosca.foco circle.on{opacity:1;stroke-width:18}
+.rosca div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.25;color:#D5E9E8;font-size:.9375rem}
+.rosca div b{font:500 2.1rem/1.1 var(--tit);letter-spacing:-.05em;color:#fff}
+.leg{margin-top:auto}
+.leg li{display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:11px;padding:5px 8px;border-radius:10px;transition:background-color .2s}
+.leg li:hover,.leg li:focus-visible{background:rgba(255,255,255,.1)}
+.leg i{width:12px;height:12px;border-radius:4px;background:var(--c)}
+.leg b{font-variant-numeric:tabular-nums;font-weight:600}
+.pers{display:grid;gap:14px;margin-top:16px}
+.pers li{display:grid;grid-template-columns:118px 1fr 92px;align-items:center;gap:16px}
+.pers span{color:#D5E9E8}
+.pers div{height:20px;border-radius:6px;background:rgba(255,255,255,.07)}
+.pers i{display:block;height:100%;width:var(--w);border-radius:3px 6px 6px 3px;background:linear-gradient(90deg,#0A8D83,#2AD0C1);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.4s var(--sai);transition-delay:calc(var(--n)*140ms)}
+.v .pers i{transform:none}
+.pers b{text-align:right;font-variant-numeric:tabular-nums}
+.tabela{margin:18px 8px 4px}
+.tabela summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.tabela-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+.tabela table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tabela th,.tabela td{text-align:left;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.16)}.tabela :is(th,td):last-child{text-align:right}
+
+/* ---------- caminho: cartões que se empilham ---------- */
+.manha{background:radial-gradient(50% 30% at 0 8%,#BFE3FF 0,transparent 72%),radial-gradient(50% 30% at 100% 60%,#C9F1DC 0,transparent 72%),linear-gradient(#EAF8F6,#F2F8FF)}
+.pilha{display:grid;gap:26px}
+.pilha li{position:sticky;top:calc(94px + var(--i)*12px)}
+.cartao{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1.12fr;min-height:min(68svh,560px);border-radius:36px;color:#fff;background:var(--c);transform-origin:50% 0;box-shadow:0 -18px 40px -26px rgba(6,38,43,.55)}
+.cartao-tx{display:flex;flex-direction:column;gap:14px;padding:clamp(26px,3.6vw,54px)}
+.cartao-tx > b{font:300 clamp(4rem,9vw,8.4rem)/.9 var(--tit);letter-spacing:-.07em;margin-bottom:auto}
+.cartao-tx h3{font-size:clamp(1.6rem,2.8vw,2.5rem);font-weight:500;letter-spacing:-.045em;line-height:1.1}
+.cartao-tx p{max-width:44ch;font-size:1.125rem}
+.cartao-im{position:relative;overflow:hidden;margin:14px;border-radius:26px}
+.cartao-im img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover}
+.trilha{position:absolute;left:16px;right:16px;bottom:16px;padding:15px 18px;border-radius:18px;display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.trilha i{height:6px;border-radius:6px;background:rgba(255,255,255,.28)}.trilha i.f{background:#fff}
+
+/* ---------- tríplice lavagem ---------- */
+.agua{background:radial-gradient(55% 60% at 80% 50%,#8FD3FF 0,transparent 72%),radial-gradient(45% 55% at 10% 90%,#9BF0E1 0,transparent 72%),#F2F8FF}
+.lava{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,5vw,80px);align-items:center}
+.passos{display:grid;gap:10px}
+.passos button{display:grid;grid-template-columns:46px 1fr;gap:16px;align-items:center;width:100%;padding:15px 20px 15px 15px;text-align:left;border:1px solid transparent;border-radius:24px;background:none;line-height:1.45;transition:background-color .4s,border-color .4s,box-shadow .4s}
+.passos button i{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;font:500 1.1rem var(--tit);border:1px solid rgba(6,38,43,.28);transition:background-color .4s,color .4s,border-color .4s}
+.passos button[aria-pressed=true]{background:rgba(255,255,255,.85);border-color:#fff;box-shadow:0 22px 44px -28px rgba(6,58,64,.6)}
+.passos button[aria-pressed=true] i{background:var(--ceu);border-color:var(--ceu);color:#fff}
+.tanque{position:relative;display:grid;place-items:center;min-height:clamp(360px,42vw,560px);padding:24px;overflow:hidden}
+.tanque svg{width:min(100%,430px);overflow:visible}
+.gal{transform-origin:100px 128px;transition:transform .9s var(--sai)}
+.gal-corpo{fill:url(#gv);stroke:#0C4A78;stroke-width:3.5;stroke-linejoin:round}
+.nivel{transform:translateY(80px);transition:transform 1s var(--sai);fill:url(#ga)}
+.tampa{fill:#E2412F;stroke:#8C1F14;stroke-width:3;transition:opacity .3s,transform .5s var(--sai);transform:translateY(-22px);opacity:0}
+.gota{fill:#1F8FE0;opacity:0}
+.furo{fill:#06262B;transform:scale(0);transform-box:fill-box;transform-origin:50% 50%;transition:transform .5s var(--sai);transition-delay:calc(var(--g)*150ms)}
+.tq{fill:none;stroke:#0C4A78;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;transition:opacity .4s}.tq-a{fill:url(#ga);transition:opacity .4s}
+[data-p="1"] .gal,[data-p="3"] .gal{transform:translate(-14px,-22px) rotate(112deg)}
+[data-p="2"] .nivel{transform:none}
+:is([data-p="2"],[data-p="4"]) .tampa{opacity:1;transform:none}
+:is([data-p="2"],[data-p="4"]) :is(.tq,.tq-a){opacity:0}
+[data-p="4"] .furo{transform:none}
+.ve[data-p="2"] .treme{animation:treme 1.9s ease-in-out .7s 2;transform-origin:100px 190px}
+:is(.ve[data-p="1"],.ve[data-p="3"]) .gota{animation:pinga 1s calc(.5s + var(--g)*.2s) cubic-bezier(.5,0,.9,.6) infinite}
+@keyframes pinga{0%{opacity:0;transform:translateY(-6px)}20%,75%{opacity:1}100%{opacity:0;transform:translateY(46px)}}
+@keyframes treme{0%,60%,100%{transform:none}8%,28%,48%{transform:rotate(-8deg)}18%,38%{transform:rotate(8deg)}}
+.selo{position:absolute;right:24px;top:24px;padding:12px 20px;border-radius:99px;font:500 1.15rem/1.2 var(--tit);letter-spacing:-.03em;background:var(--ceu);color:#fff}
+.nota{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:34px;padding:20px 24px}.nota p{flex:1 1 340px;max-width:66ch}
+
+/* ---------- calendário ---------- */
+.claro{background:radial-gradient(45% 34% at 100% 12%,#FFE0A8 0,transparent 72%),radial-gradient(45% 40% at 0 70%,#B5EFE4 0,transparent 72%),#F2FAF8}
+.aviso{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:20px 24px;border-radius:26px;background:var(--sol);color:#2A1A00}
+.aviso .ico{width:30px;height:30px}.aviso b{font-family:var(--tit);font-weight:600;letter-spacing:-.02em}
+.cal-duo{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:18px}
+.cal-duo > div{padding:clamp(20px,2.2vw,32px)}
+.cal-duo h3{font-weight:500}
+.cal-duo .ex{color:var(--tinta-2);font-size:.9688rem;margin-top:4px}
+.calor{display:grid;grid-template-columns:34px repeat(var(--s),minmax(0,1fr));grid-template-rows:22px repeat(5,minmax(0,1fr));gap:5px;margin-top:20px;font-size:.8438rem;color:var(--tinta-2)}
+.calor span{align-self:center;white-space:nowrap}
+.calor button{aspect-ratio:1;min-width:0;padding:0;border:0;border-radius:28%;background:#D5E6E4;transition:transform .3s var(--sai)}
+.calor button[data-n="1"]{background:#63BFB6}.calor button[data-n="2"]{background:#00786F}
+.calor button:not(:disabled):hover{transform:scale(1.28)}
+.calor button:disabled{cursor:default}
+.calor button[aria-pressed=true]{outline:3px solid var(--coral);outline-offset:2px}
+.escala{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:.9375rem;color:var(--tinta-2)}
+.escala span{display:flex;align-items:center;gap:8px}.escala i{width:14px;height:14px;border-radius:4px}
+.cal-duo > div{display:flex;flex-direction:column}
+.resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:auto;padding-top:26px}
+.resumo b{display:block;font:500 clamp(1.7rem,2.6vw,2.4rem)/1.1 var(--tit);letter-spacing:-.05em}.resumo span{color:var(--tinta-2);font-size:.9688rem}
+.tops{display:grid;gap:13px;margin-top:20px}
+.tops button{display:grid;grid-template-columns:1fr auto;gap:5px 12px;width:100%;padding:0;border:0;background:none;text-align:left}
+.tops button:hover span{text-decoration:underline;text-underline-offset:4px}
+.tops b{font-variant-numeric:tabular-nums}
+.tops div{grid-column:1/3;height:12px;border-radius:5px;background:rgba(6,38,43,.08)}
+.tops i{display:block;height:100%;width:var(--w);border-radius:3px 5px 5px 3px;background:var(--agua);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s var(--sai);transition-delay:calc(var(--n)*90ms)}
+.v .tops i,.tops.v i{transform:none}
+.busca{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:18px;padding:8px;border-radius:99px}
+.busca label{display:flex;align-items:center;gap:12px;padding-left:18px}
+.busca input{flex:1;min-width:0;height:52px;border:0;background:none;outline:0;font-size:1.125rem;-webkit-appearance:none;appearance:none}
+.busca:focus-within{box-shadow:0 0 0 3px var(--agua)}
+.busca input::placeholder{color:#4A696D}
+.meses{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.meses button{min-height:48px;padding:0 17px;border:0;border-radius:99px;background:none;white-space:nowrap;font-weight:500;transition:background-color .2s}
+.meses button:hover{background:rgba(6,38,43,.07)}.meses button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.cal-conta{margin:18px 6px 4px;color:var(--tinta-2);min-height:1.6em}
+.dia{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--linha);padding:18px 6px}
+.dia-data{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;align-content:flex-start}
+.dia-data b{font:500 2.1rem/1 var(--tit);letter-spacing:-.05em}
+.dia-data em{flex-basis:100%;font-style:normal;font-size:.9063rem;color:var(--tinta-2)}
+.dia.prox .dia-data b{color:var(--agua-f)}
+.posto{display:grid;grid-template-columns:1.1fr 1fr auto;gap:2px 26px;align-items:baseline;padding-block:5px}
+.posto b{font-size:1.125rem;font-weight:600}.posto span{color:var(--tinta-2)}
+.cal-mais{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.cal-vazio{padding:30px 6px;color:var(--tinta-2)}
+
+/* ---------- quem somos ---------- */
+.verde{background:linear-gradient(#F2FAF8,#DDF3E6)}
+.cena{position:relative;border-radius:40px;overflow:hidden;min-height:min(86svh,780px);display:flex;align-items:flex-end;justify-content:flex-end;padding:clamp(12px,2vw,28px)}
+.cena > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cena .vidro-foto{position:relative;max-width:540px;padding:clamp(22px,2.6vw,38px);display:grid;gap:14px}
+.cena .vidro-foto p{color:#EAF6F5}
+@supports (animation-timeline:view()){
+  .cena{animation:abrecena linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+  @keyframes abrecena{from{clip-path:inset(12% 9% 12% 9% round 60px)}to{clip-path:inset(0 0 0 0 round 40px)}}
+  .cena > img,.fita .qd img{animation:respira linear both;animation-timeline:view()}
+  @keyframes respira{from{transform:scale(1.16)}to{transform:none}}
+}
+.historia{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.historia > div{padding:clamp(22px,2.6vw,38px);display:grid;gap:14px;align-content:start}
+.historia p{color:var(--tinta-2)}.historia h3{font-size:1.5rem;font-weight:500}
+.linha{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:clamp(60px,7vw,100px);padding-top:38px}
+.linha::before,.linha::after{content:"";position:absolute;left:0;right:0;top:7px;height:4px;border-radius:4px;background:rgba(6,38,43,.13)}
+.linha::after{background:linear-gradient(90deg,var(--agua),#3B9A48 45%,var(--sol) 75%,var(--coral));transform-origin:0 50%}
+@supports (animation-timeline:view()){.linha::after{animation:cresce linear both;animation-timeline:view();animation-range:entry 70% cover 55%}@keyframes cresce{from{transform:scaleX(0)}}}
+.linha b{display:block;font:400 clamp(1.9rem,3.2vw,3rem)/1 var(--tit);letter-spacing:-.06em}
+.linha span{display:block;margin-top:10px;color:var(--tinta-2);line-height:1.45}
+.pres{margin-top:clamp(56px,6vw,88px)}
+.pres ol{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.pres li{padding:18px 20px;border-radius:22px;display:grid;gap:3px;align-content:start}
+.pres li span{font-size:.9375rem;color:var(--tinta-2)}.pres li b{font-weight:600;line-height:1.3}
+.pres li.atual{background:var(--agua-f);border-color:transparent;color:#fff;box-shadow:none}.pres li.atual span{color:#E2F7F4}
+
+/* ---------- associados ---------- */
+.logos{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+.logos li{display:grid;place-items:center;aspect-ratio:1.35;padding:10px;border-radius:22px;background:#fff;box-shadow:0 16px 34px -28px rgba(6,58,64,.8)}
+.logos img{width:min(100%,140px);transition:transform .5s var(--sai)}.logos li:hover img{transform:scale(1.09)}
+.planeta{position:relative;overflow:hidden;border-radius:40px;margin-top:clamp(50px,6vw,90px);padding:clamp(12px,2vw,28px);min-height:560px;display:flex;align-items:center}
+.planeta > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.planeta .vidro-foto{position:relative;width:min(100%,560px);padding:clamp(20px,2.4vw,36px)}
+.planeta .par{display:inline-flex;align-items:center;gap:24px;padding:10px 20px;border-radius:18px;background:#fff;margin-bottom:22px}.planeta .par img{width:auto;height:46px}.planeta .par img:first-child{height:26px}
+.planeta h2{font-size:clamp(1.6rem,2.7vw,2.4rem)}.planeta p{margin:12px 0 16px;color:#EAF6F5}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;border-top:1px solid rgba(255,255,255,.26);text-decoration:none;font-weight:600}
+.links .ico{transition:transform .35s var(--sai)}.links a:hover .ico{transform:translate(4px,-4px)}
+
+/* ---------- fotos ---------- */
+.violeta{background:radial-gradient(50% 45% at 90% 10%,#FFC9B0 0,transparent 70%),radial-gradient(55% 50% at 5% 60%,#B9DDFF 0,transparent 72%),#EFF7FB;overflow:hidden}
+.cab-l{display:flex;align-items:end;justify-content:space-between;gap:24px;max-width:none}
+.setas{display:flex;gap:8px}.setas button{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;transition:opacity .2s}.setas button:disabled{opacity:.4;cursor:default}
+.fita{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-inline:max(var(--calha),(100vw - 1320px)/2);scroll-padding-inline:max(var(--calha),(100vw - 1320px)/2);overscroll-behavior-x:contain}
+.fita::-webkit-scrollbar,.meses::-webkit-scrollbar{display:none}
+.fita li{flex:none;scroll-snap-align:start}
+.fita button{position:relative;display:block;padding:0;border:0;border-radius:32px;overflow:hidden;background:var(--c);width:clamp(270px,30vw,410px);height:clamp(360px,40vw,540px)}
+.fita li:nth-child(3n+1) button{width:clamp(300px,46vw,640px)}
+.fita .qd,.fita .qd img{display:block;width:100%;height:100%;object-fit:cover}
+.fita .qd::after{content:"";position:absolute;inset:0;background:var(--c);opacity:.72;transition:opacity 1.3s .15s var(--sai)}
+.fita .v .qd::after{opacity:0}
+.fita .lg{position:absolute;left:14px;bottom:14px;padding:10px 17px;border-radius:99px;font-weight:600;font-size:.9688rem}
+.videos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(40px,5vw,70px)}
+.videos a{display:block;padding:12px 12px 22px;text-decoration:none}
+.videos .qd{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:20px;background:#0B4A50}
+.videos .qd img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--sai)}.videos a:hover .qd img{transform:scale(1.06)}
+.videos .toca{position:absolute;inset:0;margin:auto;width:66px;height:66px;border-radius:50%;display:grid;place-items:center}
+.videos .toca svg{width:24px;height:24px;fill:currentColor;margin-left:3px}
+.videos h3{margin:18px 12px 4px}.videos p{margin-inline:12px;color:var(--tinta-2);line-height:1.45}
+dialog.foto{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:rgba(4,24,29,.95);color:#fff}
+dialog.foto[open]{display:grid;grid-template-rows:1fr auto}
+dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 130px);margin:auto;border-radius:22px}
+.foto-pe{display:flex;align-items:center;justify-content:center;gap:14px;padding:14px 16px 24px}.foto-pe p{min-width:min(50vw,340px);text-align:center}
+.foto-pe button,.foto-x{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(20,60,66,.9);display:grid;place-items:center}.foto-x{position:absolute;right:16px;top:16px}
+
+/* ---------- dúvidas ---------- */
+.duv{display:grid;grid-template-columns:1fr 1.45fr;gap:36px clamp(32px,6vw,96px);align-items:start}
+.duv .cab{margin:0;position:sticky;top:110px}.duv .bt{justify-self:start}
+.duv .lista{display:grid;gap:12px}
+.duv details{border-radius:26px;interpolate-size:allow-keywords}
+.duv summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px;padding:14px 18px 14px 26px;font:500 1.125rem/1.35 var(--tit);letter-spacing:-.025em;cursor:pointer;list-style:none}
+.duv summary::-webkit-details-marker{display:none}
+.duv summary::after{content:"";flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(#fff 0 0) 50%/15px 2px no-repeat,linear-gradient(#fff 0 0) 50%/2px 15px no-repeat,var(--agua-f);transition:transform .45s var(--sai)}
+.duv details[open] summary::after{transform:rotate(135deg)}
+.duv details p{padding:0 74px 26px 26px;color:var(--tinta-2)}
+.duv details::details-content{block-size:0;overflow:hidden;transition:block-size .45s var(--sai),content-visibility .45s allow-discrete}
+.duv details[open]::details-content{block-size:auto}
+
+/* ---------- contato e rodapé ---------- */
+.anoitecer{color:#fff;background:radial-gradient(70% 34% at 50% 0,#F08A50 0,transparent 74%),radial-gradient(60% 40% at 0 45%,#0C7672 0,transparent 74%),radial-gradient(50% 40% at 100% 70%,#234C9E 0,transparent 74%),#07222A;border-radius:44px 44px 0 0;padding-bottom:36px}
+.contato{display:grid;grid-template-columns:1fr 1.15fr;gap:18px}
+.escuro{border:1px solid rgba(255,255,255,.2);background:rgba(5,27,34,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);border-radius:32px}
+.ficha{padding:clamp(22px,2.8vw,40px);display:grid;gap:22px;align-content:start}
+.ficha dt{color:#CFE4E4;font-size:.9688rem}.ficha dd{font-size:1.125rem;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.ficha a{text-decoration:none}.ficha dd a:hover{text-decoration:underline;text-underline-offset:5px}
+.ficha .tel{font:400 clamp(1.9rem,3.7vw,3.2rem)/1.15 var(--tit);letter-spacing:-.06em}
+.redes{display:flex;flex-wrap:wrap;gap:10px}
+.mapa{overflow:hidden;min-height:480px;display:flex;flex-direction:column;padding:10px}
+.mapa iframe,.mapa .espera{border:0;width:100%;flex:1;min-height:340px;border-radius:24px;display:grid;place-items:center;background:#D9E8E6;color:var(--tinta)}
+.rotas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.rotas a{min-height:52px;display:grid;place-items:center;border-radius:20px;text-decoration:none;font-weight:600;background:rgba(255,255,255,.12);transition:background-color .25s}
+.rotas a:hover{background:rgba(255,255,255,.24)}.rotas a.melhor{background:var(--sol);color:#2A1A00}
+.equipe{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.equipe li{padding:22px;border-radius:26px;display:grid;gap:4px}
+.equipe span{color:#CFE4E4;font-size:.9688rem}.equipe h3{font-size:1.125rem;font-weight:500}
+.equipe a{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:600;text-decoration:none;color:var(--agua-c)}
+.equipe a:hover{text-decoration:underline;text-underline-offset:5px}
+.rodape{margin-top:clamp(70px,9vw,130px);color:#D5E6E6}
+.cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px clamp(28px,5vw,80px)}
+.cols p{margin-top:18px;max-width:44ch}.cols h2{font:600 1rem/1.4 var(--txt);letter-spacing:0;color:#fff;margin-bottom:8px}
+.cols li a{display:inline-flex;align-items:center;min-height:40px;text-decoration:none;overflow-wrap:anywhere}.cols li a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.pe{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.2);font-size:.9375rem}
+.dd-assinatura{--dd-c:#fff;--dd-a:#f3dc9d;--dd-t:#c9d6ee;--dd-w:#86efac;display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--dd-t);font-size:.8125rem;line-height:1.4;text-align:left;text-decoration:none}
+.dd-assinatura svg{flex:none}
+.dd-assinatura > span{display:grid;min-width:0}
+.dd-assinatura b{color:var(--dd-c);font-weight:700;font-size:.875rem;letter-spacing:-.01em;white-space:nowrap}
+.dd-assinatura b i{color:var(--dd-a);font-style:normal}
+.dd-assinatura .dd-zap{display:inline-flex;align-items:center;gap:5px}
+.dd-assinatura .dd-zap svg{color:var(--dd-w)}
+.dd-assinatura:is(:hover,:active) .dd-zap{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- doca ---------- */
+.doca{position:fixed;z-index:55;right:22px;bottom:22px;display:flex;transform:translateY(120px);visibility:hidden;transition:transform .5s var(--sai),visibility .5s}
+.doca.mostra{transform:none;visibility:visible}
+.doca a{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600}
+.doca .zap{min-height:58px;padding:0 24px;border-radius:99px;background:#1C7A45;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 18px 36px -14px rgba(0,40,20,.7)}
+.doca .zap:hover{background:#15643A}.doca .cel{display:none}
+@media (min-width:721px){.doca .zap{width:58px;padding:0;justify-content:center;font-size:0;gap:0}.doca .zap .ico{width:27px;height:27px}}
+
+@media (max-width:1060px){
+  .menu{display:none}.abre-menu{display:grid;margin-left:8px}.barra > .bt{margin-left:auto}
+  .bento{grid-template-columns:1fr 1fr;grid-template-rows:420px 270px 270px}.p-foto{grid-row:1;grid-column:1/3}.p-largo{grid-column:1/3}
+  .q-linha,.q-rosca{grid-column:span 12}.q-num{grid-column:span 6}
+  .q-rosca{display:grid;grid-template-columns:auto 1fr;gap:0 36px;align-items:center}.q-rosca h4{grid-column:1/3}.rosca{width:220px}.leg{margin:0}
+  .lava,.cal-duo,.historia,.contato,.duv{grid-template-columns:minmax(0,1fr)}.duv .cab{position:static}
+  .logos{grid-template-columns:repeat(4,1fr)}.linha{grid-template-columns:repeat(3,1fr);row-gap:34px}
+  .pres ol,.equipe{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  :root{--raio:24px}
+  body{line-height:1.55}
+  .barra{top:max(10px,env(safe-area-inset-top));height:58px;padding-left:20px}.barra > .bt{display:none}.abre-menu{margin-left:auto}.barra .marca img{width:116px}
+  .abre-txt{padding-top:112px;gap:18px}.abre-bts{width:100%}.abre-bts .bt{flex:1 1 140px;padding-inline:12px}
+  .abre-foto{height:52%}
+  .paineis{grid-template-columns:1fr 1fr;gap:10px;padding-bottom:104px;padding-top:70px}.painel{padding:16px;min-height:132px;border-radius:22px}.painel b{font-size:1.14rem}.painel span{font-size:.9063rem}.painel small{font-size:.875rem}
+  .painel.largo{grid-column:1/3;order:3;min-height:0}
+  .bento{grid-template-columns:1fr;grid-template-rows:none;gap:12px}.p-foto,.p-largo{grid-column:1;grid-row:auto}.p-foto{min-height:430px}.peca:not(.p-foto){min-height:196px;padding:22px}
+  .entardecer{border-radius:32px;margin-inline:6px}.entardecer .miolo{width:calc(100% - 20px)}.entardecer .cab{padding-inline:10px}
+  .janela{border-radius:28px;padding:10px}.grade{gap:10px}.troca{width:100%}.troca button{padding:0 8px}
+  .q-num{min-height:126px;padding:16px}.q-rosca{display:flex}
+  .pers li{grid-template-columns:1fr auto;gap:6px 12px}.pers div{grid-column:1/3;grid-row:2}
+  .tabela-cols{grid-template-columns:1fr}
+  .pilha{gap:18px}.pilha li{top:calc(80px + var(--i)*9px)}
+  .cartao{grid-template-columns:1fr;grid-template-rows:minmax(190px,1fr) auto;min-height:min(72svh,560px);border-radius:30px}.cartao-im{order:-1;margin:10px;border-radius:22px}
+  .cartao-tx{padding:8px 24px 28px;gap:10px;position:relative}.cartao-tx > b{font-size:3.2rem;margin:0}.cartao-tx p{font-size:1.0313rem}
+  .passos button{padding:11px 14px 11px 11px;gap:13px}.lava .tanque{order:-1;min-height:330px}.tanque svg{width:min(84%,300px)}.selo{right:14px;top:14px;font-size:1rem;padding:10px 16px}
+  .aviso{grid-template-columns:auto 1fr;padding:18px}.aviso .bt{grid-column:1/3}
+  .calor{gap:3px;grid-template-columns:28px repeat(var(--s),minmax(0,1fr))}
+  .busca{grid-template-columns:minmax(0,1fr);border-radius:28px;gap:4px}
+  .dia{grid-template-columns:1fr}.dia-data em{flex-basis:auto}.posto{grid-template-columns:1fr;gap:0;padding-block:7px}
+  .cena{min-height:0;display:block;border-radius:30px;padding:46vw 10px 10px;background:#0B4A50}.cena > img{height:62vw}
+  .linha{grid-template-columns:1fr;gap:24px;padding:0 0 0 30px}.linha::before,.linha::after{right:auto;top:0;width:4px;height:100%}.linha::after{background:linear-gradient(var(--agua),#3B9A48 45%,var(--sol) 75%,var(--coral));transform-origin:50% 0;animation-name:cresce-y}
+  .pres ol,.equipe,.videos,.cols{grid-template-columns:1fr}.pres li,.equipe li{padding:16px 20px}
+  .logos{grid-template-columns:1fr 1fr}.logos li{aspect-ratio:1.9}
+  .planeta{border-radius:30px;padding:52vw 10px 10px;min-height:0;background:#0B3D1C}.planeta > img{height:72vw}
+  .rotas{gap:6px}.rotas a{font-size:.875rem;border-radius:16px}
+  .setas{display:none}.duv details p{padding-right:26px}.duv summary{padding-left:20px;font-size:1.0625rem}
+  .anoitecer{border-radius:32px 32px 0 0;padding-bottom:112px}
+  .doca{left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));width:min(400px,100% - 28px);margin-inline:auto;transform:none;visibility:visible;padding:6px;border-radius:99px;border:1px solid rgba(255,255,255,.8);background:rgba(244,252,251,.84);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);box-shadow:inset 0 1px 0 #fff,0 16px 36px -14px rgba(4,40,45,.6)}
+  .doca a,.doca .zap{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:54px;padding:0;font-size:.8125rem;line-height:1.1;border-radius:99px;color:var(--tinta);background:none;box-shadow:none}
+  .doca .cel{display:flex}.doca .prim{background:var(--sol)!important}.doca .ico{width:22px;height:22px}
+}
+@keyframes cresce-y{from{transform:scaleY(0)}}
+@media (max-width:350px){.meses button{padding:0 13px}.num{font-size:1.75rem}}
+@media (max-height:600px){.pilha li{position:static}}
+@media (prefers-reduced-transparency:reduce){.vidro-foto{background:#0B3F45;-webkit-backdrop-filter:none;backdrop-filter:none}.barra,.doca{background:#F6FDFC}.janela,.escuro{background:#06212A}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .js .r{opacity:1;transform:none}.pilha li{position:static}.barra .fio{display:none}
+}
+@media print{
+  body > *:not(main),main > *:not(#calendario),.cal-duo,.busca,.cal-mais,.aviso .bt{display:none!important}
+  .js .r{opacity:1;transform:none}#calendario{padding:0;background:none}.dia{break-inside:avoid;padding-block:6px}
+}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.5 9.5c.3 1.6 1.4 3.4 3.4 4.6l1.2-1.1 2 .9c-.2 1.2-1.1 1.9-2.3 1.8-3.4-.4-6.6-3.6-7-7-.1-1.2.6-2.1 1.8-2.3l.9 2z"/></symbol><symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/></symbol><symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol></svg>
+
+<header class="barra">
+  <a class="marca" href="#inicio" aria-label="ARDEFA, início"><img src="../assets/site/logo.webp" alt="ARDEFA" width="460" height="78"></a>
+  <nav class="menu" id="menu" aria-label="Principal"><a href="#impacto">Impacto</a><a href="#como-funciona">Como funciona</a><a href="#calendario">Calendário</a><a href="#sobre">Quem somos</a><a href="#associados">Associados</a><a href="#contato">Contato</a></nav>
+  <a class="bt bt-tinta bt-p" href="https://agendamento.inpev.org.br/Page/Home.aspx" target="_blank" rel="noopener">Agendar entrega</a>
+  <button class="abre-menu" type="button" popovertarget="gaveta" aria-label="Abrir menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+  <i class="fio" aria-hidden="true"></i>
+</header>
+<div class="gaveta" id="gaveta" popover>
+  <div class="gaveta-topo"><img src="../assets/site/logo-claro.webp" alt="ARDEFA" width="130" height="22" loading="lazy"><button type="button" popovertarget="gaveta" popovertargetaction="hide" aria-label="Fechar menu"><svg class="ico"><use href="#i-close"/></svg></button></div>
+  <nav aria-label="Menu"><ul><li><a href="#impacto">Impacto</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#triplice-lavagem">Tríplice lavagem</a></li><li><a href="#calendario">Calendário</a></li><li><a href="#sobre">Quem somos</a></li><li><a href="#associados">Associados</a></li><li><a href="#galeria">Fotos e vídeos</a></li><li><a href="#faq">Dúvidas</a></li><li><a href="#contato">Contato</a></li></ul></nav>
+</div>
+
+<main id="conteudo">
+<section class="abre" id="inicio">
+  <div class="abre-foto"><picture>
+    <source media="(max-width:720px)" type="image/avif" srcset="../assets/site/hero-m.avif"><source media="(max-width:720px)" srcset="../assets/site/hero-m.webp">
+    <source type="image/avif" srcset="../assets/site/hero-1200.avif 1200w,../assets/site/hero-1920.avif 1920w" sizes="100vw">
+    <img src="../assets/site/hero-1920.webp" width="1920" height="900" fetchpriority="high" alt="Embalagens vazias de defensivos na beira de uma lavoura de soja ao amanhecer"></picture></div>
+  <div class="miolo abre-txt">
+    <h1>Embalagem vazia <b>tem destino certo.</b></h1>
+    <p>A ARDEFA recebe, confere e destina corretamente as embalagens vazias de defensivos agrícolas do Oeste do Paraná, desde 2001.</p>
+    <div class="abre-bts"><a class="bt bt-sol" href="https://agendamento.inpev.org.br/Page/Home.aspx" target="_blank" rel="noopener">Agendar entrega <svg class="ico vai"><use href="#i-arrow"/></svg></a><a class="bt bt-claro" href="#calendario">Ver calendário</a></div>
+  </div>
+  <div class="miolo paineis">
+    <a class="painel vidro-foto" data-rota href="https://www.google.com/maps/dir/?api=1&amp;destination=-24.2507266,-53.8703575" target="_blank" rel="noopener"><small><i class="luz" id="luz"></i><span id="sit">Central em Palotina</span></small><b id="sit-b">8h às 17h</b><span>Segunda a sexta. Traçar rota</span><div class="dia-barra" aria-hidden="true"><i id="sit-i"></i></div></a>
+    <a class="painel vidro-foto largo" href="#impacto"><small>Destinado corretamente por ano, 2002 a 2025</small><svg class="mini" id="mini" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"></svg><div class="junto"><b>17.151 toneladas</b><span>Ver painel</span></div></a>
+    <a class="painel vidro-foto" href="#calendario" id="proximo"><small><svg class="ico"><use href="#i-truck"/></svg>Postos itinerantes</small><b>27 municípios</b><span>atendidos por 2 caminhões</span></a>
+  </div>
+</section>
+
+<section class="secao amanhecer" aria-labelledby="t-acoes">
+  <div class="miolo">
+    <div class="cab r"><h2 id="t-acoes">O que você precisa hoje?</h2></div>
+    <div class="bento">
+      <a class="peca p-foto r" style="--c:#0B4A50" href="https://agendamento.inpev.org.br/Page/Home.aspx" target="_blank" rel="noopener"><img src="img/entrega.webp" alt="Agricultor separa embalagens vazias na caçamba da caminhonete" width="1200" height="900" loading="lazy"><div class="vidro-foto"><h3>Agendar entrega</h3><p>Marque a devolução das embalagens pelo sistema oficial do inpEV.</p></div></a>
+      <a class="peca p-largo r" style="--c:linear-gradient(120deg,#1F6FD0,#1557AC);--d:1" href="#triplice-lavagem"><span class="bola"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2.7s7 7 7 12a7 7 0 0 1-14 0c0-5 7-12 7-12Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg></span><svg class="ico seta" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg><h3>Lavar a embalagem</h3><p>A tríplice lavagem passo a passo, antes de devolver.</p></a>
+      <a class="peca p-sol r" style="--c:linear-gradient(140deg,#FFC04D,#FF9F2E);--d:2" href="#calendario"><span class="bola"><svg class="ico"><use href="#i-pin"/></svg></span><svg class="ico seta" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg><h3>Achar um posto perto</h3><p>Datas, horários e locais do recolhimento.</p></a>
+      <a class="peca r" style="--c:linear-gradient(140deg,#00857C,#00665F);--d:3" href="https://api.whatsapp.com/send?phone=554436491417&amp;text=Ol%C3%A1%2C%20venho%20em%20contato%20atrav%C3%A9s%20do%20site%20da%20ARDEFA." target="_blank" rel="noopener"><span class="bola"><svg class="ico"><use href="#i-chat"/></svg></span><svg class="ico seta" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg><h3>Falar com a central</h3><p>Devolução, documentos e horários pelo WhatsApp.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="secao entardecer" id="impacto" aria-labelledby="t-impacto">
+  <div class="miolo">
+    <div class="cab r"><h2 id="t-impacto">Mais de 17 mil toneladas que não ficaram no campo.</h2><p>Todo o volume enviado ao inpEV desde o início da operação. Passe o dedo ou o mouse nos gráficos para ver cada ano.</p></div>
+    <div class="janela r">
+      <div class="janela-topo"><h3>Painel de impacto</h3><div class="troca" id="troca" role="group" aria-label="Como ver o volume"><button type="button" aria-pressed="true" data-modo="ano"><svg class="ico" viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 8-9"/></svg>Por ano</button><button type="button" aria-pressed="false" data-modo="soma"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V14M10 20V10M16 20V6M22 20V3"/></svg>Acumulado</button></div></div>
+      <div class="grade">
+        <div class="q q-linha"><h4 id="g-tit">Volume total de 2002 a 2025</h4><div class="num"><span data-ate="17151">17.151</span> <small>toneladas</small></div><div class="graf" id="graf" tabindex="0" role="img" aria-label="Gráfico de linha: toneladas enviadas ao inpEV por ano, de 24,5 em 2002 a 1.118,7 em 2025. Use as setas do teclado para ver cada ano."><svg></svg><div class="dica" id="dica"></div></div><p class="so-leitor" id="g-fala" aria-live="polite"></p></div>
+        <div class="q q-rosca"><h4>Volume por tipo de material</h4><div class="rosca" id="rosca"></div><ul class="leg" id="leg"></ul></div>
+        <div class="q q-num"><h4>Embalagens com destino certo</h4><div class="num">+<span data-ate="75">75</span> <small>milhões</small></div></div>
+        <div class="q q-num"><h4>Municípios atendidos</h4><div class="num" data-ate="27">27</div></div>
+        <div class="q q-num"><h4>Empresas associadas</h4><div class="num" data-ate="16">16</div></div>
+        <div class="q q-num"><h4>Unidades das associadas</h4><div class="num" data-ate="97">97</div></div>
+        <div class="q q-per r"><h4>Média por ano em cada período, em toneladas</h4><ul class="pers" id="pers"></ul></div>
+      </div>
+      <details class="tabela"><summary>Ver todos os números em tabela</summary><div id="tabela"></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="secao manha" id="como-funciona" aria-labelledby="t-caminho">
+  <div class="miolo">
+    <div class="cab r"><h2 id="t-caminho">Da lavoura de volta à indústria, em cinco etapas.</h2></div>
+    <ol class="pilha" id="pilha">
+      <li style="--i:0"><article class="cartao" style="--c:#006E67"><div class="cartao-tx"><b aria-hidden="true">1</b><h3>Entrega nas unidades autorizadas</h3><p>O agricultor devolve as embalagens vazias na central ou nos postos credenciados, cumprindo a legislação ambiental.</p></div><div class="cartao-im"><img src="img/etapa-1.webp" alt="Ilustração: agricultor entrega embalagens a um funcionário da central" width="1100" height="825" loading="lazy"><div class="trilha vidro-foto" aria-hidden="true"><i class="f"></i><i></i><i></i><i></i><i></i></div></div></article></li>
+      <li style="--i:1"><article class="cartao" style="--c:#1B5FB8"><div class="cartao-tx"><b aria-hidden="true">2</b><h3>Triagem e conferência</h3><p>A equipe técnica inspeciona cada embalagem e verifica a classificação e a limpeza.</p></div><div class="cartao-im"><img src="img/etapa-2.webp" alt="Ilustração: funcionário confere uma embalagem na mesa de triagem" width="1100" height="825" loading="lazy"><div class="trilha vidro-foto" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div></div></article></li>
+      <li style="--i:2"><article class="cartao" style="--c:#5B3FB0"><div class="cartao-tx"><b aria-hidden="true">3</b><h3>Separação e prensagem</h3><p>Os materiais são separados por tipo e compactados para otimizar o transporte com segurança.</p></div><div class="cartao-im"><img src="img/etapa-3.webp" alt="Ilustração: embalagens separadas por tipo de material" width="1100" height="825" loading="lazy"><div class="trilha vidro-foto" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div></div></article></li>
+      <li style="--i:3"><article class="cartao" style="--c:#B23E28"><div class="cartao-tx"><b aria-hidden="true">4</b><h3>Armazenamento seguro</h3><p>As embalagens ficam armazenadas corretamente na central até seguirem para a destinação final.</p></div><div class="cartao-im"><img src="img/etapa-4.webp" alt="Ilustração: fardos prensados guardados no barracão" width="1100" height="825" loading="lazy"><div class="trilha vidro-foto" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div></div></article></li>
+      <li style="--i:4"><article class="cartao" style="--c:#2C7434"><div class="cartao-tx"><b aria-hidden="true">5</b><h3>Destinação ambientalmente correta</h3><p>O material segue para reciclagem ou incineração controlada pelo inpEV, fechando o ciclo da logística reversa.</p></div><div class="cartao-im"><img src="img/etapa-5.webp" alt="Ilustração: caminhão da ARDEFA sai carregado de fardos" width="1100" height="825" loading="lazy"><div class="trilha vidro-foto" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div></div></article></li></ol>
+  </div>
+</section>
+
+<section class="secao agua" id="triplice-lavagem" aria-labelledby="t-lava">
+  <div class="miolo">
+    <div class="cab r"><h2 id="t-lava">Tríplice lavagem: três enxágues antes de devolver.</h2><p>Embalagens rígidas laváveis precisam ser lavadas três vezes e inutilizadas antes da entrega.</p></div>
+    <div class="lava">
+      <ol class="passos r" id="passos">
+        <li><button type="button" aria-pressed="true"><i>1</i>Esvazie totalmente a embalagem no tanque do pulverizador.</button></li>
+        <li><button type="button" aria-pressed="false"><i>2</i>Adicione água limpa até ¼ do volume, tampe e agite por 30 segundos.</button></li>
+        <li><button type="button" aria-pressed="false"><i>3</i>Despeje a água no tanque. Repita o processo três vezes.</button></li>
+        <li><button type="button" aria-pressed="false"><i>4</i>Inutilize a embalagem perfurando o fundo e guarde-a com a tampa.</button></li>
+      </ol>
+      <div class="vidro tanque r" id="tanque" data-p="1" style="--d:1"><span class="selo" id="selo">Esvaziar</span>
+        <svg viewBox="-10 0 260 290" aria-hidden="true"><defs>
+          <linearGradient id="gv" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#E9F6FF"/><stop offset="1" stop-color="#B9DEFA"/></linearGradient>
+          <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4DB8FF"/><stop offset="1" stop-color="#1F6FD0"/></linearGradient>
+          <path id="gl" fill-rule="evenodd" d="M112 52H148L166 74Q172 82 172 92V190Q172 204 158 204H42Q28 204 28 190V88Q28 54 62 54ZM54 80V94Q54 100 60 100H84Q90 100 92 95L98 80Q100 74 94 74H60Q54 74 54 80Z"/><clipPath id="glc"><use href="#gl" clip-rule="evenodd"/></clipPath></defs>
+          <path class="tq-a" d="M98 256q20-7 40 0t40 0 40 0v16q0 8-8 8H106q-8 0-8-8z"/><path class="tq" d="M94 236v38q0 10 10 10h108q10 0 10-10v-38"/>
+          <g class="gota-g"><path class="gota" style="--g:0" d="M148 178q8 13 0 19q-8-6 0-19"/><path class="gota" style="--g:2" d="M158 178q8 13 0 19q-8-6 0-19"/><path class="gota" style="--g:4" d="M153 178q8 13 0 19q-8-6 0-19"/></g>
+          <g class="treme"><g class="gal"><use class="gal-corpo" href="#gl"/><g clip-path="url(#glc)"><path class="nivel" d="M20 166q19-9 38 0t38 0 38 0 46 0v50H20z"/></g><rect class="tampa" x="109" y="27" width="42" height="26" rx="6"/><circle class="furo" style="--g:0" cx="62" cy="184" r="8"/><circle class="furo" style="--g:1" cx="100" cy="184" r="8"/><circle class="furo" style="--g:2" cx="138" cy="184" r="8"/></g></g>
+        </svg></div>
+    </div>
+    <div class="vidro nota r"><p>Embalagens flexíveis e as não laváveis devem ser entregues intactas, dentro do saco de recolhimento.</p><a class="bt bt-linha bt-p" href="https://www.sistemacampolimpo.org.br/logistica-reversa/passo-a-passo-da-destinacao/#lavagem" target="_blank" rel="noopener">Guia oficial do inpEV <svg class="ico"><use href="#i-ext"/></svg></a></div>
+  </div>
+</section>
+
+<section class="secao claro" id="calendario" aria-labelledby="t-cal">
+  <div class="miolo">
+    <div class="cab r"><h2 id="t-cal">Calendário de recebimento itinerante</h2><p id="cal-sub">Nossas equipes vão até o município. Encontre a data e o local mais perto de você.</p></div>
+    <div class="aviso r" id="cal-aviso"><svg class="ico"><use href="#i-cal"/></svg><div><b>Carregando as datas</b></div></div>
+    <div class="cal-duo">
+      <div class="vidro r"><h3>O semestre em um olhar</h3><p class="ex">Cada quadro é um dia. Toque para ver quem foi atendido.</p><div class="calor" id="calor"></div><div class="escala"><span><i style="background:#D5E6E4"></i>Sem rota</span><span><i style="background:#63BFB6"></i>1 equipe</span><span><i style="background:#00786F"></i>2 equipes</span></div><div class="resumo" id="resumo"></div></div>
+      <div class="vidro r" style="--d:1"><h3>Mais visitados no semestre</h3><p class="ex">Número de atendimentos. Toque para ver as datas.</p><div class="tops" id="tops"></div></div>
+    </div>
+    <div class="vidro busca"><label><span class="so-leitor">Buscar município ou unidade</span><svg class="ico"><use href="#i-search"/></svg><input id="cal-q" type="search" placeholder="Digite seu município" autocomplete="off" enterkeyhint="search"></label><div class="meses" id="cal-meses" role="group" aria-label="Filtrar por mês"></div></div>
+    <p class="cal-conta" id="cal-conta" aria-live="polite"></p><div id="cal-lista"></div>
+    <div class="cal-mais"><button class="bt bt-tinta bt-p" id="cal-mais" type="button" hidden>Mostrar mais datas</button><button class="bt bt-linha bt-p" id="cal-print" type="button"><svg class="ico"><use href="#i-print"/></svg>Imprimir calendário</button></div>
+  </div>
+</section>
+
+<section class="secao verde" id="sobre" aria-labelledby="t-sobre">
+  <div class="miolo">
+    <div class="cena"><img src="../assets/site/frota-grande.webp" alt="Os dois caminhões da ARDEFA na central de Palotina" width="1280" height="960" loading="lazy"><div class="vidro-foto"><h2 id="t-sobre" style="font-size:clamp(1.7rem,2.9vw,2.6rem)">Mais de duas décadas cuidando do que volta do campo.</h2><p>Fundada em 10 de outubro de 2001, em Palotina-PR, a ARDEFA é uma entidade sem fins lucrativos que representa as empresas associadas na destinação final das embalagens devolvidas pelos seus clientes, conforme a Lei 9.974/00.</p></div></div>
+    <div class="historia">
+      <div class="vidro r"><h3>Um elo do Sistema Campo Limpo</h3><p>O sistema é coordenado pelo inpEV e reúne agricultores, canais de distribuição, indústria e poder público. Cada elo tem sua responsabilidade, e o resultado é um modelo de gestão de resíduos que é referência para o mundo.</p><p>Além da central em Palotina, com sede própria e 17 colaboradores, oferecemos locais de devolução nos municípios da região e postos itinerantes atendidos por 2 caminhões.</p></div>
+      <div class="vidro r" style="--d:1"><h3>Nossa missão</h3><p>Gerenciar com excelência a logística reversa das embalagens vazias, sendo o elo entre agricultores, canais de distribuição e indústria, promovendo educação ambiental para um planeta melhor para nós e para as futuras gerações.</p><p>Contamos com a parceria de órgãos ambientais, Patrulha Rural, imprensa, prefeituras, escolas e universidades.</p></div>
+    </div>
+    <h3 class="so-leitor">Marcos da nossa trajetória</h3>
+    <ol class="linha"><li><b>2001</b><span>Fundação em Palotina-PR, em 10 de outubro</span></li><li><b>2002</b><span>Primeiros recebimentos: 24,5 toneladas no ano</span></li><li><b>2009</b><span>O volume anual passa de 700 toneladas</span></li><li><b>2020</b><span>Primeiro ano acima de 1.000 toneladas</span></li><li><b>2025</b><span>Recorde: 1.119 toneladas destinadas ao inpEV</span></li><li><b>2026</b><span>25 anos e mais de 75 milhões de embalagens</span></li></ol>
+    <div class="pres"><h3 style="font-size:1.5rem;font-weight:500">Presidentes da associação</h3><ol><li class="vidro atual r"><span>8ª gestão, atual</span><b>Carlos Alberto Konig</b></li><li class="vidro r"><span>7ª gestão</span><b>Vinicius Livi</b></li><li class="vidro r"><span>6ª gestão</span><b>Carlos Alberto Konig</b></li><li class="vidro r"><span>5ª gestão</span><b>Ronaldo João Vendrame</b></li><li class="vidro r"><span>4ª gestão</span><b>Luiz Carlos Paludo</b></li><li class="vidro r"><span>3ª gestão</span><b>Olivio Meneghel</b></li><li class="vidro r"><span>2ª gestão</span><b>Armando Lang</b></li><li class="vidro r"><span>1ª gestão</span><b>Ronaldo João Vendrame</b></li></ol></div>
+  </div>
+</section>
+
+<section class="secao" id="associados" aria-labelledby="t-assoc" style="background:linear-gradient(#DDF3E6,#EFF7FB)">
+  <div class="miolo">
+    <div class="cab r"><h2 id="t-assoc">16 empresas, uma responsabilidade.</h2><p>Distribuidoras e cooperativas associadas, com 97 unidades no Oeste do Paraná, que assumem juntas o destino das embalagens.</p></div>
+    <ul class="logos"><li class="r"><img src="../assets/site/assoc-cvale.webp" alt="C.Vale" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-copacol.webp" alt="Copacol" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-copagril.webp" alt="Copagril" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-integrada.webp" alt="Integrada" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-iriedi.webp" alt="I.Riedi" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-souzacruz.webp" alt="Souza Cruz" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-horizonte.webp" alt="Agrícola Horizonte" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-andreis.webp" alt="Agrícola Andreis" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-agrobickel.webp" alt="Agro Bickel" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-agromr.webp" alt="Agro MR" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-aduplan.webp" alt="Aduplan" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-contiagro.webp" alt="Contiagro" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-d3.webp" alt="D3" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-fortuna.webp" alt="Fortuna" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-siloti.webp" alt="Siloti" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-tertulia.webp" alt="Tertúlia" width="223" height="95" loading="lazy"></li></ul>
+    <div class="planeta" id="inpev"><img src="img/planeta.webp" alt="" width="1500" height="841" loading="lazy"><div class="vidro-foto r"><div class="par"><img src="../assets/site/inpev.webp" alt="inpEV" width="150" height="39" loading="lazy"><img src="../assets/site/campolimpo.webp" alt="Sistema Campo Limpo" width="150" height="75" loading="lazy"></div><h2>Parceria com o inpEV e o Sistema Campo Limpo</h2><p>O inpEV representa a indústria fabricante e coordena o Sistema Campo Limpo, referência mundial em logística reversa.</p>
+      <ul class="links"><li><a href="https://agendamento.inpev.org.br/Page/Home.aspx" target="_blank" rel="noopener">Agendamento online<svg class="ico"><use href="#i-ext"/></svg></a></li><li><a href="https://www.sistemacampolimpo.org.br/logistica-reversa/passo-a-passo-da-destinacao/#lavagem" target="_blank" rel="noopener">Passo a passo da destinação<svg class="ico"><use href="#i-ext"/></svg></a></li><li><a href="https://www.sistemacampolimpo.org.br/inpev/fluxo-do-sistema/" target="_blank" rel="noopener">Fluxo do sistema<svg class="ico"><use href="#i-ext"/></svg></a></li><li><a href="https://www.sistemacampolimpo.org.br/noticias-publicacoes/portal-sistema-campo-limpo/" target="_blank" rel="noopener">Portal Campo Limpo<svg class="ico"><use href="#i-ext"/></svg></a></li></ul></div></div>
+  </div>
+</section>
+
+<section class="secao violeta" id="galeria" aria-labelledby="t-dentro">
+  <div class="miolo cab cab-l"><h2 id="t-dentro">Por dentro da ARDEFA</h2><div class="setas"><button class="vidro" type="button" data-vai="-1" aria-label="Fotos anteriores" disabled><svg class="ico"><use href="#i-left"/></svg></button><button class="vidro" type="button" data-vai="1" aria-label="Próximas fotos"><svg class="ico"><use href="#i-right"/></svg></button></div></div>
+  <ul class="fita" id="fita">
+    <li><button type="button" style="--c:#00857C" aria-label="Ampliar foto: Equipe ARDEFA em ação"><span class="qd"><img src="../assets/site/foto-equipe.webp" alt="Equipe ARDEFA em ação" width="680" height="382" loading="lazy"></span><span class="lg vidro-foto">Equipe ARDEFA em ação</span></button></li>
+    <li><button type="button" style="--c:#1F6FD0" aria-label="Ampliar foto: Estrutura industrial"><span class="qd"><img src="../assets/site/foto-barracao.webp" alt="Estrutura industrial" width="680" height="382" loading="lazy"></span><span class="lg vidro-foto">Estrutura industrial</span></button></li>
+    <li><button type="button" style="--c:#C4511F" aria-label="Ampliar foto: Equipe no prêmio ACIPA"><span class="qd"><img src="../assets/site/foto-premio.webp" alt="Equipe no prêmio ACIPA" width="1141" height="760" loading="lazy"></span><span class="lg vidro-foto">Equipe no prêmio ACIPA</span></button></li>
+    <li><button type="button" style="--c:#6B4BC4" aria-label="Ampliar foto: Dia Nacional do Campo Limpo"><span class="qd"><img src="../assets/site/foto-equipe-evento.webp" alt="Dia Nacional do Campo Limpo" width="1140" height="760" loading="lazy"></span><span class="lg vidro-foto">Dia Nacional do Campo Limpo</span></button></li>
+    <li><button type="button" style="--c:#2F7D3B" aria-label="Ampliar foto: Refeitório"><span class="qd"><img src="../assets/site/foto-fachada.webp" alt="Refeitório" width="1351" height="760" loading="lazy"></span><span class="lg vidro-foto">Refeitório</span></button></li>
+    <li><button type="button" style="--c:#00857C" aria-label="Ampliar foto: Dia de Campo C.Vale"><span class="qd"><img src="../assets/site/foto-dia-campo-1.webp" alt="Dia de Campo C.Vale" width="1013" height="760" loading="lazy"></span><span class="lg vidro-foto">Dia de Campo C.Vale</span></button></li>
+    <li><button type="button" style="--c:#1F6FD0" aria-label="Ampliar foto: Escritório"><span class="qd"><img src="../assets/site/foto-escritorio.webp" alt="Escritório" width="1013" height="760" loading="lazy"></span><span class="lg vidro-foto">Escritório</span></button></li>
+    <li><button type="button" style="--c:#C4511F" aria-label="Ampliar foto: Nossa frota"><span class="qd"><img src="../assets/site/foto-frota-2.webp" alt="Nossa frota" width="1013" height="760" loading="lazy"></span><span class="lg vidro-foto">Nossa frota</span></button></li>
+    <li><button type="button" style="--c:#6B4BC4" aria-label="Ampliar foto: Nossa frota"><span class="qd"><img src="../assets/site/foto-frota-1.webp" alt="Nossa frota" width="680" height="383" loading="lazy"></span><span class="lg vidro-foto">Nossa frota</span></button></li>
+    <li><button type="button" style="--c:#2F7D3B" aria-label="Ampliar foto: Dia de Campo C.Vale"><span class="qd"><img src="../assets/site/foto-dia-campo-3.webp" alt="Dia de Campo C.Vale" width="690" height="760" loading="lazy"></span><span class="lg vidro-foto">Dia de Campo C.Vale</span></button></li>
+    <li><button type="button" style="--c:#00857C" aria-label="Ampliar foto: Estrutura industrial"><span class="qd"><img src="../assets/site/foto-patio.webp" alt="Estrutura industrial" width="680" height="382" loading="lazy"></span><span class="lg vidro-foto">Estrutura industrial</span></button></li>
+    <li><button type="button" style="--c:#1F6FD0" aria-label="Ampliar foto: Dia de Campo C.Vale"><span class="qd"><img src="../assets/site/foto-dia-campo-2.webp" alt="Dia de Campo C.Vale" width="860" height="760" loading="lazy"></span><span class="lg vidro-foto">Dia de Campo C.Vale</span></button></li>
+    <li><button type="button" style="--c:#C4511F" aria-label="Ampliar foto: Escritório"><span class="qd"><img src="../assets/site/foto-escritorio-2.webp" alt="Escritório" width="680" height="382" loading="lazy"></span><span class="lg vidro-foto">Escritório</span></button></li></ul>
+  <div class="miolo videos">
+    <a class="vidro r" href="https://www.youtube.com/watch?v=Cu0HTn6XmNo" target="_blank" rel="noopener"><span class="qd"><img src="https://i.ytimg.com/vi/Cu0HTn6XmNo/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="toca vidro-foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></span></span><h3>Conheça a ARDEFA</h3><p>Nossa história e compromisso ambiental. Abre no YouTube.</p></a>
+    <a class="vidro r" href="https://www.youtube.com/watch?v=4mQvZI3DNFk" target="_blank" rel="noopener"><span class="qd"><img src="https://i.ytimg.com/vi/4mQvZI3DNFk/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="toca vidro-foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></span></span><h3>inpEV e ARDEFA</h3><p>Parceria pela sustentabilidade e pela logística reversa. Abre no YouTube.</p></a>
+    <a class="vidro r" href="https://www.youtube.com/watch?v=UEN26K_n_aI" target="_blank" rel="noopener"><span class="qd"><img src="https://i.ytimg.com/vi/UEN26K_n_aI/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="toca vidro-foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></span></span><h3>Sistema Campo Limpo</h3><p>Referência mundial em logística reversa. Abre no YouTube.</p></a></div>
+</section>
+<dialog class="foto" id="foto" aria-label="Foto ampliada"><img id="foto-img" alt=""><div class="foto-pe"><button type="button" data-dir="-1" aria-label="Foto anterior"><svg class="ico"><use href="#i-left"/></svg></button><p id="foto-leg" aria-live="polite"></p><button type="button" data-dir="1" aria-label="Próxima foto"><svg class="ico"><use href="#i-right"/></svg></button></div><button class="foto-x" type="button" aria-label="Fechar"><svg class="ico"><use href="#i-close"/></svg></button></dialog>
+
+<section class="secao claro" id="faq" aria-labelledby="t-faq">
+  <div class="miolo duv"><div class="cab"><h2 id="t-faq">Antes de devolver</h2><p>Não encontrou o que precisava? Fale com a central pelo WhatsApp ou telefone.</p><a class="bt bt-tinta" href="#contato">Falar com a equipe</a></div><div class="lista"><details class="vidro r" name="faq"><summary>Onde devo devolver as embalagens vazias?</summary><p>No local indicado na nota fiscal de compra do produto. Na região, você pode entregar na central da ARDEFA em Palotina (segunda a sexta, das 8h às 17h) ou nos postos itinerantes, conforme o calendário de recebimento.</p></details>
+      <details class="vidro r" name="faq"><summary>Qual é o prazo para devolver?</summary><p>O agricultor tem até um ano a partir da data da compra para devolver as embalagens. Se sobrar produto na embalagem, o prazo é de até seis meses após o vencimento. Em caso de dúvida, consulte a revenda ou a central.</p></details>
+      <details class="vidro r" name="faq"><summary>Preciso lavar as embalagens antes da entrega?</summary><p>Sim. Embalagens rígidas que contêm formulações miscíveis ou dispersíveis em água devem passar pela tríplice lavagem (ou lavagem sob pressão) e ser inutilizadas, sem descartar a tampa. Embalagens flexíveis e as não laváveis devem ser entregues intactas, dentro do saco de recolhimento.</p></details>
+      <details class="vidro r" name="faq"><summary>Preciso agendar a entrega?</summary><p>Recomendamos agendar pelo sistema online do inpEV, o que agiliza o atendimento. Nos postos itinerantes, basta comparecer no dia e horário indicados no calendário.</p></details>
+      <details class="vidro r" name="faq"><summary>Recebo algum comprovante?</summary><p>Sim. No ato da entrega é emitido o comprovante de devolução, que deve ser guardado pelo agricultor para apresentar à fiscalização, se solicitado.</p></details></div></div>
+</section>
+
+<section class="secao anoitecer" id="contato" aria-labelledby="t-contato">
+  <div class="miolo">
+    <div class="cab r"><h2 id="t-contato">Fale com a nossa equipe</h2></div>
+    <div class="contato">
+      <dl class="ficha escuro r"><div><dt>Telefone e WhatsApp</dt><dd class="tel"><a href="tel:+554436491417">(44) 3649-1417</a></dd></div><div><dt>Horário da central</dt><dd>Segunda a sexta, das 8h às 17h</dd></div><div><dt>Endereço</dt><dd><a data-rota href="https://www.google.com/maps/dir/?api=1&amp;destination=-24.2507266,-53.8703575" target="_blank" rel="noopener">Rodovia PR 364, Km 07, Linha Alvorada<br>Palotina-PR, CEP 85950-000</a></dd></div><div><dt>E-mail</dt><dd><a href="mailto:palotina@embalagensvazias.org.br">palotina@embalagensvazias.org.br</a></dd></div>
+        <div class="redes"><a class="bt bt-sol bt-p" href="https://api.whatsapp.com/send?phone=554436491417&amp;text=Ol%C3%A1%2C%20venho%20em%20contato%20atrav%C3%A9s%20do%20site%20da%20ARDEFA." target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg>WhatsApp</a><a class="bt bt-claro bt-p" href="https://instagram.com/ardefa_embalagensvazias" target="_blank" rel="noopener"><svg class="ico"><use href="#i-insta"/></svg>Instagram</a><a class="bt bt-claro bt-p" href="https://www.facebook.com/ardefa.centralderecebimento?locale=pt_BR" target="_blank" rel="noopener"><svg class="ico"><use href="#i-fb"/></svg>Facebook</a></div></dl>
+      <div class="mapa escuro r" id="mapa" style="--d:1"><div class="espera" id="mapa-espera">Carregando o mapa</div><div class="rotas" id="rotas"><a data-app="google" href="https://www.google.com/maps/dir/?api=1&amp;destination=-24.2507266,-53.8703575" target="_blank" rel="noopener">Google Maps</a><a data-app="apple" href="https://maps.apple.com/?daddr=-24.2507266,-53.8703575&amp;q=ARDEFA&amp;dirflg=d" target="_blank" rel="noopener">Apple Mapas</a><a data-app="waze" href="https://waze.com/ul?ll=-24.2507266,-53.8703575&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></div></div>
+    </div>
+    <ul class="equipe">
+      <li class="escuro r"><span>Gerente responsável</span><h3>Eliseu Lopes dos Santos</h3><a href="https://wa.me/5544984191123" target="_blank" rel="noopener" aria-label="WhatsApp de Eliseu Lopes dos Santos"><svg class="ico"><use href="#i-chat"/></svg>WhatsApp</a></li>
+      <li class="escuro r"><span>Responsável técnico</span><h3>Olivio Meneghel</h3><a href="https://wa.me/5544998903098" target="_blank" rel="noopener" aria-label="WhatsApp de Olivio Meneghel"><svg class="ico"><use href="#i-chat"/></svg>WhatsApp</a></li>
+      <li class="escuro r"><span>Escritório</span><h3>Osmar Ferreira da Silva</h3><a href="https://wa.me/5544984191141" target="_blank" rel="noopener" aria-label="WhatsApp de Osmar Ferreira da Silva"><svg class="ico"><use href="#i-chat"/></svg>WhatsApp</a></li>
+      <li class="escuro r"><span>Central de recebimento</span><h3>Heriton da Silva</h3><a href="https://wa.me/5544984191152" target="_blank" rel="noopener" aria-label="WhatsApp de Heriton da Silva"><svg class="ico"><use href="#i-chat"/></svg>WhatsApp</a></li>
+    </ul>
+    <footer class="rodape"><div class="cols"><div><img src="../assets/site/logo-claro.webp" alt="ARDEFA" width="190" height="32" loading="lazy"><p>Associação Regional Oeste Paranaense de Distribuidores de Defensivos Agrícolas. Transformando responsabilidade em preservação desde 2001.</p></div><div><h2>No site</h2><ul><li><a href="#como-funciona">Como funciona</a></li><li><a href="#triplice-lavagem">Tríplice lavagem</a></li><li><a href="#calendario">Calendário itinerante</a></li><li><a href="#sobre">Nossa história</a></li><li><a href="#faq">Dúvidas frequentes</a></li></ul></div><div><h2>Contato</h2><ul><li><a href="tel:+554436491417">(44) 3649-1417</a></li><li><a href="mailto:palotina@embalagensvazias.org.br">palotina@embalagensvazias.org.br</a></li><li><a href="#contato">PR 364, Km 07, Palotina-PR</a></li></ul></div></div>
+      <div class="pe"><span>© <span id="ano">2026</span> ARDEFA. Todos os direitos reservados.</span><a class="dd-assinatura dd-escuro" href="https://wa.me/5544999186911?text=Ol%C3%A1%2C%20Douglas!%20Vi%20o%20site%20da%20ARDEFA%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" aria-label="Desenvolvido por Douglas.dev. Me chame no WhatsApp">
+  <svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-linejoin="round"><path d="M10 8h13c9.4 0 16 6.6 16 16s-6.6 16-16 16H10z" stroke="var(--dd-c)" stroke-width="5.5"/><path d="m19 17.5 7 6.5-7 6.5" stroke="var(--dd-a)" stroke-width="5" stroke-linecap="round"/></svg>
+  <span>
+    <span>Desenvolvido por <b>douglas<i>.dev</i></b></span>
+    <span class="dd-zap"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Z"/><path d="M16.5 14.2c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Me chame no WhatsApp</span>
+  </span>
+</a></div></footer>
+  </div>
+</section>
+</main>
+
+<nav class="doca" id="doca" aria-label="Atalhos"><a class="cel prim" href="https://agendamento.inpev.org.br/Page/Home.aspx" target="_blank" rel="noopener"><svg class="ico"><use href="#i-cal"/></svg>Agendar</a><a class="cel" href="#calendario"><svg class="ico"><use href="#i-truck"/></svg>Datas</a><a class="cel" href="tel:+554436491417"><svg class="ico"><use href="#i-phone"/></svg>Ligar</a><a class="zap" aria-label="WhatsApp da central" href="https://api.whatsapp.com/send?phone=554436491417&amp;text=Ol%C3%A1%2C%20venho%20em%20contato%20atrav%C3%A9s%20do%20site%20da%20ARDEFA." target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg>WhatsApp</a></nav>
+
+<!-- DADOS DO CALENDÁRIO. Para atualizar, edite esta lista: data (AAAA-MM-DD), equipe, saida, inicio, local, unidade e fim. -->
+<script type="application/json" id="calData">{"semestre":"1º Semestre 2026","itens":[
+{"data":"2026-03-02","equipe":"1","saida":"07:15","inicio":"09:00","local":"NOVA AURORA","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-03-02","equipe":"2","saida":"07:15","inicio":"09:00","local":"TUPASSI","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-03-03","equipe":"1","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-03-03","equipe":"2","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C VALE/AGROPAR","fim":"16:30"},
+{"data":"2026-03-04","equipe":"1","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-03-04","equipe":"2","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-03-05","equipe":"1","saida":"08:15","inicio":"09:00","local":"ENCANTADO","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-03-05","equipe":"2","saida":"08:15","inicio":"09:00","local":"ENCANTADO","unidade":"I.RIEDI","fim":"16:30"},
+{"data":"2026-03-06","equipe":"1","saida":"08:00","inicio":"09:00","local":"NICE","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-03-06","equipe":"2","saida":"08:00","inicio":"09:00","local":"BARREIRO","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-03-09","equipe":"1","saida":"07:30","inicio":"09:00","local":"SEDE-ALVORADA CVEL","unidade":"I.RIEDI","fim":"16:30"},
+{"data":"2026-03-09","equipe":"2","saida":"07:00","inicio":"09:00","local":"ITAIPULANDIA","unidade":"I.RIEDI","fim":"16:30"},
+{"data":"2026-03-10","equipe":"1","saida":"07:00","inicio":"09:00","local":"SÃO PEDRO DO IGUAÇU","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-03-10","equipe":"2","saida":"07:00","inicio":"09:00","local":"SÃO PEDRO DO IGUAÇU","unidade":"COOATOL","fim":"16:30"},
+{"data":"2026-03-11","equipe":"1","saida":"07:30","inicio":"09:00","local":"SÃO LUIZ DO OESTE","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-03-11","equipe":"2","saida":"07:30","inicio":"09:00","local":"SÃO LUIZ DO OESTE","unidade":"COOATOL","fim":"16:30"},
+{"data":"2026-03-12","equipe":"1","saida":"07:45","inicio":"09:00","local":"TOLEDO","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-03-12","equipe":"2","saida":"07:30","inicio":"09:00","local":"TOLEDO","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-03-13","equipe":"1","saida":"07:30","inicio":"09:00","local":"VILA IPIRANGA","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-03-13","equipe":"2","saida":"07:30","inicio":"09:00","local":"VILA NOVA","unidade":"COOATOL/CVALE","fim":"16:30"},
+{"data":"2026-03-16","equipe":"1","saida":"07:00","inicio":"09:00","local":"S J DAS PALMEIRAS","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-16","equipe":"2","saida":"07:45","inicio":"09:00","local":"M.C.RONDON","unidade":"AGRO BICKEL LTDA","fim":"16:30"},
+{"data":"2026-03-17","equipe":"1","saida":"07:00","inicio":"09:00","local":"SUB-SEDE STA HEL","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-17","equipe":"2","saida":"07:00","inicio":"09:00","local":"SUB-SEDE STA HEL","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-03-18","equipe":"1","saida":"07:00","inicio":"09:00","local":"PORTO MENDES","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-18","equipe":"2","saida":"07:00","inicio":"09:00","local":"PORTO MENDES","unidade":"SOUZA CRUZ","fim":"16:30"},
+{"data":"2026-03-19","equipe":"1","saida":"07:30","inicio":"09:00","local":"MARGARIDA","unidade":"UNID. L S JOÃO","fim":"16:30"},
+{"data":"2026-03-19","equipe":"2","saida":"07:30","inicio":"09:00","local":"MARGARIDA","unidade":"A. HORIZONTE","fim":"16:30"},
+{"data":"2026-03-20","equipe":"1","saida":"07:30","inicio":"09:00","local":"IGUIPORÃ","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-20","equipe":"2","saida":"07:30","inicio":"09:00","local":"IGUIPORÃ","unidade":"AGRICOLA HORIZONTE","fim":"16:30"},
+{"data":"2026-03-23","equipe":"1","saida":"07:15","inicio":"09:00","local":"BELA VISTA","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-03-23","equipe":"2","saida":"07:15","inicio":"09:00","local":"BELA VISTA","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-24","equipe":"1","saida":"07:15","inicio":"09:00","local":"BELA VISTA","unidade":"INTEGRADA","fim":"16:30"},
+{"data":"2026-03-24","equipe":"2","saida":"07:30","inicio":"09:00","local":"GUAIRA","unidade":"INTEGRADA","fim":"16:30"},
+{"data":"2026-03-25","equipe":"1","saida":"07:00","inicio":"09:00","local":"OLIVEIRA CASTRO","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-25","equipe":"2","saida":"07:30","inicio":"09:00","local":"MARACAJU","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-03-26","equipe":"1","saida":"07:30","inicio":"09:00","local":"GUAIRA","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-26","equipe":"2","saida":"07:30","inicio":"09:00","local":"GUAIRA","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-03-27","equipe":"1","saida":"07:30","inicio":"09:00","local":"GUAIRA","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-03-27","equipe":"2","saida":"08:30","inicio":"09:00","local":"BAIRRO CATARINENSE","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-03-30","equipe":"1","saida":"08:00","inicio":"09:00","local":"EXT. EXPER. COPAGRIL","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-30","equipe":"2","saida":"07:00","inicio":"09:00","local":"SÃO CLEMENTE","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-31","equipe":"1","saida":"07:00","inicio":"09:00","local":"ENTRE RIOS","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-03-31","equipe":"2","saida":"07:45","inicio":"09:00","local":"CONCORDIA OESTE","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-04-01","equipe":"1","saida":"07:30","inicio":"09:00","local":"MERCEDES","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-04-01","equipe":"2","saida":"07:00","inicio":"09:00","local":"MERCEDES","unidade":"AGRICOLA ANDREIS","fim":"16:30"},
+{"data":"2026-04-02","equipe":"1","saida":"07:30","inicio":"09:00","local":"MERCEDES","unidade":"AGRIC. HORIZONTE","fim":"16:30"},
+{"data":"2026-04-02","equipe":"2","saida":"07:30","inicio":"09:00","local":"MERCEDES","unidade":"INTEGRADA","fim":"16:30"},
+{"data":"2026-04-06","equipe":"1","saida":"07:00","inicio":"09:00","local":"PAULISTANEA","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-04-07","equipe":"1","saida":"07:30","inicio":"09:00","local":"ALTO PIQUiRI","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-04-08","equipe":"1","saida":"07:15","inicio":"09:00","local":"BRASILANDIA","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-04-09","equipe":"1","saida":"07:30","inicio":"09:00","local":"SÃO FRANCISCO","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-04-10","equipe":"1","saida":"07:30","inicio":"09:00","local":"BRAGANTINA","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-04-13","equipe":"1","saida":"06:30","inicio":"09:00","local":"COLETA ESPECIAL","unidade":"GOIERÊ","fim":"16:30"},
+{"data":"2026-04-13","equipe":"2","saida":"06:30","inicio":"09:00","local":"COLETA ESPECIAL","unidade":"GOIERÊ","fim":"16:30"},
+{"data":"2026-04-14","equipe":"1","saida":"07:15","inicio":"09:00","local":"NOVA AURORA","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-04-14","equipe":"2","saida":"07:15","inicio":"09:00","local":"TUPASSI","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-04-15","equipe":"1","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-04-15","equipe":"2","saida":"07:15","inicio":"09:00","local":"BRASILANDIA","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-04-16","equipe":"1","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-04-16","equipe":"2","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-04-17","equipe":"1","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-04-17","equipe":"2","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-04-20","equipe":"1","saida":"07:30","inicio":"09:00","local":"JESUITAS","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-04-22","equipe":"1","saida":"08:15","inicio":"09:00","local":"ENCANTADO","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-04-22","equipe":"2","saida":"08:15","inicio":"09:00","local":"ENCANTADO","unidade":"I.RIEDI","fim":"16:30"},
+{"data":"2026-04-23","equipe":"1","saida":"08:00","inicio":"09:00","local":"NICE","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-04-23","equipe":"2","saida":"08:00","inicio":"09:00","local":"BARREIRO","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-04-24","equipe":"1","saida":"08:30","inicio":"09:00","local":"COMUM. STO ANT.","unidade":"PAV. COMUNITARIO","fim":"16:30"},
+{"data":"2026-04-24","equipe":"2","saida":"08:00","inicio":"09:00","local":"VILA FLORESTA","unidade":"PAV. COMUNITARIO","fim":"16:30"},
+{"data":"2026-04-27","equipe":"1","saida":"07:45","inicio":"09:00","local":"TOLEDO","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-04-27","equipe":"2","saida":"08:30","inicio":"09:00","local":"CANDEIA","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-04-28","equipe":"1","saida":"08:20","inicio":"09:00","local":"PEROLA","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-04-28","equipe":"2","saida":"08:20","inicio":"09:00","local":"PEROLA","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-04-29","equipe":"1","saida":"08:30","inicio":"09:00","local":"MARIPA","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-04-29","equipe":"2","saida":"08:30","inicio":"09:00","local":"MARIPA","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-04-30","equipe":"1","saida":"08:15","inicio":"09:00","local":"NOVA STA ROSA","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-04-30","equipe":"2","saida":"08:15","inicio":"09:00","local":"SANTA FÉ","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-05-04","equipe":"1","saida":"07:00","inicio":"09:00","local":"PALMITOLANDIA","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-04","equipe":"2","saida":"07:20","inicio":"09:00","local":"PALMITOPOLIS","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-05","equipe":"1","saida":"07:15","inicio":"09:00","local":"JOTAESSE","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-05","equipe":"2","saida":"07:00","inicio":"09:00","local":"UNIVERSO","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-06","equipe":"1","saida":"07:00","inicio":"09:00","local":"CENTRAL STA CRUZ","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-06","equipe":"2","saida":"07:15","inicio":"09:00","local":"CARAJAS","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-07","equipe":"1","saida":"07:30","inicio":"09:00","local":"IRACEMA","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-07","equipe":"2","saida":"07:30","inicio":"09:00","local":"IRACEMA","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-05-11","equipe":"1","saida":"07:30","inicio":"09:00","local":"PATO BRAGADO","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-05-11","equipe":"2","saida":"08:00","inicio":"09:00","local":"EXT. EXPER. COPAGRIL","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-05-12","equipe":"1","saida":"07:45","inicio":"09:00","local":"QUATRO PONTES","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-05-12","equipe":"2","saida":"07:45","inicio":"09:00","local":"QUATRO PONTES","unidade":"AGRIC. HORIZONTE","fim":"16:30"},
+{"data":"2026-05-13","equipe":"1","saida":"08:00","inicio":"09:00","local":"NOVO SARANDI","unidade":"AGRIC. HORIZONTE","fim":"16:30"},
+{"data":"2026-05-13","equipe":"2","saida":"07:20","inicio":"09:00","local":"BOM JARDIM","unidade":"AGRIC. HORIZONTE","fim":"16:30"},
+{"data":"2026-05-14","equipe":"1","saida":"07:20","inicio":"09:00","local":"SÃO ROQUE","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-05-14","equipe":"2","saida":"07:30","inicio":"09:00","local":"CURVADO","unidade":"PAVILH. COMUNITARIO","fim":"16:30"},
+{"data":"2026-05-15","equipe":"1","saida":"08:00","inicio":"09:00","local":"NOVO HORIZONTE","unidade":"PAVILH. COMUNITARIO","fim":"16:30"},
+{"data":"2026-05-15","equipe":"2","saida":"08:00","inicio":"09:00","local":"NOVO TRÊS PASSOS","unidade":"PAVILH. COMUNITARIO","fim":"16:30"},
+{"data":"2026-05-18","equipe":"1","saida":"07:00","inicio":"09:00","local":"PAULISTANEA","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-05-19","equipe":"1","saida":"07:30","inicio":"09:00","local":"ALTO PIQUiRI","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-05-20","equipe":"1","saida":"07:15","inicio":"09:00","local":"BRASILANDIA","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-05-21","equipe":"1","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-05-21","equipe":"2","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-05-22","equipe":"1","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-05-22","equipe":"2","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-05-25","equipe":"1","saida":"07:30","inicio":"09:00","local":"JESUITAS","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-27","equipe":"2","saida":"07:15","inicio":"09:00","local":"FORMOSA","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-28","equipe":"1","saida":"07:15","inicio":"09:00","local":"JOTAESSE","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-05-29","equipe":"1","saida":"07:30","inicio":"09:00","local":"TERRA NOVA","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-05-29","equipe":"2","saida":"07:15","inicio":"09:00","local":"BRASILANDIA","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-06-01","equipe":"1","saida":"07:30","inicio":"09:00","local":"NOVO SOBRADINHO","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-06-01","equipe":"2","saida":"07:30","inicio":"09:00","local":"MARGARIDA","unidade":"UNID. L S JOÃO","fim":"16:30"},
+{"data":"2026-06-02","equipe":"1","saida":"07:20","inicio":"09:00","local":"M.C.RONDON","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-06-02","equipe":"2","saida":"07:45","inicio":"09:00","local":"M.C.RONDON","unidade":"AGRO BICKEL LTDA","fim":"16:30"},
+{"data":"2026-06-03","equipe":"1","saida":"08:00","inicio":"09:00","local":"TERRA ROXA","unidade":"C.VALE","fim":"16:30"},
+{"data":"2026-06-03","equipe":"2","saida":"08:00","inicio":"09:00","local":"TERRA ROXA","unidade":"I.RIEDI","fim":"16:30"},
+{"data":"2026-06-05","equipe":"1","saida":"08:00","inicio":"09:00","local":"SANTA RITA/T. ROXA","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-06-05","equipe":"2","saida":"08:00","inicio":"09:00","local":"SANTA RITA/T. ROXA","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-06-08","equipe":"1","saida":"07:15","inicio":"09:00","local":"BELA VISTA","unidade":"C VALE","fim":"16:30"},
+{"data":"2026-06-08","equipe":"2","saida":"07:15","inicio":"09:00","local":"BELA VISTA","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-06-09","equipe":"1","saida":"07:15","inicio":"09:00","local":"BELA VISTA","unidade":"INTEGRADA","fim":"16:30"},
+{"data":"2026-06-09","equipe":"2","saida":"07:30","inicio":"09:00","local":"GUAIRA","unidade":"INTEGRADA","fim":"16:30"},
+{"data":"2026-06-10","equipe":"1","saida":"07:00","inicio":"09:00","local":"OLIVEIRA CASTRO","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-06-10","equipe":"2","saida":"07:30","inicio":"09:00","local":"MARACAJU","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-06-11","equipe":"1","saida":"07:30","inicio":"09:00","local":"GUAIRA","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-06-11","equipe":"2","saida":"07:30","inicio":"09:00","local":"GUAIRA","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-06-12","equipe":"1","saida":"07:30","inicio":"09:00","local":"GUAIRA","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-06-12","equipe":"2","saida":"08:30","inicio":"09:00","local":"BAIRRO CATARINENSE","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-06-15","equipe":"1","saida":"07:30","inicio":"09:00","local":"SEDE-ALVORADA CVEL","unidade":"I.RIEDI","fim":"16:30"},
+{"data":"2026-06-15","equipe":"2","saida":"07:45","inicio":"09:00","local":"TOLEDO","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-06-16","equipe":"1","saida":"07:30","inicio":"09:00","local":"VILA IPIRANGA","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-06-16","equipe":"2","saida":"07:30","inicio":"09:00","local":"TOLEDO","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-06-17","equipe":"1","saida":"07:00","inicio":"09:00","local":"SÃO PEDRO DO IGUAÇU","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-06-17","equipe":"2","saida":"07:00","inicio":"09:00","local":"SÃO PEDRO DO IGUAÇU","unidade":"COOATOL/ C VALE","fim":"16:30"},
+{"data":"2026-06-18","equipe":"1","saida":"07:30","inicio":"09:00","local":"SÃO LUIZ DO OESTE","unidade":"I. RIEDI","fim":"16:30"},
+{"data":"2026-06-18","equipe":"2","saida":"07:30","inicio":"09:00","local":"SÃO LUIZ DO OESTE","unidade":"COOATOL/C VALE","fim":"16:30"},
+{"data":"2026-06-19","equipe":"1","saida":"08:00","inicio":"09:00","local":"VILA NOVA","unidade":"COOATOL/CVALE","fim":"16:30"},
+{"data":"2026-06-19","equipe":"2","saida":"08:30","inicio":"09:00","local":"CANDEIA","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-06-22","equipe":"1","saida":"07:00","inicio":"09:00","local":"COMUNID. STO ANTONIO","unidade":"SALÃO DA IGREJA","fim":"16:30"},
+{"data":"2026-06-22","equipe":"2","saida":"07:00","inicio":"09:00","local":"COM.S.JOSE/CAFELANDIA","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-06-23","equipe":"1","saida":"07:00","inicio":"09:00","local":"CAMPINA","unidade":"CAFELAND. - SALÃO DA IGREJA","fim":"16:30"},
+{"data":"2026-06-23","equipe":"2","saida":"07:00","inicio":"09:00","local":"CENTRAL STA CRUZ","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-06-24","equipe":"1","saida":"07:15","inicio":"09:00","local":"CARAJAS","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-06-24","equipe":"2","saida":"07:15","inicio":"09:00","local":"FORMOSA","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-06-25","equipe":"1","saida":"07:30","inicio":"09:00","local":"IRACEMA","unidade":"COPACOL","fim":"16:30"},
+{"data":"2026-06-25","equipe":"2","saida":"07:30","inicio":"09:00","local":"IRACEMA","unidade":"I RIEDI","fim":"16:30"},
+{"data":"2026-06-26","equipe":"1","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-06-26","equipe":"2","saida":"08:00","inicio":"09:00","local":"ASSIS CHATEUBRIAND","unidade":"C. VALE","fim":"16:30"},
+{"data":"2026-06-29","equipe":"1","saida":"07:30","inicio":"09:00","local":"MERCEDES","unidade":"COPAGRIL","fim":"16:30"},
+{"data":"2026-06-29","equipe":"2","saida":"07:00","inicio":"09:00","local":"MERCEDES","unidade":"AGRICOLA ANDREIS","fim":"16:30"},
+{"data":"2026-06-30","equipe":"2","saida":"07:30","inicio":"09:00","local":"MERCEDES","unidade":"AGRIC. HORIZONTE","fim":"16:30"},
+{"data":"2026-06-30","equipe":"1","saida":"07:30","inicio":"09:00","local":"MERCEDES","unidade":"INTEGRADA","fim":"16:30"}
+]}</script>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const num = n => n.toLocaleString('pt-BR');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const ico = id => `<svg class="ico"><use href="#${id}"/></svg>`;
+  const perto = (el, fn, margem = '0px') => { const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { o.disconnect(); fn(); } }, {rootMargin: margem}); o.observe(el); };
+
+  /* ---------- entrada dos blocos ---------- */
+  const entra = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('v'); entra.unobserve(e.target); } }), {rootMargin: '0px 0px -9% 0px'});
+  $$('.r').forEach(e => entra.observe(e));
+  const cor = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('v'); cor.unobserve(e.target); } }), {threshold: .3});
+  $$('.fita button').forEach(e => cor.observe(e));
+
+  /* ---------- central aberta ou fechada, na hora de Palotina ---------- */
+  const tz = 'America/Sao_Paulo', agora = new Date();
+  const hoje = new Intl.DateTimeFormat('en-CA', {timeZone: tz}).format(agora);
+  const pt = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: tz, weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false}).formatToParts(agora).map(p => [p.type, p.value]));
+  const min = (+pt.hour % 24) * 60 + +pt.minute, aberta = !['Sat', 'Sun'].includes(pt.weekday) && min >= 480 && min < 1020;
+  $('#luz').classList.toggle('on', aberta);
+  $('#sit-b').textContent = aberta ? 'Aberta até as 17h' : 'Fechada agora';
+  $('#sit-b').nextElementSibling.textContent = aberta ? 'Rodovia PR 364, Km 07. Traçar rota' : 'Abre de segunda a sexta, 8h às 17h';
+  $('#sit-i').style.width = aberta ? (min - 480) / 5.4 + '%' : '0';
+  $('#ano').textContent = hoje.slice(0, 4);
+
+  /* ---------- barra, menu e doca ---------- */
+  $('#gaveta').addEventListener('click', e => { if (e.target.closest('a')) $('#gaveta').hidePopover(); });
+  const itens = $$('a', $('#menu'));
+  const vigia = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) itens.forEach(a => a.classList.toggle('aqui', a.hash === '#' + e.target.id)); }), {rootMargin: '-45% 0px -50% 0px'});
+  $$('main > section').forEach(s => vigia.observe(s));
+  let noInicio = true, noFim = false; const doca = () => $('#doca').classList.toggle('mostra', !noInicio && !noFim);
+  new IntersectionObserver(([e]) => { noInicio = e.isIntersecting; doca(); }, {rootMargin: '-30% 0px 0px 0px'}).observe($('#inicio'));
+  new IntersectionObserver(([e]) => { noFim = e.isIntersecting; doca(); }, {rootMargin: '0px 0px -30% 0px'}).observe($('#contato'));
+
+  /* luz que segue o ponteiro nos cartões coloridos */
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) $$('.peca').forEach(p => p.addEventListener('pointermove', e => { const r = p.getBoundingClientRect(); p.style.setProperty('--mx', e.clientX - r.left + 'px'); p.style.setProperty('--my', e.clientY - r.top + 'px'); }));
+
+  /* ---------- números que contam ---------- */
+  $$('[data-ate]').forEach(el => { if (parado) return; const ate = +el.dataset.ate; perto(el, () => { const t0 = performance.now(); const f = t => { const p = Math.min(1, (t - t0) / 1500); el.textContent = num(Math.round(ate * (1 - (1 - p) ** 4))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }, '0px 0px -12% 0px'); });
+
+  /* ---------- painel de impacto ----------
+     ANOS = quilos por ano, a partir de 2002. MATERIAIS = quilos acumulados. */
+  const ANOS = [24500, 254670, 295356, 359239, 358261, 377560, 493065, 713268, 666580, 664960, 703000, 774000, 860971, 982709, 957077, 818536, 893456, 825470, 1058990, 1014978, 938674, 941167, 1055537, 1118738];
+  const MATERIAIS = [['Baldes', 6860305, '#0FA595'], ['Galões', 3430152, '#E8674A'], ['Papelão', 2915630, '#2F8FE8'], ['Embalagens de litro', 2401107, '#C98A00'], ['Contaminadas', 1372061, '#9B72E0'], ['Metal', 171508, '#5FA02E']];
+  const A0 = 2002, N = ANOS.length, ton = v => (v / 1000).toLocaleString('pt-BR', {maximumFractionDigits: v < 1e5 ? 1 : 0});
+  // curva suave que nunca passa dos pontos reais (interpolação monotônica)
+  const curva = p => {
+    const n = p.length, d = [], m = [];
+    for (let i = 0; i < n - 1; i++) d[i] = (p[i + 1][1] - p[i][1]) / (p[i + 1][0] - p[i][0]);
+    m[0] = d[0]; m[n - 1] = d[n - 2];
+    for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]);
+    let s = `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;
+    for (let i = 0; i < n - 1; i++) { const h = (p[i + 1][0] - p[i][0]) / 3; s += `C${(p[i][0] + h).toFixed(1)} ${(p[i][1] + m[i] * h).toFixed(1)} ${(p[i + 1][0] - h).toFixed(1)} ${(p[i + 1][1] - m[i + 1] * h).toFixed(1)} ${p[i + 1][0].toFixed(1)} ${p[i + 1][1].toFixed(1)}`; }
+    return s;
+  };
+  { const l = curva(ANOS.map((v, i) => [i / (N - 1) * 300, 44 - v / 1118738 * 40]));
+    $('#mini').innerHTML = `<path d="${l}L300 46L0 46Z" fill="rgba(255,176,46,.3)"/><path d="${l}" fill="none" stroke="#FFB02E" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`; }
+
+  {
+    let ac = 0; const SOMA = ANOS.map(v => ac += v), graf = $('#graf'), svg = $('svg', graf), dica = $('#dica');
+    const MODOS = {ano: {v: ANOS, max: 1200000, t: [0, 300000, 600000, 900000, 1200000]}, soma: {v: SOMA, max: 18000000, t: [0, 6000000, 12000000, 18000000]}};
+    let modo = 'ano', y = MODOS.ano.v.map(v => v / MODOS.ano.max), W = 0, H = 0, sel = -1, anima = 0;
+    const E = 50, D = 14, T = 14, B = 34, px = i => E + i / (N - 1) * (W - E - D), py = f => T + (1 - f) * (H - T - B);
+    svg.innerHTML = `<defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2AD0C1" stop-opacity=".55"/><stop offset="1" stop-color="#2AD0C1" stop-opacity="0"/></linearGradient><clipPath id="gC"><rect id="gR" x="-20" y="-20" height="900" width="0"/></clipPath></defs><g id="gE"></g><g clip-path="url(#gC)"><path id="gF" fill="url(#gA)"/><path id="gB" fill="none" stroke="#2AD0C1" stroke-opacity=".22" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path id="gL" fill="none" stroke="#3FE0D0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><line class="cursor" id="gK" visibility="hidden"/><circle id="gP" r="7" fill="#FFB02E" stroke="#082A33" stroke-width="3"/>`;
+    const eixo = () => {
+      const passo = W < 520 ? 4 : 2;
+      $('#gE').innerHTML = MODOS[modo].t.map(v => { const q = py(v / MODOS[modo].max); return `<line class="grid" x1="${E}" x2="${W - D}" y1="${q}" y2="${q}"/><text x="${E - 9}" y="${q + 4}" text-anchor="end">${num(v / 1000)}</text>`; }).join('')
+        + ANOS.map((_, i) => (N - 1 - i) % passo ? '' : `<text x="${px(i)}" y="${H - 8}" text-anchor="${i === N - 1 ? 'end' : 'middle'}" ${i === N - 1 ? `dx="${D}"` : ''}>${A0 + i}</text>`).join('');
+    };
+    const pinta = () => {
+      const l = curva(y.map((f, i) => [px(i), py(f)]));
+      $('#gL').setAttribute('d', l); $('#gB').setAttribute('d', l); $('#gF').setAttribute('d', `${l}L${px(N - 1)} ${py(0)}L${px(0)} ${py(0)}Z`);
+      const i = sel < 0 ? N - 1 : sel, P = $('#gP'), K = $('#gK');
+      P.setAttribute('cx', px(i)); P.setAttribute('cy', py(y[i]));
+      K.setAttribute('visibility', sel < 0 ? 'hidden' : 'visible'); K.setAttribute('x1', px(i)); K.setAttribute('x2', px(i)); K.setAttribute('y1', T); K.setAttribute('y2', py(0));
+    };
+    const mede = () => { const r = svg.getBoundingClientRect(); if (!r.width) return; W = r.width; H = r.height; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); eixo(); pinta(); if (pronto) $('#gR').setAttribute('width', W + 40); };
+    let pronto = parado;
+    const marca = i => {
+      if (i === sel) return; sel = i; pinta();
+      dica.style.opacity = i < 0 ? 0 : 1; if (i < 0) return;
+      const d = i ? ANOS[i] - ANOS[i - 1] : 0, txt = modo === 'ano' ? (i ? `${d < 0 ? 'Queda' : 'Alta'} de ${ton(Math.abs(d))} t sobre ${A0 + i - 1}` : 'Primeiro ano') : `Desde 2002`;
+      dica.innerHTML = `${A0 + i}<b>${ton(MODOS[modo].v[i])} t</b>${txt}`;
+      const w = dica.offsetWidth, h = dica.offsetHeight, x = Math.max(0, Math.min(W - w, px(i) - w / 2)), q = py(y[i]) - h - 18;
+      dica.style.transform = `translate(${x}px,${q < -30 ? py(y[i]) + 20 : q}px)`;
+      $('#g-fala').textContent = `${A0 + i}: ${ton(MODOS[modo].v[i])} toneladas. ${txt}`;
+    };
+    const qual = e => Math.max(0, Math.min(N - 1, Math.round((e.clientX - graf.getBoundingClientRect().left - E) / (W - E - D) * (N - 1))));
+    graf.addEventListener('pointermove', e => marca(qual(e))); graf.addEventListener('pointerdown', e => marca(qual(e)));
+    graf.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') marca(-1); }); graf.addEventListener('blur', () => marca(-1));
+    graf.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (d) { e.preventDefault(); marca(Math.max(0, Math.min(N - 1, (sel < 0 ? N - 1 : sel + d)))); } if (e.key === 'Escape') marca(-1); });
+    $('#troca').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || b.dataset.modo === modo) return;
+      modo = b.dataset.modo; marca(-1); $('#troca').classList.toggle('dois', modo === 'soma'); $$('button', $('#troca')).forEach(x => x.setAttribute('aria-pressed', x === b)); eixo();
+      const de = [...y], pa = MODOS[modo].v.map(v => v / MODOS[modo].max), t0 = performance.now(); cancelAnimationFrame(anima);
+      const f = t => { const p = parado ? 1 : Math.min(1, (t - t0) / 800), k = 1 - (1 - p) ** 4; y = de.map((a, i) => a + (pa[i] - a) * k); pinta(); if (p < 1) anima = requestAnimationFrame(f); }; anima = requestAnimationFrame(f);
+    });
+    new ResizeObserver(mede).observe(svg);
+    // a linha se desenha da esquerda para a direita quando aparece
+    $('#gP').style.cssText = 'transition:opacity .5s;opacity:' + (parado ? 1 : 0);
+    if (!parado) perto(graf, () => { const t0 = performance.now(), f = t => { const p = Math.min(1, (t - t0) / 1900), k = p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2; $('#gR').setAttribute('width', (W + 40) * k); if (p < 1) requestAnimationFrame(f); else { pronto = true; $('#gP').style.opacity = 1; } }; requestAnimationFrame(f); }, '0px 0px -25% 0px');
+  }
+  {
+    const soma = MATERIAIS.reduce((a, m) => a + m[1], 0), R = 42, C = 2 * Math.PI * R, pct = v => (v / soma * 100).toLocaleString('pt-BR', {maximumFractionDigits: 0}) + '%', ro = $('#rosca'), leg = $('#leg'); let ini = 0;
+    ro.innerHTML = `<svg viewBox="0 0 104 104" aria-hidden="true">${MATERIAIS.map(([, v, c], i) => { const t = v / soma * C, u = Math.max(.6, t - 1), g = ini / C * 360; ini += t; return `<circle cx="52" cy="52" r="${R}" stroke="${c}" stroke-dasharray="${u} ${C}" stroke-dashoffset="${parado ? 0 : u}" style="transition-delay:${i * 110}ms,0s,0s" transform="rotate(${g} 52 52)"/>`; }).join('')}</svg><div></div>`;
+    const meio = $('div', ro), cs = $$('circle', ro), foco = i => { ro.classList.toggle('foco', i >= 0); cs.forEach((c, k) => c.classList.toggle('on', k === i)); meio.innerHTML = i < 0 ? `<b>${ton(soma)}</b>toneladas` : `<b>${pct(MATERIAIS[i][1])}</b>${ton(MATERIAIS[i][1])} t`; };
+    leg.innerHTML = MATERIAIS.map(([n, v, c]) => `<li tabindex="0" style="--c:${c}"><i></i>${n}<b>${pct(v)}</b></li>`).join('');
+    $$('li', leg).forEach((l, i) => { ['pointerenter', 'focus'].forEach(t => l.addEventListener(t, () => foco(i))); ['pointerleave', 'blur'].forEach(t => l.addEventListener(t, () => foco(-1))); });
+    foco(-1); perto(ro, () => cs.forEach(c => c.setAttribute('stroke-dashoffset', 0)), '0px 0px -20% 0px');
+    const med = [0, 8, 16].map(i => ANOS.slice(i, i + 8).reduce((a, b) => a + b) / 8);
+    $('#pers').innerHTML = med.map((m, i) => `<li><span>${A0 + i * 8} a ${A0 + i * 8 + 7}</span><div><i style="--w:${m / 10000}%;--n:${i}"></i></div><b>${ton(m)} t</b></li>`).join('');
+    const ls = ANOS.map((v, i) => `<tr><td>${A0 + i}</td><td>${num(v)}</td></tr>`), tab = (a, b, l) => `<table><thead><tr><th>${a}</th><th>${b}</th></tr></thead><tbody>${l.join('')}</tbody></table>`;
+    $('#tabela').innerHTML = `<div class="tabela-cols">${[0, 12].map(a => tab('Ano', 'Quilos', ls.slice(a, a + 12))).join('')}${tab('Material', 'Quilos', MATERIAIS.map(([n, v]) => `<tr><td>${n}</td><td>${num(v)}</td></tr>`))}</div>`;
+  }
+
+  /* ---------- etapas: o cartão de trás recua quando o próximo chega ---------- */
+  if (!parado) {
+    const lis = $$('#pilha li'), cs = lis.map(l => $('.cartao', l)); let ve = false, ped = 0;
+    const mede = () => { ped = 0; const t = lis.map(l => l.getBoundingClientRect().top), h = lis[0].offsetHeight; cs.forEach((c, i) => { let k = 0; for (let j = i + 1; j < t.length; j++) k += Math.max(0, Math.min(1, 1 - (t[j] - t[i]) / h)); c.style.transform = k ? `scale(${(1 - k * .022).toFixed(4)})` : ''; }); };
+    new IntersectionObserver(([e]) => { ve = e.isIntersecting; }).observe($('#pilha'));
+    addEventListener('scroll', () => { if (ve && !ped) ped = requestAnimationFrame(mede); }, {passive: true});
+  }
+
+  /* ---------- tríplice lavagem: passa uma vez sozinha, depois obedece ao toque ---------- */
+  {
+    const tq = $('#tanque'), bs = $$('#passos button'), nomes = ['Esvaziar', 'Agitar', 'Repetir 3 vezes', 'Perfurar']; let tempo = 0;
+    const vai = i => { tq.dataset.p = i + 1; $('#selo').textContent = nomes[i]; bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); };
+    bs.forEach((b, i) => b.addEventListener('click', () => { clearInterval(tempo); vai(i); }));
+    new IntersectionObserver(([e]) => tq.classList.toggle('ve', e.isIntersecting)).observe(tq);
+    if (!parado) perto(tq, () => { let i = 0; tempo = setInterval(() => { vai(++i); if (i === 3) clearInterval(tempo); }, 3600); }, '0px 0px -35% 0px');
+  }
+
+  /* ---------- calendário ---------- */
+  {
+    const CAL = JSON.parse($('#calData').textContent), pequenas = new Set(['do', 'da', 'das', 'de', 'dos', 'e']);
+    const CERTO = {'ASSIS CHATEUBRIAND': 'Assis Chateaubriand', 'M.C.RONDON': 'Marechal Cândido Rondon', 'S J DAS PALMEIRAS': 'São José das Palmeiras', 'BRASILANDIA': 'Brasilândia', 'GUAIRA': 'Guaíra', 'MARIPA': 'Maripá', 'NOVA STA ROSA': 'Nova Santa Rosa'};
+    const nome = s => CERTO[s] || s.toLowerCase().replace(/(^|[\s\-/.])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).split(' ').map((w, i) => i && pequenas.has(w.toLowerCase()) ? w.toLowerCase() : w).join(' ');
+    const limpa = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const todos = CAL.itens.map(i => ({...i, cidade: nome(i.local), chave: limpa(`${i.local} ${nome(i.local)} ${i.unidade}`)}));
+    const porDia = todos.reduce((a, i) => ((a[i.data] ||= []).push(i), a), {}), dias = Object.keys(porDia).sort(), futuros = dias.filter(d => d >= hoje), prox = futuros[0];
+    const dt = iso => { const [a, m, d] = iso.split('-').map(Number); return new Date(a, m - 1, d); }, iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, 0)}-${String(d.getDate()).padStart(2, 0)}`;
+    const fmt = (i, o) => dt(i).toLocaleDateString('pt-BR', o), cap = s => s[0].toUpperCase() + s.slice(1);
+    const est = {q: '', mes: '', dia: '', passadas: false, lim: 8};
+    $('#cal-sub').textContent = `${CAL.semestre}: ${todos.length} atendimentos em ${new Set(todos.map(i => i.local)).size} localidades. Encontre a data e o local mais perto de você.`;
+    const aviso = $('#cal-aviso');
+    if (prox) {
+      const quando = cap(fmt(prox, {weekday: 'long', day: 'numeric', month: 'long'}));
+      aviso.innerHTML = `${ico('i-truck')}<div><b>${prox === hoje ? 'Hoje' : 'Próximo recolhimento: ' + quando}</b><p>${porDia[prox].map(i => `${esc(i.cidade)}, ${esc(i.unidade)}, das ${esc(i.inicio)} às ${esc(i.fim)}`).join('<br>')}</p></div>`;
+      $('#proximo b').textContent = porDia[prox][0].cidade; $('#proximo > span').textContent = `Próximo posto: ${quando}`;
+    } else aviso.innerHTML = `${ico('i-cal')}<div><b>As datas do ${esc(CAL.semestre)} já foram concluídas.</b><p>O próximo calendário será publicado aqui. Enquanto isso, a central em Palotina recebe de segunda a sexta.</p></div><a class="bt bt-tinta bt-p" href="https://api.whatsapp.com/send?phone=554436491417&text=${encodeURIComponent('Olá! Gostaria de saber as próximas datas de recolhimento itinerante da ARDEFA.')}" target="_blank" rel="noopener">Perguntar próximas datas</a>`;
+
+    /* quadro do semestre: uma coluna por semana, de segunda a sexta */
+    const c0 = dt(dias[0]); c0.setDate(c0.getDate() - (c0.getDay() + 6) % 7);
+    const sem = Math.floor((dt(dias.at(-1)) - c0) / 6048e5 + .01) + 1, calor = $('#calor'); calor.style.setProperty('--s', sem);
+    let h = ['Seg', '', 'Qua', '', 'Sex'].map((d, i) => d && `<span style="grid-area:${i + 2}/1">${d}</span>`).join(''), mAnt = -1;
+    for (let s = 0; s < sem; s++) for (let d = 0; d < 5; d++) {
+      const x = new Date(c0); x.setDate(x.getDate() + s * 7 + d); const k = iso(x), n = Math.min(2, (porDia[k] || []).length);
+      if (!d && x.getMonth() !== mAnt) { mAnt = x.getMonth(); h += `<span style="grid-area:1/${s + 2}/2/${Math.min(sem + 2, s + 5)}">${cap(x.toLocaleDateString('pt-BR', {month: 'short'}).replace('.', ''))}</span>`; }
+      h += `<button type="button" style="grid-area:${d + 2}/${s + 2}" data-n="${n}" ${n ? `data-d="${k}" aria-pressed="false" title="${fmt(k, {day: 'numeric', month: 'long'})}: ${esc(porDia[k].map(i => i.cidade).join(' e '))}" aria-label="${fmt(k, {day: 'numeric', month: 'long'})}: ${esc(porDia[k].map(i => i.cidade).join(' e '))}"` : 'disabled aria-hidden="true"'}></button>`;
+    }
+    calor.innerHTML = h;
+    $('#resumo').innerHTML = [[dias.length, 'dias de rota'], [todos.length, 'atendimentos'], [new Set(todos.map(i => i.local)).size, 'localidades']].map(([n, r]) => `<div><b>${n}</b><span>${r}</span></div>`).join('');
+    const cont = Object.entries(todos.reduce((a, i) => (a[i.cidade] = (a[i.cidade] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    $('#tops').innerHTML = cont.map(([c, n], i) => `<button type="button" data-c="${esc(c)}"><span>${esc(c)}</span><b>${n}</b><div><i style="--w:${n / cont[0][1] * 100}%;--n:${i}"></i></div></button>`).join('');
+
+    const meses = $('#cal-meses'), lista = $('#cal-lista'), mais = $('#cal-mais'), q = $('#cal-q');
+    meses.innerHTML = ['', ...new Set(dias.map(d => d.slice(0, 7)))].map(m => `<button type="button" data-m="${m}">${m ? cap(fmt(m + '-01', {month: 'long'})) : 'Todos'}</button>`).join('');
+    const pinta = () => {
+      const filtrando = est.q || est.mes || est.dia;
+      const linhas = dias.filter(d => (est.passadas || filtrando || d >= hoje) && d.startsWith(est.dia || est.mes)).map(d => [d, porDia[d].filter(i => i.chave.includes(est.q))]).filter(l => l[1].length);
+      const n = linhas.reduce((a, l) => a + l[1].length, 0), corte = linhas.slice(0, est.lim);
+      $$('button', meses).forEach(b => b.setAttribute('aria-pressed', !est.dia && b.dataset.m === est.mes)); $$('[data-d]', calor).forEach(b => b.setAttribute('aria-pressed', b.dataset.d === est.dia));
+      $('#cal-conta').textContent = filtrando || n ? `${n} atendimento${n === 1 ? '' : 's'}${filtrando && n && linhas.every(l => l[0] < hoje) ? ' já realizados neste semestre. Use como referência de local e horário.' : ''}` : '';
+      mais.hidden = !(corte.length < linhas.length || (!n && !filtrando)); mais.textContent = n ? 'Mostrar mais datas' : 'Ver as datas já realizadas';
+      lista.innerHTML = corte.map(([d, l]) => `<article class="dia${d === prox ? ' prox' : ''}"><div class="dia-data"><b>${d.slice(8)}</b><span>${fmt(d, {month: 'long'})}</span><em>${d === hoje ? 'Hoje' : cap(fmt(d, {weekday: 'long'}))}${d === prox && d !== hoje ? ', próximo' : d < hoje ? ', realizado' : ''}</em></div><div>${l.map(i => `<div class="posto"><b>${esc(i.cidade)}</b><span>${esc(i.unidade)}</span><span>${esc(i.inicio)} às ${esc(i.fim)}, equipe ${esc(i.equipe)}</span></div>`).join('')}</div></article>`).join('') || (filtrando ? `<p class="cal-vazio">Nenhum atendimento encontrado. Confira o nome do município ou escolha “Todos”.</p>` : '');
+    };
+    const mostra = () => $('#cal-conta').scrollIntoView({block: 'center', behavior: parado ? 'auto' : 'smooth'});
+    calor.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; Object.assign(est, {dia: est.dia === b.dataset.d ? '' : b.dataset.d, mes: '', q: '', lim: 8}); q.value = ''; pinta(); if (est.dia) mostra(); });
+    $('#tops').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; q.value = b.dataset.c; Object.assign(est, {q: limpa(b.dataset.c), dia: '', mes: '', lim: 8}); pinta(); mostra(); });
+    meses.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; Object.assign(est, {mes: b.dataset.m, dia: '', lim: 8}); pinta(); });
+    let esp; q.addEventListener('input', () => { clearTimeout(esp); esp = setTimeout(() => { Object.assign(est, {q: limpa(q.value.trim()), dia: '', lim: 8}); pinta(); }, 120); });
+    mais.addEventListener('click', () => { if (!est.passadas && !futuros.length && !est.q && !est.mes) est.passadas = true; else est.lim += 10; pinta(); });
+    let antes; addEventListener('beforeprint', () => { antes = {...est}; Object.assign(est, {lim: 999, passadas: est.passadas || !futuros.length}); pinta(); });
+    addEventListener('afterprint', () => { if (antes) { Object.assign(est, antes); antes = null; pinta(); } });
+    $('#cal-print').addEventListener('click', () => print());
+    pinta();
+  }
+
+  /* ---------- fotos ---------- */
+  const fita = $('#fita'), setas = $$('.setas button'), foto = $('#foto'), fotos = $$('button', fita); let qf = 0;
+  fita.addEventListener('scroll', () => { setas[0].disabled = fita.scrollLeft < 8; setas[1].disabled = fita.scrollLeft + fita.clientWidth > fita.scrollWidth - 8; }, {passive: true});
+  setas.forEach(b => b.addEventListener('click', () => fita.scrollBy({left: b.dataset.vai * fita.clientWidth * .7, behavior: parado ? 'auto' : 'smooth'})));
+  const abre = i => { qf = (i + fotos.length) % fotos.length; const im = $('img', fotos[qf]); $('#foto-img').src = im.src; $('#foto-img').alt = im.alt; $('#foto-leg').textContent = `${im.alt}, ${qf + 1} de ${fotos.length}`; };
+  fita.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { abre(fotos.indexOf(b)); foto.showModal(); } });
+  $$('[data-dir]', foto).forEach(b => b.addEventListener('click', () => abre(qf + +b.dataset.dir)));
+  $('.foto-x').addEventListener('click', () => foto.close()); foto.addEventListener('click', e => { if (e.target === foto) foto.close(); });
+  foto.addEventListener('keydown', e => { if (e.key === 'ArrowRight') abre(qf + 1); if (e.key === 'ArrowLeft') abre(qf - 1); });
+
+  /* ---------- mapa e rota no aplicativo do aparelho ---------- */
+  const GEO = '-24.2507266,-53.8703575', apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  if (apple) $$('[data-rota]').forEach(a => a.href = `https://maps.apple.com/?daddr=${GEO}&q=ARDEFA&dirflg=d`);
+  const melhor = $(`[data-app="${apple ? 'apple' : 'google'}"]`); melhor.classList.add('melhor'); melhor.parentElement.prepend(melhor);
+  perto($('#mapa'), () => { const f = document.createElement('iframe'); f.src = `https://maps.google.com/maps?q=${GEO}&z=15&hl=pt-BR&output=embed`; f.title = 'Mapa: central da ARDEFA em Palotina-PR'; f.referrerPolicy = 'no-referrer-when-downgrade'; $('#mapa-espera').replaceWith(f); }, '500px 0px');
+})();
+</script>
+</body>
+</html>
