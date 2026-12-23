@@ -13,8 +13,9 @@ Remodelagem do site institucional da **ARDEFA** (Associação Regional Oeste Par
 | V2 | `index.html` (raiz) | Repaginada de 19/12/2026 |
 | V3 | `v3/` | Nova roupagem de 23/12/2026: vidro, cores do dia no campo, painel de impacto com gráficos animados |
 | V4 | `v4/` | A versão anterior à V2 (29/11/2026), recuperada da etiqueta `v1-previa` |
+| V5 | `v5/` | Mescla de 23/12/2026: abertura, equipe e presidente da V4 com painel, etapas, lavagem e calendário da V3 |
 
-V3 e V4 usam as imagens de `assets/`: não apagar nem renomear essa pasta. Cada versão tem o próprio calendário e os próprios números; ao atualizar um dado, atualizar na versão escolhida.
+V3, V4 e V5 usam as imagens de `assets/`, e a V5 usa também `v3/img/` e `v3/fontes/`: não apagar nem renomear essas pastas. Cada versão tem o próprio calendário e os próprios números; ao atualizar um dado, atualizar na versão escolhida.
 
 ## Estrutura
 
