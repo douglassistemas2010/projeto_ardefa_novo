@@ -217,7 +217,10 @@ p{text-wrap:pretty}
 .rosca{position:relative;width:min(100%,250px);margin:18px auto 20px}
 .rosca svg{transform:rotate(-90deg)}
 .rosca circle{fill:none;stroke-width:15;transition:stroke-dashoffset 1.3s var(--sai),opacity .3s,stroke-width .3s}
-.rosca.foco circle{opacity:.25}.rosca.foco circle.on{opacity:1;stroke-width:18}
+.rosca.foco circle{opacity:.25}.rosca.foco circle.on{opacity:1;stroke-width:20;filter:drop-shadow(0 0 5px currentColor)}
+.rosca svg{overflow:visible}.rosca circle:not(.raio){cursor:pointer;pointer-events:stroke}.rosca > div{pointer-events:none}
+.rosca .raio,.rosca.foco .raio{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:.95;pointer-events:none;transform-origin:52px 52px;filter:drop-shadow(0 0 3px #fff)}
+.rosca > div b{animation:sobe .5s var(--sai)}
 .rosca div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.25;color:#D5E9E8;font-size:.9375rem}
 .rosca div b{font:500 2.1rem/1.1 var(--tit);letter-spacing:-.05em;color:#fff}
 .leg{margin-top:auto}
@@ -316,7 +319,24 @@ p{text-wrap:pretty}
 .meses{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .meses button{min-height:48px;padding:0 17px;border:0;border-radius:99px;background:none;white-space:nowrap;font-weight:500;transition:background-color .2s}
 .meses button:hover{background:rgba(6,38,43,.07)}.meses button[aria-pressed=true]{background:var(--tinta);color:#fff}
-.cal-conta{margin:18px 6px 4px;color:var(--tinta-2);min-height:1.6em}
+.cal-conta{margin:22px 6px 14px;color:var(--tinta-2)}.cal-conta:empty{display:none}
+.onde{margin-top:18px;padding:clamp(20px,3vw,44px)}
+.onde h3{font-size:clamp(1.5rem,3vw,2.4rem);font-weight:500;letter-spacing:-.04em;line-height:1.1}.onde > p{margin-top:8px;color:var(--tinta-2);font-size:1.125rem}
+.onde .busca{display:block;margin-top:22px;padding:6px;background:#fff;border:2px solid rgba(6,38,43,.2)}.onde .busca input{height:60px;font-size:1.25rem}.onde .busca .ico{width:26px;height:26px}
+.cidades{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.cidades button{min-height:48px;padding:0 20px;border:1px solid rgba(6,38,43,.16);border-radius:99px;background:#fff;font-weight:600;transition:background-color .25s,color .25s,transform .35s var(--sai)}
+.cidades button:hover{border-color:var(--agua-f)}.cidades button:active{transform:scale(.96)}.cidades button[aria-pressed=true]{background:var(--agua-f);border-color:var(--agua-f);color:#fff}
+.cidades .todas{background:none;border-style:dashed}
+.por-mes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:20px;padding-top:16px;border-top:1px solid var(--linha)}.por-mes > span{color:var(--tinta-2)}
+.resposta{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;margin-top:18px;padding:clamp(20px,2.4vw,32px);border-radius:32px;color:#fff;background:radial-gradient(70% 130% at 100% 0,#00A99D,transparent 75%),linear-gradient(150deg,#0B3B34,#0E5148);animation:sobe .6s var(--sai)}
+.resposta[hidden]{display:none}.resposta > .ico{width:44px;height:44px}.resposta b{display:block;font:500 clamp(1.25rem,2.2vw,1.8rem)/1.2 var(--tit);letter-spacing:-.035em}.resposta p{margin-top:6px;color:#D9EFEC}
+.folhas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.folha{display:grid;grid-template-columns:86px 1fr;gap:18px;align-items:center;padding:14px;border-radius:26px;background:#fff;box-shadow:0 22px 44px -36px rgba(6,58,64,.8);animation:sobe .6s calc(var(--n)*50ms) var(--sai) both}
+.folha-d{align-self:stretch;display:grid;grid-template-rows:auto 1fr;border-radius:17px;overflow:hidden;text-align:center;background:#EAF5F3}
+.folha-d span{padding:5px 0;background:var(--agua-f);color:#fff;font-size:.875rem;font-weight:600}.folha-d b{display:grid;place-items:center;padding:8px 0 10px;font:500 2.5rem/1 var(--tit);letter-spacing:-.05em}
+.folha h4{margin:0;font:600 1.1875rem/1.25 var(--tit);letter-spacing:-.03em}.folha p{line-height:1.45;color:var(--tinta-2)}.folha p strong{color:var(--tinta);font-weight:600}
+.folha.foi .folha-d span{background:#5B7478}.folha.prox{box-shadow:0 0 0 3px var(--sol),0 22px 44px -36px rgba(6,58,64,.8)}.folha.prox .folha-d span{background:var(--sol);color:#2A1A00}
+.sem-num{margin-top:28px;padding:8px clamp(18px,2.2vw,32px);border-radius:26px}.sem-num summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;font-weight:600;cursor:pointer;list-style:none}.sem-num summary::-webkit-details-marker{display:none}.sem-num summary::after{content:"";width:9px;height:9px;margin-right:8px;border:solid var(--agua-f);border-width:0 2.5px 2.5px 0;rotate:45deg;transition:rotate .4s var(--sai)}.sem-num[open] summary::after{rotate:225deg}.sem-num .calor{max-width:640px}.sem-num .resumo{padding-bottom:22px}
 .dia{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--linha);padding:18px 6px}
 .dia-data{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;align-content:flex-start}
 .dia-data b{font:500 2.1rem/1 var(--tit);letter-spacing:-.05em}
@@ -344,6 +364,23 @@ p{text-wrap:pretty}
 @supports (animation-timeline:view()){.linha::after{animation:cresce linear both;animation-timeline:view();animation-range:entry 70% cover 55%}@keyframes cresce{from{transform:scaleX(0)}}}
 .linha b{display:block;font:400 clamp(1.9rem,3.2vw,3rem)/1 var(--tit);letter-spacing:-.06em}
 .linha span{display:block;margin-top:10px;color:var(--tinta-2);line-height:1.45}
+.saga{position:relative;display:grid;gap:clamp(34px,4.6vw,64px)}
+.saga::before,.saga::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;border-radius:4px;background:rgba(6,38,43,.1)}
+.saga::after{background:linear-gradient(var(--agua),#3B9A48 45%,var(--sol) 78%,var(--coral));transform-origin:50% 0}
+@supports (animation-timeline:view()){.saga::after{animation:desce linear both;animation-timeline:view();animation-range:entry 60% exit 10%}@keyframes desce{from{transform:scaleY(0)}}}
+.saga li{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(64px,9vw,150px);align-items:center}
+.saga li::before{content:"";position:absolute;z-index:2;left:50%;top:50%;width:24px;height:24px;margin:-12px;border-radius:50%;background:#fff;border:6px solid var(--agua-f);box-shadow:0 0 0 8px rgba(0,169,157,.16)}
+.saga li:nth-child(even) .cap-m{order:2;justify-content:flex-start}
+.saga li:nth-child(even) .cap-t{text-align:right;justify-items:end}
+.cap-t{display:grid;gap:8px}.cap-t b{font:500 clamp(3.6rem,8.4vw,8rem)/.9 var(--tit);letter-spacing:-.075em;color:transparent;background:linear-gradient(120deg,var(--agua-f),#3B9A48);-webkit-background-clip:text;background-clip:text;padding-right:.08em}
+.cap-t h3{font-size:clamp(1.35rem,2.2vw,1.9rem);font-weight:500;letter-spacing:-.04em}.cap-t p{max-width:46ch;color:var(--tinta-2);font-size:1.0938rem}
+.cap-m{display:flex;align-items:center;justify-content:flex-end;gap:20px}.cap-m span{font:500 clamp(1.4rem,2.6vw,2.2rem)/1 var(--tit);letter-spacing:-.05em;white-space:nowrap}
+.galao-h{flex:none;width:clamp(96px,11vw,150px);height:auto}.galao-a{transform:translateY(150px);transition:transform 2s .25s var(--sai)}.v .galao-a{transform:translateY(var(--y))}
+.cap-b{width:clamp(130px,17vw,220px)}.cap-f{width:min(100%,460px);border-radius:28px;box-shadow:0 34px 60px -40px rgba(6,38,43,.8)}
+.sub-h{font-size:1.5rem;font-weight:500;margin-top:clamp(60px,7vw,100px)}
+.hoje-n{display:grid;grid-template-columns:repeat(6,1fr);margin-top:22px;border-block:1px solid var(--linha)}
+.hoje-n li{padding:24px 18px}.hoje-n li + li{border-left:1px solid var(--linha)}.hoje-n b{display:block;font:500 clamp(2.2rem,3.8vw,3.5rem)/1 var(--tit);letter-spacing:-.06em}.hoje-n span{display:block;margin-top:9px;color:var(--tinta-2);line-height:1.4}
+.apoio{margin-top:22px;color:var(--tinta-2);max-width:80ch}.apoio strong{color:var(--tinta)}
 .gest{display:grid;grid-template-columns:.85fr 1.6fr;gap:16px;margin-top:26px}
 .atual{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:6px;min-height:380px;padding:32px;border-radius:32px;color:#fff;background:radial-gradient(70% 60% at 100% 0,#00A99D,transparent 75%),linear-gradient(160deg,#0B3B34,#0E5148)}
 .atual .anel{position:relative;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;margin-bottom:auto;font:600 2.2rem var(--tit);letter-spacing:-.04em;background:rgba(255,255,255,.1)}
@@ -360,6 +397,9 @@ p{text-wrap:pretty}
 .logos{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
 .logos li{display:grid;place-items:center;aspect-ratio:1.35;padding:10px;border-radius:22px;background:#fff;box-shadow:0 16px 34px -28px rgba(6,58,64,.8)}
 .logos img{width:min(100%,140px);transition:transform .5s var(--sai)}.logos li:hover img{transform:scale(1.09)}
+.logos a{display:grid;place-items:center;width:100%;height:100%;border-radius:16px}
+.logos li.salta{animation:salta 1.25s var(--sai);z-index:2}
+@keyframes salta{0%,100%{translate:0 0;scale:1;rotate:0deg}28%{translate:0 -20px;scale:1.13;rotate:-3deg}50%{translate:0 3px;scale:.98;rotate:1deg}68%{translate:0 -7px;scale:1.03;rotate:0deg}84%{translate:0 0;scale:1}}
 .planeta{position:relative;overflow:hidden;border-radius:40px;margin-top:clamp(50px,6vw,90px);padding:clamp(12px,2vw,28px);min-height:560px;display:flex;align-items:center}
 .planeta > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .planeta .vidro-foto{position:relative;width:min(100%,560px);padding:clamp(20px,2.4vw,36px)}
@@ -484,7 +524,7 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
   .q-linha,.q-rosca{grid-column:span 12}.retrato{max-width:620px}.atual{min-height:300px}.central{max-width:460px}.numeros ul{grid-template-columns:1fr 1fr}.numeros li:nth-child(3){border-left:0}.numeros li:nth-child(n+3){border-top:1px solid var(--linha)}
   .q-rosca{display:grid;grid-template-columns:auto 1fr;gap:0 36px;align-items:center}.q-rosca h4{grid-column:1/3}.rosca{width:220px}.leg{margin:0}
   .lava,.cal-duo,.contato,.duv,.gente,.gest,.abre-duo{grid-template-columns:minmax(0,1fr)}.duv .cab{position:static}
-  .logos{grid-template-columns:repeat(4,1fr)}.linha{grid-template-columns:repeat(3,1fr);row-gap:34px}
+  .logos{grid-template-columns:repeat(4,1fr)}.hoje-n{grid-template-columns:repeat(3,1fr)}.hoje-n li:nth-child(4){border-left:0}.hoje-n li:nth-child(n+4){border-top:1px solid var(--linha)}
   .equipe{grid-template-columns:1fr 1fr}
 }
 @media (max-width:720px){
@@ -511,10 +551,11 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
   .passos button{padding:11px 14px 11px 11px;gap:13px}.lava .tanque{order:-1;min-height:330px}.tanque svg{width:min(84%,300px)}.selo{right:14px;top:14px;font-size:1rem;padding:10px 16px}
   .aviso{grid-template-columns:auto 1fr;padding:18px}.aviso .bt{grid-column:1/3}
   .calor{gap:3px;grid-template-columns:28px repeat(var(--s),minmax(0,1fr))}
-  .busca{grid-template-columns:minmax(0,1fr);border-radius:28px;gap:4px}
+  .onde .busca{border-radius:99px}.onde .busca label{padding-left:12px}.onde .busca input{font-size:1.125rem}.cidades button{padding:0 16px;min-height:46px}.resposta{grid-template-columns:auto 1fr;gap:14px 16px;border-radius:26px}.resposta > .ico{width:34px;height:34px}.resposta .bt{grid-column:1/3}.folha{grid-template-columns:78px 1fr;gap:15px}
   .dia{grid-template-columns:1fr}.dia-data em{flex-basis:auto}.posto{grid-template-columns:1fr;gap:0;padding-block:7px}
   .cena{min-height:0;display:block;border-radius:30px;padding:46vw 10px 10px;background:#0B4A50}.cena > img{height:62vw}
-  .linha{grid-template-columns:1fr 1fr;gap:24px 18px;margin-top:0}.linha span{font-size:.9688rem;margin-top:6px}
+  .saga::before,.saga::after{left:10px}.saga li{grid-template-columns:1fr;gap:14px;padding-left:42px}.saga li::before{left:10px;top:34px;width:20px;height:20px;margin:-10px;border-width:5px}.saga li .cap-t,.saga li:nth-child(even) .cap-t{text-align:left;justify-items:start}.saga li .cap-m,.saga li:nth-child(even) .cap-m{order:2;justify-content:flex-start}.galao-h{width:84px}
+  .hoje-n{grid-template-columns:1fr 1fr}.hoje-n li{padding:18px 14px}.hoje-n li:nth-child(odd){border-left:0}.hoje-n li:nth-child(n+3){border-top:1px solid var(--linha)}
   .atual{min-height:0;padding:24px;border-radius:26px}.atual .anel{width:84px;height:84px;font-size:1.6rem;margin-bottom:20px}.gest ol{gap:9px}.gest li{padding:12px 14px;gap:11px;border-radius:18px;font-size:.9688rem}.gest li i{font-size:1.6rem}.gest li span{font-size:.875rem}.gest .soma b{font-size:1.3rem}
   .tops button:nth-child(n+5){display:none}
   .equipe{gap:9px}.equipe li{padding:15px 16px;border-radius:20px}.equipe h3{font-size:1rem}.equipe span{font-size:.875rem}.cols{grid-template-columns:1fr 1fr}.cols > div:first-child{grid-column:1/3}
@@ -540,8 +581,8 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
   .js .r{opacity:1;transform:none}.pilha li{position:static}.barra .fio{display:none}
 }
 @media print{
-  body > *:not(main),main > *:not(#calendario),.cal-duo,.busca,.cal-mais,.aviso .bt{display:none!important}
-  .js .r{opacity:1;transform:none}#calendario{padding:0;background:none}.dia{break-inside:avoid;padding-block:6px}
+  body > *:not(main),main > *:not(#calendario),.onde,.resposta,.sem-num,.cal-mais,.aviso .bt{display:none!important}
+  .js .r{opacity:1;transform:none}#calendario{padding:0;background:none}.folha{break-inside:avoid;animation:none;box-shadow:none;border:1px solid #ccc}
 }
 </style>
 </head>
@@ -674,20 +715,24 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
   <div class="miolo">
     <div class="cena"><img src="../assets/site/frota-grande.webp" alt="Os dois caminhões da ARDEFA na central de Palotina" width="1280" height="960" loading="lazy"><div class="vidro-foto"><h2 id="t-cal" style="font-size:clamp(1.7rem,3.1vw,2.8rem)">Calendário de recebimento itinerante</h2><p id="cal-sub">Nossas equipes vão até o município. Encontre a data e o local mais perto de você.</p></div></div>
     <div class="aviso r" id="cal-aviso"><svg class="ico"><use href="#i-cal"/></svg><div><b>Carregando as datas</b></div></div>
-    <div class="cal-duo">
-      <div class="vidro r"><h3>O semestre em um olhar</h3><p class="ex">Cada quadro é um dia. Toque para ver quem foi atendido.</p><div class="calor" id="calor"></div><div class="escala"><span><i style="background:#D5E6E4"></i>Sem rota</span><span><i style="background:#63BFB6"></i>1 equipe</span><span><i style="background:#00786F"></i>2 equipes</span></div><div class="resumo" id="resumo"></div></div>
-      <div class="vidro r" style="--d:1"><h3>Mais visitados no semestre</h3><p class="ex">Número de atendimentos. Toque para ver as datas.</p><div class="tops" id="tops"></div></div>
-    </div>
-    <div class="vidro busca"><label><span class="so-leitor">Buscar município ou unidade</span><svg class="ico"><use href="#i-search"/></svg><input id="cal-q" type="search" placeholder="Digite seu município" autocomplete="off" enterkeyhint="search"></label><div class="meses" id="cal-meses" role="group" aria-label="Filtrar por mês"></div></div>
-    <p class="cal-conta" id="cal-conta" aria-live="polite"></p><div id="cal-lista"></div>
+    <div class="vidro onde r"><h3>Quando a equipe passa perto de mim?</h3><p>Digite o nome da sua cidade ou localidade, ou toque em uma delas.</p>
+      <div class="busca"><label><span class="so-leitor">Buscar município ou unidade</span><svg class="ico"><use href="#i-search"/></svg><input id="cal-q" type="search" list="cal-cidades" placeholder="Exemplo: Guaíra" autocomplete="off" enterkeyhint="search"></label><datalist id="cal-cidades"></datalist></div>
+      <div class="cidades" id="tops" role="group" aria-label="Cidades e localidades"></div>
+      <div class="por-mes"><span>Ou veja por mês</span><div class="meses" id="cal-meses" role="group" aria-label="Filtrar por mês"></div></div></div>
+    <div class="resposta" id="cal-resp" hidden></div>
+    <p class="cal-conta" id="cal-conta" aria-live="polite"></p><div class="folhas" id="cal-lista"></div>
     <div class="cal-mais"><button class="bt bt-tinta bt-p" id="cal-mais" type="button" hidden>Mostrar mais datas</button><button class="bt bt-linha bt-p" id="cal-print" type="button"><svg class="ico"><use href="#i-print"/></svg>Imprimir calendário</button></div>
+    <details class="vidro sem-num"><summary>Ver o semestre em números</summary><p class="ex">Cada quadro é um dia de atendimento. Toque para ver quem foi atendido.</p><div class="calor" id="calor"></div><div class="escala"><span><i style="background:#D5E6E4"></i>Sem rota</span><span><i style="background:#63BFB6"></i>1 equipe</span><span><i style="background:#00786F"></i>2 equipes</span></div><div class="resumo" id="resumo"></div></details>
   </div>
 </section>
 
 <section class="secao verde" id="trajetoria" aria-labelledby="t-traj">
   <div class="miolo">
-    <div class="cab r"><h2 id="t-traj">25 anos de trajetória.</h2></div>
-    <ol class="linha" style="margin-top:0"><li><b>2001</b><span>Fundação em Palotina-PR, em 10 de outubro</span></li><li><b>2002</b><span>Primeiros recebimentos: 24,5 toneladas no ano</span></li><li><b>2009</b><span>O volume anual passa de 700 toneladas</span></li><li><b>2020</b><span>Primeiro ano acima de 1.000 toneladas</span></li><li><b>2025</b><span>Recorde: 1.119 toneladas destinadas ao inpEV</span></li><li><b>2026</b><span>25 anos e mais de 75 milhões de embalagens</span></li></ol>
+    <div class="cab r"><h2 id="t-traj">Nossa história: 25&nbsp;anos de trajetória.</h2><p>Do primeiro galão ao recorde de 2025. O nível de cada galão mostra o volume do ano comparado ao maior da história.</p></div>
+    <ol class="saga"><li class="r"><div class="cap-m"><img class="cap-b" src="../assets/site/brasao.webp" alt="Brasão da ARDEFA, com a data 10-10-2001" loading="lazy"></div><div class="cap-t"><b>2001</b><h3>A união dos distribuidores</h3><p>Em 10 de outubro, em Palotina, nasce a Associação Regional Oeste Paranaense de Distribuidores de Defensivos Agrícolas: a ARDEFA. Uma entidade sem fins lucrativos, criada para cumprir a Lei 9.974/00.</p></div></li><li class="r"><div class="cap-m"><svg class="galao-h" viewBox="0 0 118 164" aria-hidden="true"><clipPath id="nv2"><path d="M34 34h22V20q0-6 6-6h22q6 0 6 6v14q18 2 18 24v82q0 14-14 14H24q-14 0-14-14V60q0-26 24-26Z"/></clipPath><g clip-path="url(#nv2)"><path d="M0 0h118v164H0Z" fill="#00736B" fill-opacity=".08"/><g class="galao-a" style="--y:136.9px"><path class="onda-p" d="M-118 14q14.75-7 29.5 0t29.5 0 29.5 0 29.5 0 29.5 0 29.5 0 29.5 0 29.5 0V170h-236Z" fill="#00A99D"/></g></g><path d="M34 34h22V20q0-6 6-6h22q6 0 6 6v14q18 2 18 24v82q0 14-14 14H24q-14 0-14-14V60q0-26 24-26Z" fill="none" stroke="#00736B" stroke-width="3.5"/></svg><span>24,5 t</span></div><div class="cap-t"><b>2002</b><h3>As primeiras embalagens</h3><p>Começam os recebimentos: 24,5 toneladas no primeiro ano.</p></div></li><li class="r"><div class="cap-m"><svg class="galao-h" viewBox="0 0 118 164" aria-hidden="true"><clipPath id="nv9"><path d="M34 34h22V20q0-6 6-6h22q6 0 6 6v14q18 2 18 24v82q0 14-14 14H24q-14 0-14-14V60q0-26 24-26Z"/></clipPath><g clip-path="url(#nv9)"><path d="M0 0h118v164H0Z" fill="#00736B" fill-opacity=".08"/><g class="galao-a" style="--y:50.7px"><path class="onda-p" d="M-118 14q14.75-7 29.5 0t29.5 0 29.5 0 29.5 0 29.5 0 29.5 0 29.5 0 29.5 0V170h-236Z" fill="#00A99D"/></g></g><path d="M34 34h22V20q0-6 6-6h22q6 0 6 6v14q18 2 18 24v82q0 14-14 14H24q-14 0-14-14V60q0-26 24-26Z" fill="none" stroke="#00736B" stroke-width="3.5"/></svg><span>713 t</span></div><div class="cap-t"><b>2009</b><h3>O campo adere</h3><p>O volume de um único ano passa de 700 toneladas pela primeira vez.</p></div></li><li class="r"><div class="cap-m"><svg class="galao-h" viewBox="0 0 118 164" aria-hidden="true"><clipPath id="nv20"><path d="M34 34h22V20q0-6 6-6h22q6 0 6 6v14q18 2 18 24v82q0 14-14 14H24q-14 0-14-14V60q0-26 24-26Z"/></clipPath><g clip-path="url(#nv20)"><path d="M0 0h118v164H0Z" fill="#00736B" fill-opacity=".08"/><g class="galao-a" style="--y:7.4px"><path class="onda-p" d="M-118 14q14.75-7 29.5 0t29.5 0 29.5 0 29.5 0 29.5 0 29.5 0 29.5 0 29.5 0V170h-236Z" fill="#00A99D"/></g></g><path d="M34 34h22V20q0-6 6-6h22q6 0 6 6v14q18 2 18 24v82q0 14-14 14H24q-14 0-14-14V60q0-26 24-26Z" fill="none" stroke="#00736B" stroke-width="3.5"/></svg><span>1.059 t</span></div><div class="cap-t"><b>2020</b><h3>Mais de mil toneladas</h3><p>Primeiro ano acima de 1.000 toneladas de embalagens com destino correto.</p></div></li><li class="r"><div class="cap-m"><svg class="galao-h" viewBox="0 0 118 164" aria-hidden="true"><clipPath id="nv25"><path d="M34 34h22V20q0-6 6-6h22q6 0 6 6v14q18 2 18 24v82q0 14-14 14H24q-14 0-14-14V60q0-26 24-26Z"/></clipPath><g clip-path="url(#nv25)"><path d="M0 0h118v164H0Z" fill="#00736B" fill-opacity=".08"/><g class="galao-a" style="--y:0.0px"><path class="onda-p" d="M-118 14q14.75-7 29.5 0t29.5 0 29.5 0 29.5 0 29.5 0 29.5 0 29.5 0 29.5 0V170h-236Z" fill="#00A99D"/></g></g><path d="M34 34h22V20q0-6 6-6h22q6 0 6 6v14q18 2 18 24v82q0 14-14 14H24q-14 0-14-14V60q0-26 24-26Z" fill="none" stroke="#00736B" stroke-width="3.5"/></svg><span>1.119 t</span></div><div class="cap-t"><b>2025</b><h3>O maior ano da história</h3><p>Recorde: 1.119 toneladas enviadas ao inpEV em um só ano.</p></div></li><li class="r"><div class="cap-m"><img class="cap-f" src="../assets/site/foto-frota-1.webp" alt="Frota da ARDEFA" width="680" height="383" loading="lazy"></div><div class="cap-t"><b>2026</b><h3>25 anos de ARDEFA</h3><p>Mais de 75 milhões de embalagens recebidas e destinadas desde 2002. Além da central, dois caminhões levam os pontos itinerantes até o produtor.</p></div></li></ol>
+    <h3 class="sub-h">A ARDEFA hoje</h3>
+    <ul class="hoje-n"><li class="r" style="--d:0"><b data-ate="27">27</b><span>municípios atendidos</span></li><li class="r" style="--d:1"><b data-ate="16">16</b><span>empresas associadas</span></li><li class="r" style="--d:2"><b data-ate="97">97</b><span>unidades (filiais) dessas empresas</span></li><li class="r" style="--d:3"><b data-ate="17">17</b><span>colaboradores</span></li><li class="r" style="--d:4"><b>2</b><span>caminhões nos pontos itinerantes</span></li><li class="r" style="--d:5"><b>1</b><span>sede própria, na PR 364, Km 07</span></li></ul>
+    <p class="apoio r"><strong>Quem caminha junto:</strong> inpEV, órgãos públicos de meio ambiente, Patrulha Rural, imprensa, universidades, escolas e prefeituras.</p>
     <h3 style="font-size:1.5rem;font-weight:500;margin-top:clamp(52px,6vw,88px)">Presidentes da associação</h3>
     <div class="gest">
       <article class="atual r"><div class="anel" aria-hidden="true">CK</div><span>Presidente atual, 8ª gestão</span><h3>Carlos Alberto Konig</h3><p>Também conduziu a associação na 6ª gestão.</p></article>
@@ -699,7 +744,7 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
 <section class="secao" id="associados" aria-labelledby="t-assoc" style="background:linear-gradient(#DDF3E6,#EFF7FB)">
   <div class="miolo">
     <div class="cab r"><h2 id="t-assoc">16 empresas, uma responsabilidade.</h2><p>Distribuidoras e cooperativas associadas, com 97 unidades no Oeste do Paraná, que assumem juntas o destino das embalagens.</p></div>
-    <ul class="logos"><li class="r"><img src="../assets/site/assoc-cvale.webp" alt="C.Vale" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-copacol.webp" alt="Copacol" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-copagril.webp" alt="Copagril" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-integrada.webp" alt="Integrada" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-iriedi.webp" alt="I.Riedi" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-souzacruz.webp" alt="Souza Cruz" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-horizonte.webp" alt="Agrícola Horizonte" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-andreis.webp" alt="Agrícola Andreis" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-agrobickel.webp" alt="Agro Bickel" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-agromr.webp" alt="Agro MR" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-aduplan.webp" alt="Aduplan" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-contiagro.webp" alt="Contiagro" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-d3.webp" alt="D3" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-fortuna.webp" alt="Fortuna" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-siloti.webp" alt="Siloti" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-tertulia.webp" alt="Tertúlia" width="223" height="95" loading="lazy"></li></ul>
+    <ul class="logos"><li class="r"><a href="https://www.cvale.com.br/" target="_blank" rel="noopener" aria-label="C.Vale: abrir o site oficial" title="Abrir o site: C.Vale"><img src="../assets/site/assoc-cvale.webp" alt="C.Vale" width="223" height="95" loading="lazy"></a></li><li class="r"><a href="https://www.copacol.com.br/" target="_blank" rel="noopener" aria-label="Copacol: abrir o site oficial" title="Abrir o site: Copacol"><img src="../assets/site/assoc-copacol.webp" alt="Copacol" width="223" height="95" loading="lazy"></a></li><li class="r"><a href="https://www.copagril.com.br/" target="_blank" rel="noopener" aria-label="Copagril: abrir o site oficial" title="Abrir o site: Copagril"><img src="../assets/site/assoc-copagril.webp" alt="Copagril" width="223" height="95" loading="lazy"></a></li><li class="r"><a href="https://www.integrada.coop.br/" target="_blank" rel="noopener" aria-label="Integrada: abrir o site oficial" title="Abrir o site: Integrada"><img src="../assets/site/assoc-integrada.webp" alt="Integrada" width="223" height="95" loading="lazy"></a></li><li class="r"><a href="https://www.iriedi.com.br/" target="_blank" rel="noopener" aria-label="I.Riedi: abrir o site oficial" title="Abrir o site: I.Riedi"><img src="../assets/site/assoc-iriedi.webp" alt="I.Riedi" width="223" height="95" loading="lazy"></a></li><li class="r"><a href="https://www.batbrasil.com/" target="_blank" rel="noopener" aria-label="Souza Cruz: abrir o site oficial" title="Abrir o site: Souza Cruz"><img src="../assets/site/assoc-souzacruz.webp" alt="Souza Cruz" width="223" height="95" loading="lazy"></a></li><li class="r"><a href="https://www.agricolahorizonte.com.br/" target="_blank" rel="noopener" aria-label="Agrícola Horizonte: abrir o site oficial" title="Abrir o site: Agrícola Horizonte"><img src="../assets/site/assoc-horizonte.webp" alt="Agrícola Horizonte" width="223" height="95" loading="lazy"></a></li><li class="r"><a href="https://agricolaandreis.com.br/" target="_blank" rel="noopener" aria-label="Agrícola Andreis: abrir o site oficial" title="Abrir o site: Agrícola Andreis"><img src="../assets/site/assoc-andreis.webp" alt="Agrícola Andreis" width="223" height="95" loading="lazy"></a></li><li class="r"><img src="../assets/site/assoc-agrobickel.webp" alt="Agro Bickel" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-agromr.webp" alt="Agro MR" width="223" height="95" loading="lazy"></li><li class="r"><a href="https://www.aduplan.com.br/" target="_blank" rel="noopener" aria-label="Aduplan: abrir o site oficial" title="Abrir o site: Aduplan"><img src="../assets/site/assoc-aduplan.webp" alt="Aduplan" width="223" height="95" loading="lazy"></a></li><li class="r"><img src="../assets/site/assoc-contiagro.webp" alt="Contiagro" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-d3.webp" alt="D3" width="223" height="95" loading="lazy"></li><li class="r"><img src="../assets/site/assoc-fortuna.webp" alt="Fortuna" width="223" height="95" loading="lazy"></li><li class="r"><a href="https://www.siloti.com.br/" target="_blank" rel="noopener" aria-label="Siloti: abrir o site oficial" title="Abrir o site: Siloti"><img src="../assets/site/assoc-siloti.webp" alt="Siloti" width="223" height="95" loading="lazy"></a></li><li class="r"><img src="../assets/site/assoc-tertulia.webp" alt="Tertúlia" width="223" height="95" loading="lazy"></li></ul>
     <div class="planeta" id="inpev"><img src="../v3/img/planeta.webp" alt="" width="1500" height="841" loading="lazy"><div class="vidro-foto r"><div class="par"><img src="../assets/site/inpev.webp" alt="inpEV" width="150" height="39" loading="lazy"><img src="../assets/site/campolimpo.webp" alt="Sistema Campo Limpo" width="150" height="75" loading="lazy"></div><h2>Parceria com o inpEV e o Sistema Campo Limpo</h2><p>O inpEV representa a indústria fabricante e coordena o Sistema Campo Limpo, referência mundial em logística reversa.</p>
       <ul class="links"><li><a href="https://agendamento.inpev.org.br/Page/Home.aspx" target="_blank" rel="noopener">Agendamento online<svg class="ico"><use href="#i-ext"/></svg></a></li><li><a href="https://www.sistemacampolimpo.org.br/logistica-reversa/passo-a-passo-da-destinacao/#lavagem" target="_blank" rel="noopener">Passo a passo da destinação<svg class="ico"><use href="#i-ext"/></svg></a></li><li><a href="https://www.sistemacampolimpo.org.br/inpev/fluxo-do-sistema/" target="_blank" rel="noopener">Fluxo do sistema<svg class="ico"><use href="#i-ext"/></svg></a></li><li><a href="https://www.sistemacampolimpo.org.br/noticias-publicacoes/portal-sistema-campo-limpo/" target="_blank" rel="noopener">Portal Campo Limpo<svg class="ico"><use href="#i-ext"/></svg></a></li></ul></div></div>
   </div>
@@ -1107,11 +1152,16 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
     if (!parado) perto(graf, () => { const t0 = performance.now(), f = t => { const p = Math.min(1, (t - t0) / 1900), k = p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2; $('#gR').setAttribute('width', (W + 40) * k); if (p < 1) requestAnimationFrame(f); else { pronto = true; $('#gP').style.opacity = 1; } }; requestAnimationFrame(f); }, '0px 0px -25% 0px');
   }
   {
+    // o raio dá a volta no anel; com uma fatia em foco, vai e volta só dentro dela
+    const luz = i => { if (!raio) return; const tot = MATERIAIS.reduce((a, m) => a + m[1], 0), g = MATERIAIS.slice(0, Math.max(0, i)).reduce((a, m) => a + m[1], 0) / tot * 360, w = i < 0 ? 360 : MATERIAIS[i][1] / tot * 360; corre?.cancel(); corre = raio.animate([{transform: `rotate(${g}deg)`}, {transform: `rotate(${g + Math.max(0, w - (i < 0 ? 0 : 10))}deg)`}], i < 0 ? {duration: 5200, iterations: Infinity, easing: 'linear'} : {duration: 500 + w * 6, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out'}); if (!noVe) corre.pause(); };
+    let noVe = false;
     const soma = MATERIAIS.reduce((a, m) => a + m[1], 0), R = 42, C = 2 * Math.PI * R, pct = v => (v / soma * 100).toLocaleString('pt-BR', {maximumFractionDigits: 0}) + '%', ro = $('#rosca'), leg = $('#leg'); let ini = 0;
-    ro.innerHTML = `<svg viewBox="0 0 104 104" aria-hidden="true">${MATERIAIS.map(([, v, c], i) => { const t = v / soma * C, u = Math.max(.6, t - 1), g = ini / C * 360; ini += t; return `<circle cx="52" cy="52" r="${R}" stroke="${c}" stroke-dasharray="${u} ${C}" stroke-dashoffset="${parado ? 0 : u}" style="transition-delay:${i * 110}ms,0s,0s" transform="rotate(${g} 52 52)"/>`; }).join('')}</svg><div></div>`;
-    const meio = $('div', ro), cs = $$('circle', ro), foco = i => { ro.classList.toggle('foco', i >= 0); cs.forEach((c, k) => c.classList.toggle('on', k === i)); meio.innerHTML = i < 0 ? `<b>${ton(soma)}</b>toneladas` : `<b>${pct(MATERIAIS[i][1])}</b>${ton(MATERIAIS[i][1])} t`; };
+    ro.innerHTML = `<svg viewBox="0 0 104 104" aria-hidden="true">${MATERIAIS.map(([, v, c], i) => { const t = v / soma * C, u = Math.max(.6, t - 1), g = ini / C * 360; ini += t; return `<circle cx="52" cy="52" r="${R}" stroke="${c}" stroke-dasharray="${u} ${C}" stroke-dashoffset="${parado ? 0 : u}" style="color:${c};transition-delay:${i * 110}ms,0s,0s" transform="rotate(${g} 52 52)"/>`; }).join('')}${parado ? '' : `<circle class="raio" cx="52" cy="52" r="${R}" stroke-dasharray="7 ${C}"/>`}</svg><div></div>`;
+    const meio = $('div', ro), cs = $$('circle:not(.raio)', ro), raio = $('.raio', ro); let corre; const foco = i => { luz(i); ro.classList.toggle('foco', i >= 0); cs.forEach((c, k) => c.classList.toggle('on', k === i)); meio.innerHTML = i < 0 ? `<b>${ton(soma)}</b>toneladas` : `<b>${pct(MATERIAIS[i][1])}</b>${ton(MATERIAIS[i][1])} t`; };
     leg.innerHTML = MATERIAIS.map(([n, v, c]) => `<li tabindex="0" style="--c:${c}"><i></i>${n}<b>${pct(v)}</b></li>`).join('');
     $$('li', leg).forEach((l, i) => { ['pointerenter', 'focus'].forEach(t => l.addEventListener(t, () => foco(i))); ['pointerleave', 'blur'].forEach(t => l.addEventListener(t, () => foco(-1))); });
+    cs.forEach((c, i) => { c.addEventListener('pointerenter', () => foco(i)); c.addEventListener('pointerleave', () => foco(-1)); });
+    if (raio) new IntersectionObserver(([e]) => { noVe = e.isIntersecting; noVe ? corre?.play() : corre?.pause(); }).observe(ro);
     foco(-1); perto(ro, () => cs.forEach(c => c.setAttribute('stroke-dashoffset', 0)), '0px 0px -20% 0px');
     const med = [0, 8, 16].map(i => ANOS.slice(i, i + 8).reduce((a, b) => a + b) / 8);
     $('#pers').innerHTML = med.map((m, i) => `<li><span>${A0 + i * 8} a ${A0 + i * 8 + 7}</span><div><i style="--w:${m / 10000}%;--n:${i}"></i></div><b>${ton(m)} t</b></li>`).join('');
@@ -1136,6 +1186,14 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
     if (!parado) perto(tq, () => { let i = 0; tempo = setInterval(() => { vai(++i); if (i === 3) clearInterval(tempo); }, 3600); }, '0px 0px -35% 0px');
   }
 
+  /* ---------- associados: um logo por vez salta, em ordem sorteada ---------- */
+  if (!parado) {
+    const ls = $$('.logos li'), ul = $('.logos'); let saco = [], ult = -1, rel = 0;
+    const pula = () => { if (document.hidden || ul.matches(':hover,:focus-within')) return; if (!saco.length) { saco = ls.map((_, i) => i).sort(() => Math.random() - .5); if (saco.at(-1) === ult) saco.reverse(); } ult = saco.pop(); ls[ult].classList.add('salta'); };
+    ul.addEventListener('animationend', e => { if (e.animationName === 'salta') e.target.classList.remove('salta'); });
+    new IntersectionObserver(([e]) => { clearInterval(rel); if (e.isIntersecting) rel = setInterval(pula, 1500); }, {threshold: .2}).observe(ul);
+  }
+
   /* ---------- calendário ---------- */
   {
     const CAL = JSON.parse($('#calData').textContent), pequenas = new Set(['do', 'da', 'das', 'de', 'dos', 'e']);
@@ -1147,7 +1205,7 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
     const dt = iso => { const [a, m, d] = iso.split('-').map(Number); return new Date(a, m - 1, d); }, iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, 0)}-${String(d.getDate()).padStart(2, 0)}`;
     const fmt = (i, o) => dt(i).toLocaleDateString('pt-BR', o), cap = s => s[0].toUpperCase() + s.slice(1);
     const est = {q: '', mes: '', dia: '', passadas: false, lim: 8};
-    $('#cal-sub').textContent = `${CAL.semestre}: ${todos.length} atendimentos em ${new Set(todos.map(i => i.local)).size} localidades. Encontre a data e o local mais perto de você.`;
+    $('#cal-sub').textContent = `${CAL.semestre}: ${todos.length} atendimentos em ${new Set(todos.map(i => i.local)).size} localidades. A equipe vai até você.`;
     const aviso = $('#cal-aviso');
     if (prox) {
       const quando = cap(fmt(prox, {weekday: 'long', day: 'numeric', month: 'long'}));
@@ -1166,8 +1224,10 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
     }
     calor.innerHTML = h;
     $('#resumo').innerHTML = [[dias.length, 'dias de rota'], [todos.length, 'atendimentos'], [new Set(todos.map(i => i.local)).size, 'localidades']].map(([n, r]) => `<div><b>${n}</b><span>${r}</span></div>`).join('');
-    const cont = Object.entries(todos.reduce((a, i) => (a[i.cidade] = (a[i.cidade] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1]).slice(0, 6);
-    $('#tops').innerHTML = cont.map(([c, n], i) => `<button type="button" data-c="${esc(c)}"><span>${esc(c)}</span><b>${n}</b><div><i style="--w:${n / cont[0][1] * 100}%;--n:${i}"></i></div></button>`).join('');
+    const cont = Object.entries(todos.reduce((a, i) => (a[i.cidade] = (a[i.cidade] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1]).map(c => c[0]), AZ = [...cont].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    let abertas = false; const botoes = () => { $('#tops').innerHTML = (abertas ? AZ : cont.slice(0, 8)).map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('') + `<button type="button" class="todas" aria-expanded="${abertas}">${abertas ? 'Mostrar menos' : `Ver todas as ${AZ.length}`}</button>`; }; botoes();
+    $('#cal-cidades').innerHTML = AZ.map(c => `<option value="${esc(c)}">`).join('');
+    const hora = h => h.replace(/^0/, '').replace(':00', 'h').replace(':', 'h'), frase = i => `das ${hora(i.inicio)} às ${hora(i.fim)}`;
 
     const meses = $('#cal-meses'), lista = $('#cal-lista'), mais = $('#cal-mais'), q = $('#cal-q');
     meses.innerHTML = ['', ...new Set(dias.map(d => d.slice(0, 7)))].map(m => `<button type="button" data-m="${m}">${m ? cap(fmt(m + '-01', {month: 'long'})) : 'Todos'}</button>`).join('');
@@ -1178,11 +1238,22 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
       $$('button', meses).forEach(b => b.setAttribute('aria-pressed', !est.dia && b.dataset.m === est.mes)); $$('[data-d]', calor).forEach(b => b.setAttribute('aria-pressed', b.dataset.d === est.dia));
       $('#cal-conta').textContent = filtrando || n ? `${n} atendimento${n === 1 ? '' : 's'}${filtrando && n && linhas.every(l => l[0] < hoje) ? ' já realizados neste semestre. Use como referência de local e horário.' : ''}` : '';
       mais.hidden = !(corte.length < linhas.length || (!n && !filtrando)); mais.textContent = n ? 'Mostrar mais datas' : 'Ver as datas já realizadas';
-      lista.innerHTML = corte.map(([d, l]) => `<article class="dia${d === prox ? ' prox' : ''}"><div class="dia-data"><b>${d.slice(8)}</b><span>${fmt(d, {month: 'long'})}</span><em>${d === hoje ? 'Hoje' : cap(fmt(d, {weekday: 'long'}))}${d === prox && d !== hoje ? ', próximo' : d < hoje ? ', realizado' : ''}</em></div><div>${l.map(i => `<div class="posto"><b>${esc(i.cidade)}</b><span>${esc(i.unidade)}</span><span>${esc(i.inicio)} às ${esc(i.fim)}, equipe ${esc(i.equipe)}</span></div>`).join('')}</div></article>`).join('') || (filtrando ? `<p class="cal-vazio">Nenhum atendimento encontrado. Confira o nome do município ou escolha “Todos”.</p>` : '');
+      let k = 0;
+      lista.innerHTML = corte.flatMap(([d, l]) => l.map(i => `<article class="folha${d < hoje ? ' foi' : d === prox ? ' prox' : ''}" style="--n:${k++ % 12}"><div class="folha-d"><span>${cap(fmt(d, {month: 'short'}).replace('.', ''))}</span><b>${+d.slice(8)}</b></div><div><h4>${esc(i.cidade)}</h4><p><strong>${d === hoje ? 'Hoje' : cap(fmt(d, {weekday: 'long'}))}, ${frase(i)}</strong><br>Local: ${esc(nome(i.unidade))}${d < hoje ? '<br>Já realizado' : ''}</p></div></article>`)).join('') || (filtrando ? `<p class="cal-vazio">Nenhum atendimento encontrado. Confira o nome da cidade ou escolha “Todos” nos meses.</p>` : '');
+      $$('[data-c]', $('#tops')).forEach(b => b.setAttribute('aria-pressed', !!est.q && limpa(b.dataset.c) === est.q));
+      // resposta direta quando a pessoa escolhe uma cidade
+      const cid = est.q && AZ.find(c => limpa(c) === est.q), rs = $('#cal-resp'), chave = cid || '';
+      if (rs.dataset.c !== chave) {
+        rs.dataset.c = chave; rs.hidden = !cid;
+        if (cid) {
+          const v = todos.filter(i => i.cidade === cid).sort((a, b) => a.data < b.data ? -1 : 1), p = v.find(i => i.data >= hoje), u = v.at(-1), i = p || u, quando = `${fmt(i.data, {weekday: 'long'})}, ${fmt(i.data, {day: 'numeric', month: 'long'})}`;
+          rs.innerHTML = `${ico(p ? 'i-truck' : 'i-cal')}<div><b>${p ? `Próxima visita em ${esc(cid)}: ${quando}` : `Ainda não há nova data para ${esc(cid)}`}</b><p>${p ? `${cap(frase(p))}, em ${esc(nome(p.unidade))}.` : `A última visita foi ${quando}, em ${esc(nome(u.unidade))}. Pergunte a próxima data pelo WhatsApp.`}</p></div><a class="bt bt-sol bt-p" href="https://api.whatsapp.com/send?phone=554436491417&text=${encodeURIComponent(p ? `Olá! Quero confirmar o recolhimento em ${cid}, dia ${fmt(p.data, {day: 'numeric', month: 'long'})}.` : `Olá! Quando será o próximo recolhimento em ${cid}?`)}" target="_blank" rel="noopener">${p ? 'Confirmar no WhatsApp' : 'Perguntar a data'}</a>`;
+        }
+      }
     };
-    const mostra = () => $('#cal-conta').scrollIntoView({block: 'center', behavior: parado ? 'auto' : 'smooth'});
+    const mostra = () => ($('#cal-resp').hidden ? $('#cal-conta') : $('#cal-resp')).scrollIntoView({block: 'center', behavior: parado ? 'auto' : 'smooth'});
     calor.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; Object.assign(est, {dia: est.dia === b.dataset.d ? '' : b.dataset.d, mes: '', q: '', lim: 8}); q.value = ''; pinta(); if (est.dia) mostra(); });
-    $('#tops').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; q.value = b.dataset.c; Object.assign(est, {q: limpa(b.dataset.c), dia: '', mes: '', lim: 8}); pinta(); mostra(); });
+    $('#tops').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('todas')) { abertas = !abertas; botoes(); pinta(); $('.todas', $('#tops')).focus({preventScroll: true}); return; } if (b.getAttribute('aria-pressed') === 'true') { q.value = ''; Object.assign(est, {q: '', dia: '', mes: '', lim: 8}); pinta(); return; } q.value = b.dataset.c; Object.assign(est, {q: limpa(b.dataset.c), dia: '', mes: '', lim: 8}); pinta(); mostra(); });
     meses.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; Object.assign(est, {mes: b.dataset.m, dia: '', lim: 8}); pinta(); });
     let esp; q.addEventListener('input', () => { clearTimeout(esp); esp = setTimeout(() => { Object.assign(est, {q: limpa(q.value.trim()), dia: '', lim: 8}); pinta(); }, 120); });
     mais.addEventListener('click', () => { if (!est.passadas && !futuros.length && !est.q && !est.mes) est.passadas = true; else est.lim += 10; pinta(); });
