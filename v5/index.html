@@ -503,6 +503,19 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
 .dd-assinatura b i{color:var(--dd-a);font-style:normal}
 .dd-assinatura .dd-zap{display:inline-flex;align-items:center;gap:5px}
 .dd-assinatura .dd-zap svg{color:var(--dd-w)}
+/* a luz percorre o D, empurra o ">" e atravessa o nome: um ciclo de 6 s */
+.dd-assinatura{gap:14px}
+.dd-assinatura .dd-d{overflow:visible}
+.dd-assinatura .dd-nome{position:relative;justify-self:start;font:600 1.5rem/1.15 var(--tit);letter-spacing:-.045em;margin:1px 0 3px}
+.dd-luz{stroke:#FFC24A;stroke-width:5.5;stroke-linecap:round;stroke-dasharray:15 100;stroke-dashoffset:15;opacity:0;filter:drop-shadow(0 0 3px #FFC24A) drop-shadow(0 0 8px #FFB02E)}
+.dd-nome::before{content:attr(data-t);position:absolute;inset:0;z-index:1;color:transparent;background:linear-gradient(105deg,transparent 43%,#FFB02E 47%,#FFE9B0 50%,#3FE0CF 53%,transparent 57%) 100% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 7px rgba(255,194,74,.75))}
+.dd-nome::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent 36%,#FFC24A 48%,#3FE0CF 54%,transparent 63%) 100% 0/300% 100% no-repeat}
+.dd-liga .dd-luz{animation:dd-volta 6s linear infinite}
+.dd-liga .dd-seta{animation:dd-seta 6s var(--sai) infinite}
+.dd-liga .dd-nome::before,.dd-liga .dd-nome::after{animation:dd-passa 6s cubic-bezier(.45,.05,.3,1) infinite}
+@keyframes dd-volta{0%{stroke-dashoffset:15;opacity:0}3%{opacity:1}27%{opacity:1}31%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes dd-seta{0%,27%{transform:none;filter:none}32%{transform:translateX(5px);filter:drop-shadow(0 0 6px #FFC24A)}44%,100%{transform:none;filter:none}}
+@keyframes dd-passa{0%,30%{background-position:100% 0}66%,100%{background-position:0 0}}
 .dd-assinatura:is(:hover,:active) .dd-zap{text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- doca ---------- */
@@ -799,10 +812,10 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
       <li class="escuro r"><span>Central de recebimento</span><h3>Heriton da Silva</h3><a href="https://wa.me/5544984191152" target="_blank" rel="noopener" aria-label="WhatsApp de Heriton da Silva"><svg class="ico"><use href="#i-chat"/></svg>WhatsApp</a></li>
     </ul>
     <footer class="rodape"><div class="cols"><div><img src="../assets/site/logo-claro.webp" alt="ARDEFA" width="190" height="32" loading="lazy"><p>Associação Regional Oeste Paranaense de Distribuidores de Defensivos Agrícolas. Transformando responsabilidade em preservação desde 2001.</p></div><div><h2>No site</h2><ul><li><a href="#como-funciona">Como funciona</a></li><li><a href="#triplice-lavagem">Tríplice lavagem</a></li><li><a href="#calendario">Calendário itinerante</a></li><li><a href="#sobre">Nossa história</a></li><li><a href="#faq">Dúvidas frequentes</a></li></ul></div><div><h2>Contato</h2><ul><li><a href="tel:+554436491417">(44) 3649-1417</a></li><li><a href="mailto:palotina@embalagensvazias.org.br">palotina@embalagensvazias.org.br</a></li><li><a href="#contato">PR 364, Km 07, Palotina-PR</a></li></ul></div></div>
-      <div class="pe"><span>© <span id="ano">2026</span> ARDEFA. Todos os direitos reservados.</span><a class="dd-assinatura dd-escuro" href="https://wa.me/5544999186911?text=Ol%C3%A1%2C%20Douglas!%20Vi%20o%20site%20da%20ARDEFA%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" aria-label="Desenvolvido por Douglas.dev. Me chame no WhatsApp">
-  <svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-linejoin="round"><path d="M10 8h13c9.4 0 16 6.6 16 16s-6.6 16-16 16H10z" stroke="var(--dd-c)" stroke-width="5.5"/><path d="m19 17.5 7 6.5-7 6.5" stroke="var(--dd-a)" stroke-width="5" stroke-linecap="round"/></svg>
+      <div class="pe"><span>© <span id="ano">2027</span> ARDEFA. Todos os direitos reservados.</span><a class="dd-assinatura dd-escuro" href="https://wa.me/5544999186911?text=Ol%C3%A1%2C%20Douglas!%20Vi%20o%20site%20da%20ARDEFA%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" aria-label="Desenvolvido por Douglas.dev. Me chame no WhatsApp">
+  <svg class="dd-d" width="38" height="38" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-linejoin="round"><path d="M10 8h13c9.4 0 16 6.6 16 16s-6.6 16-16 16H10z" stroke="var(--dd-c)" stroke-width="5.5"/><path class="dd-luz" pathLength="100" d="M10 8h13c9.4 0 16 6.6 16 16s-6.6 16-16 16H10z"/><path class="dd-seta" d="m19 17.5 7 6.5-7 6.5" stroke="var(--dd-a)" stroke-width="5" stroke-linecap="round"/></svg>
   <span>
-    <span>Desenvolvido por <b>douglas<i>.dev</i></b></span>
+    <span class="dd-por">Desenvolvido por</span><b class="dd-nome" data-t="douglas.dev"><span>douglas</span><i>.dev</i></b>
     <span class="dd-zap"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Z"/><path d="M16.5 14.2c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg> Me chame no WhatsApp</span>
   </span>
 </a></div></footer>
@@ -988,7 +1001,7 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
   const min = (+pt.hour % 24) * 60 + +pt.minute, aberta = !['Sat', 'Sun'].includes(pt.weekday) && min >= 480 && min < 1020;
   $('#luz').classList.toggle('on', aberta);
   $('#sit-b').textContent = aberta ? 'Aberta agora, até as 17h' : 'Fechada agora. Seg a sex, 8h às 17h';
-  $('#ano').textContent = hoje.slice(0, 4);
+  $('#ano').textContent = Math.max(2027, +hoje.slice(0, 4));
 
   /* ---------- barra, menu e doca ---------- */
   $('#gaveta').addEventListener('click', e => { if (e.target.closest('a')) $('#gaveta').hidePopover(); });
@@ -1184,6 +1197,18 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
     bs.forEach((b, i) => b.addEventListener('click', () => { clearInterval(tempo); vai(i); }));
     new IntersectionObserver(([e]) => tq.classList.toggle('ve', e.isIntersecting)).observe(tq);
     if (!parado) perto(tq, () => { let i = 0; tempo = setInterval(() => { vai(++i); if (i === 3) clearInterval(tempo); }, 3600); }, '0px 0px -35% 0px');
+  }
+
+  /* ---------- assinatura: o nome se decifra ao aparecer e ao passar o mouse; a luz só roda em tela ---------- */
+  if (!parado) {
+    const dd = $('.dd-assinatura'), nm = $('.dd-nome'), ps = [$('span', nm), $('i', nm)], cs = ps.map(p => p.textContent), sinais = '<>/{}[]=+01'; let roda = 0;
+    const decifra = () => {
+      if (roda) return; const t0 = performance.now(), n = cs.join('').length; nm.style.width = nm.offsetWidth + 'px'; nm.style.whiteSpace = 'nowrap';
+      const passo = agora => { const feito = (agora - t0) / 75 - 3; let k = 0; ps.forEach((p, i) => { p.textContent = [...cs[i]].map(c => k++ <= feito ? c : sinais[Math.random() * sinais.length | 0]).join(''); }); if (feito < n) roda = requestAnimationFrame(passo); else { roda = 0; ps.forEach((p, i) => p.textContent = cs[i]); nm.style.width = ''; } };
+      roda = requestAnimationFrame(passo);
+    };
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !dd.classList.contains('dd-liga')) decifra(); dd.classList.toggle('dd-liga', e.isIntersecting); }, {threshold: .6}).observe(dd);
+    dd.addEventListener('pointerenter', decifra);
   }
 
   /* ---------- associados: um logo por vez salta, em ordem sorteada ---------- */
