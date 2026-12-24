@@ -54,9 +54,11 @@ HTML, CSS e JavaScript puros, sem bibliotecas nem etapa de build. Fonte Archivo 
 - `llms.txt`: resumo em texto para assistentes de IA. `robots.txt` libera buscadores e IAs. `sitemap.xml` lista a página e as fotos.
 - Ao mudar telefone, horário, dúvidas, associados ou números, mudar também nos dados estruturados e no `llms.txt`: precisam dizer o mesmo que a página.
 
+- Páginas próprias para busca: `v5/onde-devolver/`, `v5/calendario-itinerante/` e `v5/triplice-lavagem/`. São geradas: ao mudar calendário, telefone ou estilo na V5, rodar `node ferramentas/gerar-paginas.cjs`. Não editar o que está nelas nem em `v5/comum/`.
+
 ## Ir para o endereço oficial (só com autorização do Douglas)
 
-1. Tirar a linha `noindex` da versão escolhida.
+1. Tirar a linha `noindex` da versão escolhida e das três páginas (no gerador).
 2. Trocar `https://douglassistemas2010.github.io/projeto_ardefa_novo/v5/` e depois `https://douglassistemas2010.github.io/projeto_ardefa_novo/` por `https://ardefa.com.br/`.
 3. Se a V5 for para a raiz, trocar `../` por caminho da raiz e, no `site.webmanifest`, o `start_url` por `/`.
 4. Copiar junto `robots.txt`, `sitemap.xml`, `llms.txt`, `assets/` e `googlef54cb41774c6646a.html`; conferir se o oficial usa com ou sem `www`.

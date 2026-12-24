@@ -39,5 +39,7 @@ Sim. No ato da entrega é emitido o comprovante de devolução, que deve ser gua
 
 ## Páginas
 - [Site](https://ardefa.com.br/)
-- [Calendário de recebimento itinerante](https://ardefa.com.br/#calendario)
+- [Onde devolver embalagens vazias](https://ardefa.com.br/onde-devolver/)
+- [Calendário de recebimento itinerante, por localidade](https://ardefa.com.br/calendario-itinerante/)
+- [Tríplice lavagem e lavagem sob pressão](https://ardefa.com.br/triplice-lavagem/)
 - [Contato e mapa](https://ardefa.com.br/#contato)

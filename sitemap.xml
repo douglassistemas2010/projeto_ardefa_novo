@@ -9,4 +9,16 @@
     <image:image><image:loc>https://ardefa.com.br/assets/site/foto-frota-2.webp</image:loc></image:image>
     <image:image><image:loc>https://ardefa.com.br/assets/site/foto-barracao.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://ardefa.com.br/onde-devolver/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://ardefa.com.br/calendario-itinerante/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://ardefa.com.br/triplice-lavagem/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
 </urlset>
