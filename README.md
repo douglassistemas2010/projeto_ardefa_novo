@@ -47,6 +47,19 @@ Início (com a central aberta ou fechada na hora) · Por onde começar · O cami
 
 HTML, CSS e JavaScript puros, sem bibliotecas nem etapa de build. Fonte Archivo hospedada junto do site. Os efeitos de rolagem são em CSS e não atrapalham navegador antigo nem quem usa "reduzir movimento". Para abrir rápido, o script só trabalha depois que a página aparece, e as seções distantes e o mapa só são montados quando a pessoa chega perto.
 
-Ao publicar no domínio oficial: tirar a linha `noindex` do `index.html`.
+## Favicon, buscas e redes (V5)
+
+- Ícones, manifesto e imagem de compartilhamento: `assets/marca/` (o "FA" da logo, redesenhado em vetor).
+- No `<head>` da V5: título, descrição, prévia de link (Open Graph) e dados estruturados (organização e central, dúvidas, tríplice lavagem). As próximas datas do calendário viram eventos sozinhas.
+- `llms.txt`: resumo em texto para assistentes de IA. `robots.txt` libera buscadores e IAs. `sitemap.xml` lista a página e as fotos.
+- Ao mudar telefone, horário, dúvidas, associados ou números, mudar também nos dados estruturados e no `llms.txt`: precisam dizer o mesmo que a página.
+
+## Ir para o endereço oficial (só com autorização do Douglas)
+
+1. Tirar a linha `noindex` da versão escolhida.
+2. Trocar `https://douglassistemas2010.github.io/projeto_ardefa_novo/v5/` e depois `https://douglassistemas2010.github.io/projeto_ardefa_novo/` por `https://ardefa.com.br/`.
+3. Se a V5 for para a raiz, trocar `../` por caminho da raiz e, no `site.webmanifest`, o `start_url` por `/`.
+4. Copiar junto `robots.txt`, `sitemap.xml`, `llms.txt`, `assets/` e `googlef54cb41774c6646a.html`; conferir se o oficial usa com ou sem `www`.
+5. No Google Search Console: enviar o sitemap e pedir a indexação. No Perfil da Empresa no Google: conferir endereço, horário, telefone, fotos e o link do site. No Bing Webmaster Tools: importar do Search Console.
 
 © ARDEFA · Desenvolvido por Douglas.dev

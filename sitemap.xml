@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ardefa.com.br/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://ardefa.com.br/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://ardefa.com.br/assets/marca/compartilhar.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ardefa.com.br/assets/site/foto-equipe-evento.webp</image:loc></image:image>
+    <image:image><image:loc>https://ardefa.com.br/assets/site/foto-escritorio.webp</image:loc></image:image>
+    <image:image><image:loc>https://ardefa.com.br/assets/site/foto-frota-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://ardefa.com.br/assets/site/foto-barracao.webp</image:loc></image:image>
+  </url>
 </urlset>

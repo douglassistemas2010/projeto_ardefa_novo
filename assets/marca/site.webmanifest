@@ -1,0 +1,28 @@
+{
+ "name": "ARDEFA · Embalagens vazias de defensivos agrícolas",
+ "short_name": "ARDEFA",
+ "lang": "pt-BR",
+ "start_url": "../../v5/",
+ "scope": "../../",
+ "display": "browser",
+ "background_color": "#07222A",
+ "theme_color": "#07363C",
+ "icons": [
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icone-mascara.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
