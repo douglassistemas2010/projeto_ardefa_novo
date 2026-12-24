@@ -56,6 +56,13 @@ HTML, CSS e JavaScript puros, sem bibliotecas nem etapa de build. Fonte Archivo 
 
 - Páginas próprias para busca: `v5/onde-devolver/`, `v5/calendario-itinerante/` e `v5/triplice-lavagem/`. São geradas: ao mudar calendário, telefone ou estilo na V5, rodar `node ferramentas/gerar-paginas.cjs`. Não editar o que está nelas nem em `v5/comum/`.
 
+## Site atual melhorado (`oficial/`)
+
+Cópia do site que está hoje em ardefa.com.br, com o mesmo visual e estes consertos: título, descrição, prévia de link e dados estruturados por página; imagens em WebP (54,7 MB para 3,6 MB); menu do celular e do tablet (o arquivo no ar está cortado no fim); e-mail do rodapé; seção de dúvidas; favicon leve; sitemap sem repetição.
+
+- Gerada por `node ferramentas/melhorar-oficial.cjs` a partir de `_site_antigo/`. Não editar `oficial/` à mão.
+- Para o endereço oficial: `node ferramentas/melhorar-oficial.cjs --final <pasta>` (sem `noindex`, com robots, sitemap e llms). Copiar por cima do site, sem apagar `imagens/`, `CNAME` nem o arquivo de verificação do Google. Só com autorização do Douglas.
+
 ## Ir para o endereço oficial (só com autorização do Douglas)
 
 1. Tirar a linha `noindex` da versão escolhida e das três páginas (no gerador).
