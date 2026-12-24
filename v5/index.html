@@ -257,31 +257,56 @@ p{text-wrap:pretty}
 
 /* ---------- tríplice lavagem ---------- */
 .agua{background:radial-gradient(55% 60% at 80% 50%,#8FD3FF 0,transparent 72%),radial-gradient(45% 55% at 10% 90%,#9BF0E1 0,transparent 72%),#F2F8FF}
-.lava{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,5vw,80px);align-items:center}
+.lava{display:grid;grid-template:"t p" auto "l p" 1fr/1fr 1.08fr;gap:clamp(24px,2.6vw,36px) clamp(24px,4.6vw,72px)}.lava .cab{grid-area:t;margin:0}.lava h2{font-size:clamp(2rem,3.7vw,3.4rem)}.lava .passos{grid-area:l;align-content:start}.lava .tanque{grid-area:p}
 .passos{display:grid;gap:10px}
-.passos button{display:grid;grid-template-columns:46px 1fr;gap:16px;align-items:center;width:100%;padding:15px 20px 15px 15px;text-align:left;border:1px solid transparent;border-radius:24px;background:none;line-height:1.45;transition:background-color .4s,border-color .4s,box-shadow .4s}
+.passos button{position:relative;display:grid;grid-template-columns:46px 1fr;gap:16px;align-items:center;width:100%;padding:15px 20px 15px 15px;text-align:left;border:1px solid transparent;border-radius:24px;background:none;line-height:1.45;transition:background-color .4s,border-color .4s,box-shadow .4s}
 .passos button i{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;font:500 1.1rem var(--tit);border:1px solid rgba(6,38,43,.28);transition:background-color .4s,color .4s,border-color .4s}
 .passos button[aria-pressed=true]{background:rgba(255,255,255,.85);border-color:#fff;box-shadow:0 22px 44px -28px rgba(6,58,64,.6)}
-.passos button[aria-pressed=true] i{background:var(--ceu);border-color:var(--ceu);color:#fff}
-.tanque{position:relative;display:grid;place-items:center;min-height:clamp(360px,42vw,560px);padding:24px;overflow:hidden}
-.tanque svg{width:min(100%,430px);overflow:visible}
-.gal{transform-origin:100px 128px;transition:transform .9s var(--sai)}
-.gal-corpo{fill:url(#gv);stroke:#0C4A78;stroke-width:3.5;stroke-linejoin:round}
-.nivel{transform:translateY(80px);transition:transform 1s var(--sai);fill:url(#ga)}
-.tampa{fill:#E2412F;stroke:#8C1F14;stroke-width:3;transition:opacity .3s,transform .5s var(--sai);transform:translateY(-22px);opacity:0}
-.gota{fill:#1F8FE0;opacity:0}
-.furo{fill:#06262B;transform:scale(0);transform-box:fill-box;transform-origin:50% 50%;transition:transform .5s var(--sai);transition-delay:calc(var(--g)*150ms)}
-.tq{fill:none;stroke:#0C4A78;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;transition:opacity .4s}.tq-a{fill:url(#ga);transition:opacity .4s}
-[data-p="1"] .gal,[data-p="3"] .gal{transform:translate(-14px,-22px) rotate(112deg)}
-[data-p="2"] .nivel{transform:none}
-:is([data-p="2"],[data-p="4"]) .tampa{opacity:1;transform:none}
-:is([data-p="2"],[data-p="4"]) :is(.tq,.tq-a){opacity:0}
-[data-p="4"] .furo{transform:none}
-.ve[data-p="2"] .treme{animation:treme 1.9s ease-in-out .7s 2;transform-origin:100px 190px}
-:is(.ve[data-p="1"],.ve[data-p="3"]) .gota{animation:pinga 1s calc(.5s + var(--g)*.2s) cubic-bezier(.5,0,.9,.6) infinite}
-@keyframes pinga{0%{opacity:0;transform:translateY(-6px)}20%,75%{opacity:1}100%{opacity:0;transform:translateY(46px)}}
-@keyframes treme{0%,60%,100%{transform:none}8%,28%,48%{transform:rotate(-8deg)}18%,38%{transform:rotate(8deg)}}
-.selo{position:absolute;right:24px;top:24px;padding:12px 20px;border-radius:99px;font:500 1.15rem/1.2 var(--tit);letter-spacing:-.03em;background:var(--ceu);color:#fff}
+.passos button[aria-pressed=true] i{background:var(--ceu);border-color:var(--ceu);color:#fff;box-shadow:0 0 0 6px rgba(31,111,208,.16)}
+.passos.anda button[aria-pressed=true]::after{content:"";position:absolute;left:78px;right:24px;bottom:8px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--ceu),var(--agua));transform-origin:0 50%;animation:lava-t var(--t,5s) linear both}
+@keyframes lava-t{from{transform:scaleX(0)}}
+.tanque{position:relative;isolation:isolate;display:grid;place-items:center;min-height:clamp(420px,46vw,680px);padding:84px 24px 104px;overflow:hidden;border-radius:40px;color:#fff;background:#06263F;box-shadow:0 50px 90px -50px rgba(4,50,90,.75)}
+.tanque > img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 50%}
+.tanque::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(46% 40% at 50% 46%,rgba(63,190,255,.42),transparent 75%),linear-gradient(rgba(4,28,50,.72),rgba(4,48,84,.8) 55%,rgba(3,34,62,.95))}
+.cena-l{width:min(66%,440px);overflow:visible}
+.mar{animation:mar 2.6s linear infinite}@keyframes mar{to{transform:translateX(-40px)}}
+.mar-f{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:130px;fill:rgba(63,190,255,.2)}.mar-f path{animation:mar 7s linear infinite}.mar-f .m2{fill:rgba(63,224,207,.16);animation-duration:4.6s;animation-direction:reverse}
+.bolhas{position:absolute;z-index:-1;inset:0}.bolhas i{position:absolute;bottom:-30px;width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid rgba(190,238,255,.6);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.75),transparent 45%);animation:boia var(--v) var(--a) linear infinite}
+@keyframes boia{0%{translate:0 0;opacity:0}12%{opacity:.85}50%{translate:14px -360px}85%{opacity:.6}100%{translate:-6px -720px;opacity:0}}
+.aro circle{fill:none}.aro-t{stroke:rgba(255,255,255,.16);stroke-width:2.5}.aro-m{stroke:rgba(190,238,255,.42);stroke-width:7;stroke-dasharray:1.4 12.84;animation:gira 60s linear infinite;transform-origin:120px 140px}
+.aro-p{stroke:#5FE6FF;stroke-width:4;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:120px 140px;filter:drop-shadow(0 0 6px #3FBEFF)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.gal{transform-origin:100px 128px;transition:transform .85s var(--sai)}
+.gal-corpo{fill:url(#gv);stroke:#E4F7FF;stroke-width:3.2;stroke-linejoin:round;filter:drop-shadow(0 0 9px rgba(95,214,255,.55))}
+.brilho{fill:none;stroke:#fff;stroke-opacity:.65;stroke-width:5;stroke-linecap:round}
+.nivel{transform:translateY(80px);transition:transform 1.15s var(--sai);fill:url(#ga)}[data-p="1"] .nivel,[data-p="1"] .tq-a{fill:url(#gp)}
+.bo{fill:#fff;opacity:0}
+.tampa{fill:#E2412F;stroke:#FF9C8D;stroke-width:2;transition:opacity .3s,transform .5s var(--sai);transform:translateY(-30px);opacity:0}
+.furo{fill:#FFE9A8;filter:drop-shadow(0 0 7px #FFC24A);transform:scale(0);transform-box:fill-box;transform-origin:50% 50%;transition:transform .4s var(--sai)}
+.tq{fill:none;stroke:#E4F7FF;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.tq-b{stroke-width:5}.tq-a{fill:url(#ga)}
+.tq-g{transition:opacity .5s}.tq-n{transform:translateY(calc((1 - var(--enche,.2))*36px));transition:transform 1.3s var(--sai)}
+.jorro,.bica{fill:none;stroke:#59C8FF;stroke-width:9;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:101;opacity:0;transition:stroke-dashoffset 0s .35s,opacity .35s}
+[data-p="1"] .jorro:not(.jorro-b){stroke:#F5A623}
+.jorro-b{stroke:#fff;stroke-opacity:.65;stroke-width:2.5;stroke-dasharray:7 13}
+.quarto{opacity:0;transition:opacity .4s;fill:#fff;font:500 22px var(--tit)}.quarto path{stroke:#fff;stroke-width:2.5;stroke-dasharray:5 4}
+.laser{fill:none;stroke:#FFD36B;stroke-width:4;stroke-linecap:round;stroke-dasharray:100 100;stroke-dashoffset:101;opacity:0;filter:drop-shadow(0 0 7px #FFB02E)}
+/* poses */
+:is([data-q=verte],[data-q=pinga]) .gal{transform:translate(-14px,-22px) rotate(112deg)}
+[data-q=verte] .jorro{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .35s .4s ease-in,opacity .1s .4s}
+[data-q=verte] .jorro-b{animation:corre-j .5s linear infinite}@keyframes corre-j{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
+:is([data-q=enche],[data-q=tampa],[data-q=agita],[data-q=cheio]) .nivel{transform:none}[data-q=resto] .nivel{transform:translateY(16px)}
+[data-q=enche] .bica{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .4s ease-in,opacity .1s}
+[data-p="2"] .quarto{opacity:1}
+:is([data-q=tampa],[data-q=agita],[data-p="4"]) .tampa{opacity:1;transform:none}
+:is([data-p="2"],[data-p="4"]) .tq-g{opacity:0}
+[data-q=agita] .treme{animation:treme .62s ease-in-out infinite;transform-origin:100px 190px}@keyframes treme{0%,100%{transform:none}25%{transform:rotate(-8deg) translateY(-5px)}75%{transform:rotate(8deg) translateY(-5px)}}
+[data-q=agita] .bo{animation:bo .9s var(--a) ease-out infinite}@keyframes bo{0%{opacity:0;transform:none}25%{opacity:.9}100%{opacity:0;transform:translateY(-34px)}}
+:is([data-q=fura],[data-q=furada]) .furo{transform:none;transition-delay:calc(.28s + var(--g)*.45s)}[data-q=furada] .furo{transition-delay:0s}
+[data-q=fura] .laser{animation:laser .7s calc(var(--g)*.45s) ease-in both}@keyframes laser{0%{opacity:1;stroke-dashoffset:101}45%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}
+.dorme :is(.mar,.mar-f path,.bolhas i,.aro-m,.treme,.jorro-b,.bo){animation-play-state:paused!important}
+.lava-h{position:absolute;left:clamp(20px,2.4vw,34px);bottom:clamp(18px,2.2vw,30px);display:grid;gap:3px}.lava-h span{color:#CBE9F7}.lava-h b{font:500 clamp(1.7rem,3.1vw,2.7rem)/1.05 var(--tit);letter-spacing:-.05em}
+.lava-p{position:absolute;left:clamp(16px,2vw,24px);top:clamp(14px,2vw,22px);width:48px;height:48px;display:grid;place-items:center;border-radius:50%;color:#fff;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:background-color .3s}.lava-p:hover{background:rgba(255,255,255,.26)}
+.selo{position:absolute;right:24px;top:24px;padding:12px 20px;border-radius:99px;font:500 1.15rem/1.2 var(--tit);letter-spacing:-.03em;background:var(--ceu);color:#fff;font-variant-numeric:tabular-nums;transition:background-color .4s}[data-p="4"] .selo{background:#2F8F3E}
 .nota{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:34px;padding:20px 24px}.nota p{flex:1 1 340px;max-width:66ch}
 
 /* ---------- calendário ---------- */
@@ -536,7 +561,7 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
   .bento{grid-template-columns:1fr 1fr;grid-template-rows:420px 270px 270px}.p-foto{grid-row:1;grid-column:1/3}.p-largo{grid-column:1/3}
   .q-linha,.q-rosca{grid-column:span 12}.retrato{max-width:620px}.atual{min-height:300px}.central{max-width:460px}.numeros ul{grid-template-columns:1fr 1fr}.numeros li:nth-child(3){border-left:0}.numeros li:nth-child(n+3){border-top:1px solid var(--linha)}
   .q-rosca{display:grid;grid-template-columns:auto 1fr;gap:0 36px;align-items:center}.q-rosca h4{grid-column:1/3}.rosca{width:220px}.leg{margin:0}
-  .lava,.cal-duo,.contato,.duv,.gente,.gest,.abre-duo{grid-template-columns:minmax(0,1fr)}.duv .cab{position:static}
+  .lava{grid-template:"t" "p" "l"/minmax(0,1fr)}.cal-duo,.contato,.duv,.gente,.gest,.abre-duo{grid-template-columns:minmax(0,1fr)}.duv .cab{position:static}
   .logos{grid-template-columns:repeat(4,1fr)}.hoje-n{grid-template-columns:repeat(3,1fr)}.hoje-n li:nth-child(4){border-left:0}.hoje-n li:nth-child(n+4){border-top:1px solid var(--linha)}
   .equipe{grid-template-columns:1fr 1fr}
 }
@@ -561,7 +586,7 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
   .pilha{gap:18px}.pilha li{top:calc(80px + var(--i)*9px)}
   .cartao{grid-template-columns:1fr;grid-template-rows:minmax(190px,1fr) auto;min-height:min(60svh,470px);border-radius:30px}.cartao-im{order:-1;margin:10px;border-radius:22px}
   .cartao-tx{padding:8px 24px 28px;gap:10px;position:relative}.cartao-tx > b{font-size:3.2rem;margin:0}.cartao-tx p{font-size:1.0313rem}
-  .passos button{padding:11px 14px 11px 11px;gap:13px}.lava .tanque{order:-1;min-height:330px}.tanque svg{width:min(84%,300px)}.selo{right:14px;top:14px;font-size:1rem;padding:10px 16px}
+  .passos button{padding:12px 14px 15px 11px;gap:13px}.passos.anda button[aria-pressed=true]::after{left:71px;bottom:6px}.lava{grid-template:"t" "p" "l"/minmax(0,1fr)}.lava .tanque{min-height:0;padding:78px 16px 96px;border-radius:30px}.cena-l{width:min(64%,300px)}.selo{right:14px;top:14px;font-size:1rem;padding:10px 16px}
   .aviso{grid-template-columns:auto 1fr;padding:18px}.aviso .bt{grid-column:1/3}
   .calor{gap:3px;grid-template-columns:28px repeat(var(--s),minmax(0,1fr))}
   .onde .busca{border-radius:99px}.onde .busca label{padding-left:12px}.onde .busca input{font-size:1.125rem}.cidades button{padding:0 16px;min-height:46px}.resposta{grid-template-columns:auto 1fr;gap:14px 16px;border-radius:26px}.resposta > .ico{width:34px;height:34px}.resposta .bt{grid-column:1/3}.folha{grid-template-columns:78px 1fr;gap:15px}
@@ -702,23 +727,35 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
 
 <section class="secao agua" id="triplice-lavagem" aria-labelledby="t-lava">
   <div class="miolo">
-    <div class="cab r"><h2 id="t-lava">Tríplice lavagem: três enxágues antes de devolver.</h2><p>Embalagens rígidas laváveis precisam ser lavadas três vezes e inutilizadas antes da entrega.</p></div>
     <div class="lava">
+      <div class="cab r"><h2 id="t-lava">Tríplice lavagem: três enxágues antes de devolver.</h2><p>Embalagens rígidas laváveis precisam ser lavadas três vezes e inutilizadas antes da entrega.</p></div>
       <ol class="passos r" id="passos">
         <li><button type="button" aria-pressed="true"><i>1</i>Esvazie totalmente a embalagem no tanque do pulverizador.</button></li>
         <li><button type="button" aria-pressed="false"><i>2</i>Adicione água limpa até ¼ do volume, tampe e agite por 30 segundos.</button></li>
         <li><button type="button" aria-pressed="false"><i>3</i>Despeje a água no tanque. Repita o processo três vezes.</button></li>
         <li><button type="button" aria-pressed="false"><i>4</i>Inutilize a embalagem perfurando o fundo e guarde-a com a tampa.</button></li>
       </ol>
-      <div class="vidro tanque r" id="tanque" data-p="1" style="--d:1"><span class="selo" id="selo">Esvaziar</span>
-        <svg viewBox="-10 0 260 290" aria-hidden="true"><defs>
-          <linearGradient id="gv" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#E9F6FF"/><stop offset="1" stop-color="#B9DEFA"/></linearGradient>
-          <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4DB8FF"/><stop offset="1" stop-color="#1F6FD0"/></linearGradient>
-          <path id="gl" fill-rule="evenodd" d="M112 52H148L166 74Q172 82 172 92V190Q172 204 158 204H42Q28 204 28 190V88Q28 54 62 54ZM54 80V94Q54 100 60 100H84Q90 100 92 95L98 80Q100 74 94 74H60Q54 74 54 80Z"/><clipPath id="glc"><use href="#gl" clip-rule="evenodd"/></clipPath></defs>
-          <path class="tq-a" d="M98 256q20-7 40 0t40 0 40 0v16q0 8-8 8H106q-8 0-8-8z"/><path class="tq" d="M94 236v38q0 10 10 10h108q10 0 10-10v-38"/>
-          <g class="gota-g"><path class="gota" style="--g:0" d="M148 178q8 13 0 19q-8-6 0-19"/><path class="gota" style="--g:2" d="M158 178q8 13 0 19q-8-6 0-19"/><path class="gota" style="--g:4" d="M153 178q8 13 0 19q-8-6 0-19"/></g>
-          <g class="treme"><g class="gal"><use class="gal-corpo" href="#gl"/><g clip-path="url(#glc)"><path class="nivel" d="M20 166q19-9 38 0t38 0 38 0 46 0v50H20z"/></g><rect class="tampa" x="109" y="27" width="42" height="26" rx="6"/><circle class="furo" style="--g:0" cx="62" cy="184" r="8"/><circle class="furo" style="--g:1" cx="100" cy="184" r="8"/><circle class="furo" style="--g:2" cx="138" cy="184" r="8"/></g></g>
-        </svg></div>
+      <div class="tanque r" id="tanque" data-p="1" data-q="verte" style="--d:1">
+        <img src="../assets/site/hero-1200.webp" alt="" width="1200" height="562" loading="lazy">
+        <div class="bolhas" aria-hidden="true"><i style="left:8%;--s:9px;--a:-0s;--v:7s"></i><i style="left:19%;--s:14px;--a:-2.2s;--v:9s"></i><i style="left:31%;--s:6px;--a:-4.1s;--v:6s"></i><i style="left:44%;--s:10px;--a:-1.1s;--v:8s"></i><i style="left:57%;--s:7px;--a:-5.2s;--v:7s"></i><i style="left:68%;--s:16px;--a:-3.1s;--v:10s"></i><i style="left:79%;--s:8px;--a:-0.6s;--v:6.5s"></i><i style="left:91%;--s:12px;--a:-4.6s;--v:8.5s"></i></div>
+        <svg class="mar-f" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 24q10-7 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0V60H-40z"/><path class="m2" d="M-40 34q10-7 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0V60H-40z"/></svg>
+        <svg class="cena-l" viewBox="-10 0 260 290" aria-hidden="true"><defs>
+          <linearGradient id="gv" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#CFEFFF" stop-opacity=".16"/><stop offset="1" stop-color="#7CD0FF" stop-opacity=".3"/></linearGradient>
+          <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7FE0FF"/><stop offset="1" stop-color="#1F8FE8"/></linearGradient>
+          <linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFD27A"/><stop offset="1" stop-color="#E8901A"/></linearGradient>
+          <path id="gl" fill-rule="evenodd" d="M112 52H148L166 74Q172 82 172 92V190Q172 204 158 204H42Q28 204 28 190V88Q28 54 62 54ZM54 80V94Q54 100 60 100H84Q90 100 92 95L98 80Q100 74 94 74H60Q54 74 54 80Z"/><clipPath id="glc"><use href="#gl" clip-rule="evenodd"/></clipPath><clipPath id="tqc"><path d="M96 236h124v38q0 8-8 8H104q-8 0-8-8z"/></clipPath></defs>
+          <g class="aro"><circle class="aro-t" cx="120" cy="140" r="146"/><circle class="aro-m" cx="120" cy="140" r="136"/><circle class="aro-p" id="aro" cx="120" cy="140" r="146" pathLength="100"/></g>
+          <g class="tq-g"><g clip-path="url(#tqc)"><g class="tq-n"><path class="mar tq-a" d="M60 246q10-7 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0V300H60z"/></g></g><path class="tq" d="M94 234v40q0 10 10 10h108q10 0 10-10v-40"/><path class="tq tq-b" d="M86 234h144"/></g>
+          <path class="jorro" pathLength="100" d="M145 163C157 170 159 188 159 208V250"/><path class="jorro jorro-b" d="M145 163C157 170 159 188 159 208V250"/>
+          <path class="bica" pathLength="100" d="M130-40V176"/>
+          <g class="quarto"><path d="M178 168h26"/><text x="210" y="176">¼</text></g>
+          <g class="treme"><g class="gal"><use class="gal-corpo" href="#gl"/><g clip-path="url(#glc)"><g class="nivel"><path class="mar" d="M-20 168q10-7 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0V230H-20z"/><circle class="bo" cx="60" cy="198" r="3.4" style="--a:0s"/><circle class="bo" cx="92" cy="198" r="3.4" style="--a:0.3s"/><circle class="bo" cx="118" cy="198" r="3.4" style="--a:0.15s"/><circle class="bo" cx="146" cy="198" r="3.4" style="--a:0.45s"/></g></g><path class="brilho" d="M42 118V176"/><rect class="tampa" x="109" y="27" width="42" height="26" rx="6"/><circle class="furo" style="--g:0" cx="62" cy="184" r="8"/><circle class="furo" style="--g:1" cx="100" cy="184" r="8"/><circle class="furo" style="--g:2" cx="138" cy="184" r="8"/></g></g>
+          <path class="laser" style="--g:0" pathLength="100" d="M62 300V186"/><path class="laser" style="--g:1" pathLength="100" d="M100 300V186"/><path class="laser" style="--g:2" pathLength="100" d="M138 300V186"/>
+        </svg>
+        <span class="selo" id="selo" aria-hidden="true">No tanque do pulverizador</span>
+        <div class="lava-h" aria-hidden="true"><span id="lava-n">Passo 1 de 4</span><b id="lava-t">Esvaziar</b></div>
+        <button class="lava-p" type="button" id="lava-p" aria-label="Pausar a demonstração"><svg class="ico" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+      </div>
     </div>
     <div class="vidro nota r"><p>Embalagens flexíveis e as não laváveis devem ser entregues intactas, dentro do saco de recolhimento.</p><a class="bt bt-linha bt-p" href="https://www.sistemacampolimpo.org.br/logistica-reversa/passo-a-passo-da-destinacao/#lavagem" target="_blank" rel="noopener">Guia oficial do inpEV <svg class="ico"><use href="#i-ext"/></svg></a></div>
   </div>
@@ -1190,13 +1227,30 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
     addEventListener('scroll', () => { if (ve && !ped) ped = requestAnimationFrame(mede); }, {passive: true});
   }
 
-  /* ---------- tríplice lavagem: passa uma vez sozinha, depois obedece ao toque ---------- */
+  /* ---------- tríplice lavagem: a demonstração roda em ciclo enquanto está na tela; tocar em um passo ou pausar assume o controle ---------- */
   {
-    const tq = $('#tanque'), bs = $$('#passos button'), nomes = ['Esvaziar', 'Agitar', 'Repetir 3 vezes', 'Perfurar']; let tempo = 0;
-    const vai = i => { tq.dataset.p = i + 1; $('#selo').textContent = nomes[i]; bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); };
-    bs.forEach((b, i) => b.addEventListener('click', () => { clearInterval(tempo); vai(i); }));
-    new IntersectionObserver(([e]) => tq.classList.toggle('ve', e.isIntersecting)).observe(tq);
-    if (!parado) perto(tq, () => { let i = 0; tempo = setInterval(() => { vai(++i); if (i === 3) clearInterval(tempo); }, 3600); }, '0px 0px -35% 0px');
+    const tq = $('#tanque'), ol = $('#passos'), bs = $$('button', ol), aro = $('#aro'), selo = $('#selo'), bp = $('#lava-p');
+    const NOMES = ['Esvaziar', 'Lavar e agitar', 'Repetir 3 vezes', 'Perfurar'], DUR = [4600, 6800, 7800, 5200];
+    let i = 0, auto = !parado, visto = false, fila = [], anel;
+    const em = (ms, fn) => fila.push(setTimeout(fn, ms)), pose = q => { tq.dataset.q = q; }, enche = v => tq.style.setProperty('--enche', v);
+    const CENAS = [
+      () => { selo.textContent = 'No tanque do pulverizador'; enche(.15); pose('resto'); em(700, () => { pose('verte'); enche(.4); }); em(3300, () => pose('pinga')); },
+      () => { selo.textContent = 'Água limpa até ¼'; pose('vazio'); em(500, () => pose('enche')); em(1900, () => pose('tampa')); em(2500, () => { pose('agita'); for (let s = 30; s >= 0; s--) em((30 - s) * 118, () => { selo.textContent = s ? `Agite: ${s} s` : 'Pronto: 30 s'; }); }); em(6100, () => pose('tampa')); },
+      () => { enche(.4); pose('cheio'); [1, 2, 3].forEach(v => { const t = 500 + (v - 1) * 2400; em(t - 400, () => { selo.textContent = `Enxágue ${v} de 3`; }); em(t, () => { pose('verte'); enche(.4 + v * .2); }); em(t + 1500, () => pose(v < 3 ? 'cheio' : 'pinga')); }); },
+      () => { selo.textContent = 'Com a tampa'; pose('vazio'); em(900, () => pose('fura')); em(2700, () => { selo.textContent = 'Pronta para devolver'; }); },
+    ], FINAL = ['verte', 'tampa', 'verte', 'furada'], TXT = ['No tanque do pulverizador', 'Agite por 30 s', '3 enxágues', 'Pronta para devolver'];
+    const toca = k => {
+      i = k; fila.forEach(clearTimeout); fila = []; tq.dataset.p = i + 1; ol.style.setProperty('--t', DUR[i] + 'ms'); ol.classList.toggle('anda', auto && visto);
+      bs.forEach((b, n) => b.setAttribute('aria-pressed', n === i)); $('#lava-n').textContent = `Passo ${i + 1} de 4`; $('#lava-t').textContent = NOMES[i];
+      if (parado) { pose(FINAL[i]); selo.textContent = TXT[i]; aro.style.strokeDashoffset = 75 - i * 25; return; }
+      CENAS[i](); anel?.cancel(); anel = aro.animate([{strokeDashoffset: 100}, {strokeDashoffset: 0}], {duration: DUR[i], fill: 'forwards'});
+      em(DUR[i], () => { if (auto) toca((i + 1) % 4); });
+    };
+    const modo = a => { auto = a; ol.classList.toggle('anda', a && visto); bp.setAttribute('aria-label', a ? 'Pausar a demonstração' : 'Continuar a demonstração'); $('path', bp).setAttribute('d', a ? 'M9 6v12M15 6v12' : 'M8 5l11 7-11 7z'); };
+    bs.forEach((b, k) => b.addEventListener('click', () => { modo(false); tq.classList.remove('dorme'); toca(k); }));
+    bp.addEventListener('click', () => { modo(!auto); tq.classList.toggle('dorme', !auto); if (auto) toca(i); else { fila.forEach(clearTimeout); fila = []; anel?.pause(); } });
+    if (parado) { bp.hidden = true; toca(0); }
+    else new IntersectionObserver(([e]) => { visto = e.isIntersecting; if (!auto) return; tq.classList.toggle('dorme', !visto); if (visto) toca(i); else { fila.forEach(clearTimeout); fila = []; anel?.pause(); ol.classList.remove('anda'); } }, {threshold: .3}).observe(tq);
   }
 
   /* ---------- assinatura: o nome se decifra ao aparecer e ao passar o mouse; a luz só roda em tela ---------- */
