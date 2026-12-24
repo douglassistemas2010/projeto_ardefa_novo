@@ -31,7 +31,7 @@
   --sol:#FFB02E;--coral:#FF6A4D;--ceu:#1F6FD0;--folha:#2F7D3B;
   --noite:#07222A;
   --tit:Sora,system-ui,sans-serif;--txt:"Instrument Sans",system-ui,sans-serif;
-  --calha:clamp(18px,4.4vw,68px);--raio:28px;
+  --calha:max(clamp(18px,4.4vw,68px),env(safe-area-inset-left),env(safe-area-inset-right));--raio:28px;
   --sai:cubic-bezier(.16,.84,.28,1);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -72,7 +72,7 @@ p{text-wrap:pretty}
 .js .r.v{opacity:1;transform:none}
 
 /* ---------- barra ---------- */
-.barra{position:fixed;z-index:60;top:14px;left:0;right:0;width:min(1240px,100% - 28px);margin-inline:auto;height:62px;padding:0 8px 0 24px;display:flex;align-items:center;gap:22px;border-radius:99px;border:1px solid rgba(255,255,255,.75);background:rgba(246,253,252,.8);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);box-shadow:inset 0 1px 0 #fff,0 14px 40px -18px rgba(4,40,45,.45)}
+.barra{position:fixed;z-index:60;top:14px;left:0;right:0;width:min(1240px,100% - 2*max(14px,env(safe-area-inset-left)));margin-inline:auto;height:62px;padding:0 8px 0 24px;display:flex;align-items:center;gap:22px;border-radius:99px;border:1px solid rgba(255,255,255,.75);background:rgba(246,253,252,.8);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);box-shadow:inset 0 1px 0 #fff,0 14px 40px -18px rgba(4,40,45,.45)}
 .menu a{white-space:nowrap}.barra .marca{flex:none;display:flex;align-items:center;gap:14px}.barra .marca img{width:128px}.barra .marca .m-inpev{width:auto;height:21px;padding-left:14px;border-left:1px solid rgba(6,38,43,.22);box-sizing:content-box}
 .menu{display:flex;margin-left:auto}
 .menu a{padding:11px 14px;border-radius:99px;font-size:.9688rem;font-weight:500;text-decoration:none;color:#21464B;transition:background-color .25s,color .25s}
@@ -327,7 +327,8 @@ dialog.foto.voa[open],dialog.foto.voa[open] img{animation:none}
 .cal-duo h3{font-weight:500}
 .cal-duo .ex{color:var(--tinta-2);font-size:.9688rem;margin-top:4px}
 .calor{display:grid;grid-template-columns:34px repeat(var(--s),minmax(0,1fr));grid-template-rows:22px repeat(5,minmax(0,1fr));gap:5px;margin-top:20px;font-size:.8438rem;color:var(--tinta-2)}
-.calor span{align-self:center;white-space:nowrap}
+.calor > *{grid-area:var(--a)/var(--b)}
+.calor span{align-self:center;white-space:nowrap}.calor .par{display:none}.calor button i{display:none;font-style:normal}
 .calor button{aspect-ratio:1;min-width:0;padding:0;border:0;border-radius:28%;background:#D5E6E4;transition:transform .3s var(--sai)}
 .calor button[data-n="1"]{background:#63BFB6}.calor button[data-n="2"]{background:#00786F}
 .calor button:not(:disabled):hover{transform:scale(1.28)}
@@ -564,11 +565,11 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
 .doca .zap:hover{background:#1FBF5A}.doca .cel{display:none}
 @media (min-width:721px){.doca .zap{width:58px;padding:0;justify-content:center;font-size:0;gap:0}.doca .zap .ico{width:27px;height:27px}}
 
-@media (max-width:1240px){.barra{gap:12px}.barra .marca img{width:112px}.barra .menu a{font-size:.9375rem;padding-inline:9px}}
+@media (max-width:1240px){.tres-g{height:140px;right:76px}.p-largo p{max-width:25ch}.barra{gap:12px}.barra .marca img{width:112px}.barra .menu a{font-size:.9375rem;padding-inline:9px}}
 @media (max-width:1060px){
   .menu{display:none}.abre-menu{display:grid;margin-left:8px}.barra > .bt{margin-left:auto}
   .bento{grid-template-columns:1fr 1fr;grid-template-rows:420px 270px 270px}.p-foto{grid-row:1;grid-column:1/3}.p-largo{grid-column:1/3}
-  .q-linha,.q-rosca{grid-column:span 12}.mural{max-width:720px}.atual{min-height:300px}.central{max-width:460px}.numeros ul{grid-template-columns:1fr 1fr}.numeros li:nth-child(3){border-left:0}.numeros li:nth-child(n+3){border-top:1px solid var(--linha)}
+  .q-linha,.q-rosca{grid-column:span 12}.tres-g{height:160px}.atual{min-height:300px}.central{max-width:460px}.numeros ul{grid-template-columns:1fr 1fr}.numeros li:nth-child(3){border-left:0}.numeros li:nth-child(n+3){border-top:1px solid var(--linha)}
   .q-rosca{display:grid;grid-template-columns:auto 1fr;gap:0 36px;align-items:center}.q-rosca h4{grid-column:1/3}.rosca{width:220px}.leg{margin:0}
   .lava{grid-template:"t" "p" "l"/minmax(0,1fr)}.cal-duo,.contato,.duv,.gente,.gest,.abre-duo{grid-template-columns:minmax(0,1fr)}.duv .cab{position:static}
   .logos{grid-template-columns:repeat(4,1fr)}.hoje-n{grid-template-columns:repeat(3,1fr)}.hoje-n li:nth-child(4){border-left:0}.hoje-n li:nth-child(n+4){border-top:1px solid var(--linha)}
@@ -597,7 +598,6 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
   .cartao-tx{padding:8px 24px 28px;gap:10px;position:relative}.cartao-tx > b{font-size:3.2rem;margin:0}.cartao-tx p{font-size:1.0313rem}
   .passos button{padding:12px 14px 15px 11px;gap:13px}.passos.anda button[aria-pressed=true]::after{left:71px;bottom:6px}.lava{grid-template:"t" "p" "l"/minmax(0,1fr)}.lava .tanque{min-height:0;padding:78px 16px 96px;border-radius:30px}.cena-l{width:min(64%,300px)}.selo{right:14px;top:14px;font-size:1rem;padding:10px 16px}
   .aviso{grid-template-columns:auto 1fr;padding:18px}.aviso .bt{grid-column:1/3}
-  .calor{gap:3px;grid-template-columns:28px repeat(var(--s),minmax(0,1fr))}
   .onde .busca{border-radius:99px}.onde .busca label{padding-left:12px}.onde .busca input{font-size:1.125rem}.cidades button{padding:0 16px;min-height:46px}.resposta{grid-template-columns:auto 1fr;gap:14px 16px;border-radius:26px}.resposta > .ico{width:34px;height:34px}.resposta .bt{grid-column:1/3}.folha{grid-template-columns:78px 1fr;gap:15px}
   .dia{grid-template-columns:1fr}.dia-data em{flex-basis:auto}.posto{grid-template-columns:1fr;gap:0;padding-block:7px}
   .cena{min-height:0;display:block;border-radius:30px;padding:46vw 10px 10px;background:#0B4A50}.cena > img{height:62vw}
@@ -613,11 +613,27 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
   .palco{--l:82vw;height:calc(var(--l)/1.3)}.palco button{border-radius:26px}.palco-pe{width:82vw;margin-top:22px;gap:8px 16px;align-items:center}.palco-pe > div:first-child{display:contents}.palco-pe .leg-f{grid-column:1/-1}.palco-pe .conta{margin:0}.tempo{margin-top:8px}.palco-bts{gap:6px}.palco-bts button{width:46px;height:46px}
   .duv details p{padding-right:26px}.duv summary{padding-left:20px;font-size:1.0625rem}
   .anoitecer{border-radius:32px 32px 0 0;padding-bottom:112px}
-  .doca{left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));width:min(400px,100% - 28px);margin-inline:auto;transform:none;visibility:visible;padding:6px;border-radius:99px;border:1px solid rgba(255,255,255,.8);background:rgba(244,252,251,.84);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);box-shadow:inset 0 1px 0 #fff,0 16px 36px -14px rgba(4,40,45,.6)}
-  .doca a,.doca .zap{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:54px;padding:0;font-size:.8125rem;line-height:1.1;border-radius:99px;color:var(--tinta);background:none;box-shadow:none}
-  .doca .marca-r{width:23px;height:23px;fill:#128C4B}.flutua{right:14px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 80px);gap:9px}.flutua a{width:46px;height:46px}.flutua .ico{width:23px;height:23px}
-  .doca .cel{display:flex}.doca .prim{background:var(--sol)!important}.doca .ico{width:22px;height:22px}
 }
+/* toque (celular e tablet): atalhos numa barra só, nada flutua por cima do conteúdo; dias do calendário do tamanho do dedo */
+@media (max-width:1060px),(pointer:coarse) and (max-width:1400px){
+  a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .flutua{display:none}
+  .doca{left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));width:min(480px,100% - 24px);margin-inline:auto;align-items:center;transform:none;visibility:visible;padding:6px;border-radius:99px;border:1px solid rgba(255,255,255,.8);background:rgba(244,252,251,.84);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);box-shadow:inset 0 1px 0 #fff,0 16px 36px -14px rgba(4,40,45,.6)}
+  .doca a,.doca .zap{flex:1 1 auto;width:auto;flex-direction:column;justify-content:center;gap:2px;min-width:44px;min-height:54px;padding:0;font-size:.8125rem;line-height:1.1;border-radius:99px;color:var(--tinta);background:none;box-shadow:none}
+  .doca .zap:hover{background:none}.doca .marca-r{width:23px;height:23px;fill:#128C4B}.doca .cel{display:flex}.doca .prim{padding-inline:8px;background:var(--sol)}.doca .ico{width:22px;height:22px}
+  .doca .red{flex:0 0 44px;min-height:44px;margin-left:4px;color:#fff;background:var(--r)}.doca .rede-fb .ico{fill:currentColor;stroke:none}
+  .anoitecer{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+  .sem-num .calor{max-width:none;gap:5px;grid-template-columns:38px repeat(5,minmax(0,1fr));grid-template-rows:auto}
+  .calor > *{grid-area:var(--b)/var(--a)}.calor span:not([style*="--a:1;"]){text-align:center}.calor .par{display:block}
+  .calor button{aspect-ratio:auto;min-height:44px;border-radius:12px;font:600 .9375rem/1 var(--txt);color:#51696B}.calor button i{display:block}.calor button[data-n="1"]{color:#04211E}.calor button[data-n="2"]{color:#fff}.calor button:not(:disabled):hover{transform:none}
+  .cols li a,.barra .marca{min-height:44px}.ficha dd a{display:inline-block;padding-block:11px;margin-block:-11px}
+}
+/* celular deitado: pouca altura, então a barra de baixo sai ao descer e volta ao subir */
+@media (max-height:500px) and (max-width:1060px){
+  .barra{top:6px;height:52px}.abre{min-height:0;padding:86px 0 132px}html{scroll-padding-top:70px}
+  .doca{width:min(620px,100% - 24px);padding:4px;bottom:max(8px,env(safe-area-inset-bottom));transition:transform .4s var(--sai)}.doca a,.doca .zap{flex-direction:row;gap:7px;min-height:44px}.doca.foge{transform:translateY(90px)}
+}
+@media (max-width:380px){.doca{width:calc(100% - 16px);padding:5px}.doca a,.doca .zap{font-size:.75rem}.doca .red{margin-left:2px}}
 @media (max-width:350px){.meses button{padding:0 13px}.num{font-size:1.75rem}.gest ol,.equipe{grid-template-columns:1fr}.abre h1{font-size:2.3rem}}
 @media (max-height:600px){.pilha li{position:static}}
 @media (prefers-reduced-transparency:reduce){.vidro-foto{background:#0B3F45;-webkit-backdrop-filter:none;backdrop-filter:none}.barra:not(.alto),.doca{background:#F6FDFC}.barra.alto .marca{background:#fff}.janela,.escuro{background:#06212A}}
@@ -862,7 +878,7 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
       <li class="escuro r"><span>Escritório</span><h3>Osmar Ferreira da Silva</h3><a href="https://wa.me/5544984191141" target="_blank" rel="noopener" aria-label="WhatsApp de Osmar Ferreira da Silva"><svg class="ico"><use href="#i-chat"/></svg>WhatsApp</a></li>
       <li class="escuro r"><span>Central de recebimento</span><h3>Heriton da Silva</h3><a href="https://wa.me/5544984191152" target="_blank" rel="noopener" aria-label="WhatsApp de Heriton da Silva"><svg class="ico"><use href="#i-chat"/></svg>WhatsApp</a></li>
     </ul>
-    <footer class="rodape"><div class="cols"><div><img src="../assets/site/logo-claro.webp" alt="ARDEFA" width="190" height="32" loading="lazy"><p>Associação Regional Oeste Paranaense de Distribuidores de Defensivos Agrícolas. Transformando responsabilidade em preservação desde 2001.</p></div><div><h2>No site</h2><ul><li><a href="#como-funciona">Como funciona</a></li><li><a href="#triplice-lavagem">Tríplice lavagem</a></li><li><a href="#calendario">Calendário itinerante</a></li><li><a href="#sobre">Nossa história</a></li><li><a href="#faq">Dúvidas frequentes</a></li></ul></div><div><h2>Contato</h2><ul><li><a href="tel:+554436491417">(44) 3649-1417</a></li><li><a href="mailto:palotina@embalagensvazias.org.br">palotina@embalagensvazias.org.br</a></li><li><a href="#contato">PR 364, Km 07, Palotina-PR</a></li></ul></div></div>
+    <footer class="rodape"><div class="cols"><div><img src="../assets/site/logo-claro.webp" alt="ARDEFA" width="190" height="32" loading="lazy"><p>Associação Regional Oeste Paranaense de Distribuidores de Defensivos Agrícolas. Transformando responsabilidade em preservação desde 2001.</p></div><div><h2>No site</h2><ul><li><a href="#como-funciona">Como funciona</a></li><li><a href="#triplice-lavagem">Tríplice lavagem</a></li><li><a href="#calendario">Calendário itinerante</a></li><li><a href="#sobre">Nossa história</a></li><li><a href="#faq">Dúvidas frequentes</a></li></ul></div><div><h2>Contato</h2><ul><li><a href="tel:+554436491417">(44) 3649-1417</a></li><li><a href="mailto:palotina@embalagensvazias.org.br">palotina@<wbr>embalagensvazias<wbr>.org.br</a></li><li><a href="#contato">PR 364, Km 07, Palotina-PR</a></li></ul></div></div>
       <div class="pe"><span>© <span id="ano">2027</span> ARDEFA. Todos os direitos reservados.</span><a class="dd-assinatura dd-escuro" href="https://wa.me/5544999186911?text=Ol%C3%A1%2C%20Douglas!%20Vi%20o%20site%20da%20ARDEFA%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" aria-label="Desenvolvido por Douglas.dev. Me chame no WhatsApp">
   <svg class="dd-d" width="38" height="38" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke-linejoin="round"><path d="M10 8h13c9.4 0 16 6.6 16 16s-6.6 16-16 16H10z" stroke="var(--dd-c)" stroke-width="5.5"/><path class="dd-luz" pathLength="100" d="M10 8h13c9.4 0 16 6.6 16 16s-6.6 16-16 16H10z"/><path class="dd-seta" d="m19 17.5 7 6.5-7 6.5" stroke="var(--dd-a)" stroke-width="5" stroke-linecap="round"/></svg>
   <span>
@@ -875,7 +891,7 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
 </main>
 
 <div class="flutua" id="flutua" aria-label="Redes sociais" role="group"><a class="rede-fb" href="https://www.facebook.com/ardefa.centralderecebimento?locale=pt_BR" target="_blank" rel="noopener" aria-label="Facebook da ARDEFA"><svg class="ico"><use href="#i-fb"/></svg></a><a class="rede-insta" href="https://instagram.com/ardefa_embalagensvazias" target="_blank" rel="noopener" aria-label="Instagram da ARDEFA"><svg class="ico"><use href="#i-insta"/></svg></a></div>
-<nav class="doca" id="doca" aria-label="Atalhos"><a class="cel prim" href="https://agendamento.inpev.org.br/Page/Home.aspx" target="_blank" rel="noopener"><svg class="ico"><use href="#i-cal"/></svg>Agendar</a><a class="cel" href="#calendario"><svg class="ico"><use href="#i-truck"/></svg>Datas</a><a class="cel" href="tel:+554436491417"><svg class="ico"><use href="#i-phone"/></svg>Ligar</a><a class="zap" aria-label="WhatsApp da central" href="https://api.whatsapp.com/send?phone=554436491417&amp;text=Ol%C3%A1%2C%20venho%20em%20contato%20atrav%C3%A9s%20do%20site%20da%20ARDEFA." target="_blank" rel="noopener"><svg class="marca-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a></nav>
+<nav class="doca" id="doca" aria-label="Atalhos"><a class="cel prim" href="https://agendamento.inpev.org.br/Page/Home.aspx" target="_blank" rel="noopener"><svg class="ico"><use href="#i-cal"/></svg>Agendar</a><a class="cel" href="#calendario"><svg class="ico"><use href="#i-truck"/></svg>Datas</a><a class="cel" href="tel:+554436491417"><svg class="ico"><use href="#i-phone"/></svg>Ligar</a><a class="zap" aria-label="WhatsApp da central" href="https://api.whatsapp.com/send?phone=554436491417&amp;text=Ol%C3%A1%2C%20venho%20em%20contato%20atrav%C3%A9s%20do%20site%20da%20ARDEFA." target="_blank" rel="noopener"><svg class="marca-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a><a class="cel red rede-insta" href="https://instagram.com/ardefa_embalagensvazias" target="_blank" rel="noopener" aria-label="Instagram da ARDEFA"><svg class="ico"><use href="#i-insta"/></svg></a><a class="cel red rede-fb" href="https://www.facebook.com/ardefa.centralderecebimento?locale=pt_BR" target="_blank" rel="noopener" aria-label="Facebook da ARDEFA"><svg class="ico"><use href="#i-fb"/></svg></a></nav>
 
 <!-- DADOS DO CALENDÁRIO. Para atualizar, edite esta lista: data (AAAA-MM-DD), equipe, saida, inicio, local, unidade e fim. -->
 <script type="application/json" id="calData">{"semestre":"1º Semestre 2026","itens":[
@@ -1062,6 +1078,8 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
   let noInicio = true, noFim = false; const doca = () => $('#doca').classList.toggle('mostra', !noInicio && !noFim);
   new IntersectionObserver(([e]) => { noInicio = e.isIntersecting; doca(); }, {rootMargin: '-30% 0px 0px 0px'}).observe($('#inicio'));
   new IntersectionObserver(([e]) => { noFim = e.isIntersecting; doca(); }, {rootMargin: '0px 0px -30% 0px'}).observe($('#contato'));
+
+  let yAnt = 0; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - yAnt) < 8) return; $('#doca').classList.toggle('foge', y > yAnt && y > 160); yAnt = y; }, {passive: true});
 
   const barra = $('#barra'), alto = () => barra.classList.toggle('alto', scrollY < 40); addEventListener('scroll', alto, {passive: true}); alto();
 
@@ -1309,11 +1327,11 @@ dialog.foto img{width:auto;max-width:calc(100% - 32px);max-height:calc(100svh - 
     /* quadro do semestre: uma coluna por semana, de segunda a sexta */
     const c0 = dt(dias[0]); c0.setDate(c0.getDate() - (c0.getDay() + 6) % 7);
     const sem = Math.floor((dt(dias.at(-1)) - c0) / 6048e5 + .01) + 1, calor = $('#calor'); calor.style.setProperty('--s', sem);
-    let h = ['Seg', '', 'Qua', '', 'Sex'].map((d, i) => d && `<span style="grid-area:${i + 2}/1">${d}</span>`).join(''), mAnt = -1;
+    let h = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'].map((d, i) => `<span class="${i % 2 ? 'par' : ''}" style="--a:${i + 2};--b:1">${d}</span>`).join(''), mAnt = -1;
     for (let s = 0; s < sem; s++) for (let d = 0; d < 5; d++) {
       const x = new Date(c0); x.setDate(x.getDate() + s * 7 + d); const k = iso(x), n = Math.min(2, (porDia[k] || []).length);
-      if (!d && x.getMonth() !== mAnt) { mAnt = x.getMonth(); h += `<span style="grid-area:1/${s + 2}/2/${Math.min(sem + 2, s + 5)}">${cap(x.toLocaleDateString('pt-BR', {month: 'short'}).replace('.', ''))}</span>`; }
-      h += `<button type="button" style="grid-area:${d + 2}/${s + 2}" data-n="${n}" ${n ? `data-d="${k}" aria-pressed="false" title="${fmt(k, {day: 'numeric', month: 'long'})}: ${esc(porDia[k].map(i => i.cidade).join(' e '))}" aria-label="${fmt(k, {day: 'numeric', month: 'long'})}: ${esc(porDia[k].map(i => i.cidade).join(' e '))}"` : 'disabled aria-hidden="true"'}></button>`;
+      if (!d && x.getMonth() !== mAnt) { mAnt = x.getMonth(); h += `<span style="--a:1;--b:${s + 2}">${cap(x.toLocaleDateString('pt-BR', {month: 'short'}).replace('.', ''))}</span>`; }
+      h += `<button type="button" style="--a:${d + 2};--b:${s + 2}" data-n="${n}" ${n ? `data-d="${k}" aria-pressed="false" title="${fmt(k, {day: 'numeric', month: 'long'})}: ${esc(porDia[k].map(i => i.cidade).join(' e '))}" aria-label="${fmt(k, {day: 'numeric', month: 'long'})}: ${esc(porDia[k].map(i => i.cidade).join(' e '))}"` : 'disabled aria-hidden="true"'}><i>${x.getDate()}</i></button>`;
     }
     calor.innerHTML = h;
     $('#resumo').innerHTML = [[dias.length, 'dias de rota'], [todos.length, 'atendimentos'], [new Set(todos.map(i => i.local)).size, 'localidades']].map(([n, r]) => `<div><b>${n}</b><span>${r}</span></div>`).join('');
